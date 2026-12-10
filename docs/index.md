@@ -1,7 +1,7 @@
 # EOPF4AI documentation
 
 EOPF4AI is a proposed data and access profile for EO HyperSphere, intended to make
-earth observation data usable for AI training, inference and benchmarking.
+Earth observation data usable for AI training, inference and benchmarking.
 
 The first working example is a Sentinel-2 L1C cube on a 10 m UTM grid. It covers the
 cube's structure, metadata, storage, and discovery through STAC. The draft includes
