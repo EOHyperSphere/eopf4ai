@@ -16,6 +16,9 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
+doc = [
+    "zensical>=0.1.6"
+]
 
 [project.scripts]
 eopf4ai = "eopf4ai.cli:main"
@@ -38,6 +41,11 @@ pytest = ">=8"
 ruff = ">=0.11,<1"
 black = ">=25,<27"
 isort = ">=6,<8"
+
+[tool.pixi.environments]
+test = {features = ["test"], solve-group = "default"}
+doc = {features = ["doc"], solve-group = "default"}
+all = {features = ["test", "doc"], solve-group = "default"}
 
 [tool.pixi.tasks]
 test = "python -m unittest discover -s tests"
