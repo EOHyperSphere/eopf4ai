@@ -38,7 +38,8 @@ def create_store(path: Path) -> None:
             dtype=variable.encoding.dtype,
             dimension_names=variable.dimensions,
         )
-        array.attrs["resampling_method"] = variable.resampling_method
+        if variable.resampling_method is not None:
+            array.attrs["resampling_method"] = variable.resampling_method
         for name in ("scale_factor", "add_offset"):
             value = getattr(variable.encoding, name)
             if value is not None:

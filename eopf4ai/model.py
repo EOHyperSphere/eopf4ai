@@ -44,21 +44,14 @@ class Variable(StrictModel):
     dimensions: tuple[Literal["time"], Literal["y"], Literal["x"]] = ("time", "y", "x")
     encoding: ArrayEncoding
     source_resolution_m: Literal[10, 20, 60] | None
-    resampling_method: Literal["none", "bilinear", "nearest", ""]
+    resampling_method: Literal["bilinear", "nearest"] | None = None
     units: str = ""
     description: str = ""
 
     @model_validator(mode="after")
     def check_resampling(self):
-        if self.source_resolution_m == 10 and self.resampling_method not in (
-            "none",
-            "",
-        ):
+        if self.source_resolution_m == 10 and self.resampling_method is not None:
             raise ValueError("10 m variables must not declare upsampling")
-        if self.source_resolution_m in (20, 60) and self.resampling_method == "none":
-            raise ValueError(
-                "coarser variables require resampling or an unknown method"
-            )
         if (
             self.kind in ("categorical", "quality")
             and self.resampling_method == "bilinear"
@@ -71,6 +64,7 @@ class Variable(StrictModel):
         if (
             self.kind == "reflectance"
             and self.source_resolution_m in (20, 60)
+            and self.resampling_method is not None
             and self.resampling_method != "bilinear"
         ):
             raise ValueError("coarser reflectance must use bilinear interpolation")
@@ -79,6 +73,7 @@ class Variable(StrictModel):
         if (
             self.kind == "categorical"
             and self.source_resolution_m != 10
+            and self.resampling_method is not None
             and self.resampling_method != "nearest"
         ):
             raise ValueError("classification must use nearest-neighbour interpolation")

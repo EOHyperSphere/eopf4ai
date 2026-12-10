@@ -25,8 +25,9 @@ and class definitions need confirmation; it is not asserted to be L2A SCL. The
 `resampling_method` field uses the same name as the
 [Zarr multiscales convention](https://github.com/zarr-conventions/multiscales/blob/v0.1/README.md).
 This single-grid proposal does not claim to implement that convention's multiscale
-layout. Native 10 m bands use `none`; 20 m and 60 m reflectance uses `bilinear`;
-classification uses `nearest` if resampling is needed. Reflectance is decoded to
+layout. `resampling_method` is optional: native 10 m bands omit it; when declared,
+20 m and 60 m reflectance uses `bilinear` and classification uses `nearest` if
+resampling is needed. Reflectance is decoded to
 `float64` for computation; classification is computed as `int8`. Tile misalignment,
 mask handling and cross-zone reprojection may need additional operations.
 
@@ -55,7 +56,7 @@ a particular result. Chunking, sharding, codecs and fill policy are also open.
 
 For this prototype, a Zarr group declares root attributes `eopf4ai:profile` and
 `eopf4ai:grid` matching the profile. Arrays have Zarr v3 `dimension_names`, and data
-arrays declare the profile's `resampling_method` attribute. The coordinate paths,
+arrays declare the profile's `resampling_method` attribute when specified. The coordinate paths,
 variable paths and encoding in the example are draft choices. A real store also
 needs agreed time/string encoding and a way to distinguish unpopulated coverage,
 nodata and quality flags.
