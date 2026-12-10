@@ -7,7 +7,7 @@
 
 - **Monday, internal:** Konstantin Ntokas, Pontus Lurcock, Adrian Fessel, Andreas Weihusen, Malte Rethwisch and Lara (surname not recorded).
 - **Tuesday, internal:** AF, AW, KN and PL, as recorded in the notes.
-- **Tuesday, consortium presentation:** MR, AW, AF, KN and PL in person; NF, Holger Virro, Wai Tik Chan, Alexander Kmoch, Adam Stewart and Sinui Wang remotely. NF's full name is not recorded.
+- **Tuesday, consortium presentation:** MR, AW, AF, KN and PL in person; Norman Fomferra, Holger Virro, Wai Tik Chan, Alexander Kmoch, Adam Stewart and Sinui Wang remotely.
 - **Tuesday, TUM Bench session:** discussion with Adam Stewart; the notes do not provide a complete attendance list.
 - **Tuesday, Tartu session:** Holger Virro, Wai Tik Chan, Alexander Kmoch, Malte, Adrian Fessel, Konstantin Ntokas and Pontus Lurcock.
 
