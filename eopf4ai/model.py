@@ -81,7 +81,7 @@ class Variable(StrictModel):
             and self.source_resolution_m != 10
             and self.resampling_method != "nearest"
         ):
-            raise ValueError("classification uses nearest-neighbour interpolation")
+            raise ValueError("classification must use nearest-neighbour interpolation")
         return self
 
 
