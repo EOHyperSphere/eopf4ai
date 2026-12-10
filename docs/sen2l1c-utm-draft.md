@@ -19,11 +19,14 @@ and y decreases south. Cell centres are `origin_x + (column + 0.5) * 10` and
 `origin_y - (row + 0.5) * 10`. Zone-wide bounds, grid origin, tile alignment and
 cross-zone handling need agreement. The small example is not a full zone.
 
+If data exist north of 84°N or south of 80°S, the model may be extended to
+include north and south polar UPS zones. This is to be decided with the consortium.
+
 The profile uses separate arrays for the 13 spectral bands and an illustrative
 classification layer. The latter's exact source name, availability, native resolution
 and class definitions need confirmation; it is not asserted to be L2A SCL. The
 `resampling_method` field uses the same name as the
-[Zarr multiscales convention](https://github.com/zarr-conventions/multiscales/blob/v0.1/README.md).
+[GeoZarr multiscales convention](https://github.com/zarr-conventions/multiscales/blob/v0.1/README.md).
 This single-grid proposal does not claim to implement that convention's multiscale
 layout. `resampling_method` is optional: native 10 m bands omit it; when declared,
 20 m and 60 m reflectance uses `bilinear` and classification uses `nearest` if
@@ -51,8 +54,9 @@ scale and offset are array attributes. Decoded reflectance is
 calibration may differ; if output slices have differing calibration, per-slice encoding
 or normalization must be designed. Scale, offset, nodata, rounding, saturation and
 overflow policies remain unresolved. Packing bilinearly interpolated values into
-integers entails quantisation. Test compression and throughput rather than assuming
-a particular result. Chunking, sharding, codecs and fill policy are also open.
+integers entails quantisation. Specifications of chunking, sharding, codecs and fill 
+policy are currently open, and will be determined pragmatically based on tests
+ of compression performance and throughput.
 
 For this prototype, a Zarr group declares root attributes `eopf4ai:profile` and
 `eopf4ai:grid` matching the profile. Arrays have Zarr v3 `dimension_names`, and data
