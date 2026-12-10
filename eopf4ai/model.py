@@ -67,7 +67,7 @@ class Variable(StrictModel):
                 "categorical and quality variables cannot use bilinear interpolation"
             )
         if self.kind == "reflectance" and self.encoding.dtype != "int16":
-            raise ValueError("reflectance uses int16 storage")
+            raise ValueError("reflectance must use int16 storage")
         if (
             self.kind == "reflectance"
             and self.source_resolution_m in (20, 60)
