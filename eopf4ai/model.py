@@ -73,7 +73,7 @@ class Variable(StrictModel):
             and self.source_resolution_m in (20, 60)
             and self.resampling_method != "bilinear"
         ):
-            raise ValueError("coarser reflectance uses bilinear interpolation")
+            raise ValueError("coarser reflectance must use bilinear interpolation")
         if self.kind == "categorical" and self.encoding.dtype != "int8":
             raise ValueError("classification uses int8 storage")
         if (
