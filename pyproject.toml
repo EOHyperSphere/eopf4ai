@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "eopf4ai-draft"
 version = "0.1.0"
 description = "Draft Sentinel-2 UTM cube model and validation"
-requires-python = ">=3.10"
+requires-python = ">=3.13"
 dependencies = ["pydantic>=2.7,<3", "pystac>=1.10,<2", "jsonschema>=4.18", "zarr>=3,<4"]
 
 [project.optional-dependencies]
