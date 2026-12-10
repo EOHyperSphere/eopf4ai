@@ -83,7 +83,7 @@ The [EOPF STAC extension](https://github.com/CS-SI/eopf-stac-extension) defines 
 such as datatake, datastrip, instrument and origin time. They can describe individual
 source acquisitions but do not describe the index selection or the provenance of a
 multi-tile cube. It is not limited by its schema to SAFE conversion, but we have no
-reason to require it for every EOPF4AI subset. Reuse it for source-specific metadata
+reason to require it for every EOPF4AI subset. We will reuse it for source-specific metadata
 if appropriate; the draft example does not declare it. Datacube and Projection are
 retained as independent standard extensions.
 
