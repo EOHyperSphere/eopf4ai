@@ -125,6 +125,6 @@ The Zarr command first validates the **profile description** with the Pydantic m
 The profile groups structure, metadata and array encoding; the STAC extension has its
 own independent schema. Further modular contracts should follow agreed reusable needs.
 
-[CPM's validation documentation](https://cpm.pages.eopf.copernicus.eu/eopf-cpm/v3.X.Y/v3/validation_migration.html)
+[CPM's validation documentation](https://cpm.pages.eopf.copernicus.eu/eopf-cpm/3.0.0/v3/validation_migration.html)
 separates structure, metadata and model checks. This prototype follows that division
 in spirit.
