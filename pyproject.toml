@@ -7,7 +7,12 @@ name = "eopf4ai-draft"
 version = "0.1.0"
 description = "Draft Sentinel-2 UTM cube model and validation"
 requires-python = ">=3.13"
-dependencies = ["pydantic>=2.7,<3", "pystac>=1.10,<2", "jsonschema>=4.18", "zarr>=3,<4"]
+dependencies = [
+    "pydantic>=2.7,<3",
+    "pystac>=1.10,<2",
+    "jsonschema>=4.18",
+    "zarr>=3,<4",
+]
 
 [project.optional-dependencies]
 test = ["pytest>=8"]
@@ -23,7 +28,7 @@ channels = ["conda-forge"]
 platforms = ["linux-64"]
 
 [tool.pixi.dependencies]
-python = ">=3.10,<3.14"
+python = ">=3.13"
 pydantic = ">=2.7,<3"
 pystac = ">=1.10,<2"
 jsonschema = ">=4.18"
@@ -44,14 +49,14 @@ format-check = "isort --check-only eopf4ai examples tests && black --check eopf4
 
 [tool.ruff]
 line-length = 88
-target-version = "py310"
+target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E4", "E7", "E9", "F"]
 
 [tool.black]
 line-length = 88
-target-version = ["py310"]
+target-version = ["py313"]
 
 [tool.isort]
 profile = "black"
