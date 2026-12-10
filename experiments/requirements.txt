@@ -1,0 +1,11 @@
+pystac
+pystac_client
+xarray
+xarray_eopf
+zarr
+numcodecs
+pandas
+geopandas
+numpy
+matplotlib
+ipykernel
