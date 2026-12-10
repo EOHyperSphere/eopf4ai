@@ -75,7 +75,7 @@ class Variable(StrictModel):
         ):
             raise ValueError("coarser reflectance must use bilinear interpolation")
         if self.kind == "categorical" and self.encoding.dtype != "int8":
-            raise ValueError("classification uses int8 storage")
+            raise ValueError("classification must use int8 storage")
         if (
             self.kind == "categorical"
             and self.source_resolution_m != 10
