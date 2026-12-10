@@ -52,8 +52,7 @@
         "scale_factor": null,
         "add_offset": null,
         "nodata": null
-      },
-      "resampling_method": "none"
+      }
     },
     {
       "name": "B03",
@@ -72,8 +71,7 @@
         "scale_factor": null,
         "add_offset": null,
         "nodata": null
-      },
-      "resampling_method": "none"
+      }
     },
     {
       "name": "B04",
@@ -92,8 +90,7 @@
         "scale_factor": null,
         "add_offset": null,
         "nodata": null
-      },
-      "resampling_method": "none"
+      }
     },
     {
       "name": "B05",
@@ -172,8 +169,7 @@
         "scale_factor": null,
         "add_offset": null,
         "nodata": null
-      },
-      "resampling_method": "none"
+      }
     },
     {
       "name": "B8A",

@@ -52,6 +52,27 @@ class ModelTests(unittest.TestCase):
         with self.assertRaises(ValidationError):
             Cube.model_validate(data)
 
+    def test_optional_resampling(self):
+        for index in (0, 1, -1):
+            for omit in (False, True):
+                with self.subTest(index=index, omit=omit):
+                    data = profile_data()
+                    if omit:
+                        data["variables"][index].pop("resampling_method", None)
+                    else:
+                        data["variables"][index]["resampling_method"] = None
+                    self.assertIsNone(
+                        Cube.model_validate(data).variables[index].resampling_method
+                    )
+
+    def test_invalid_resampling_values(self):
+        for method in ("none", "", "lilinear"):
+            with self.subTest(method=method):
+                data = profile_data()
+                data["variables"][0]["resampling_method"] = method
+                with self.assertRaises(ValidationError):
+                    Cube.model_validate(data)
+
     def test_coordinate_and_variable_paths_cannot_collide(self):
         data = profile_data()
         data["coordinates"]["tile_id"]["path"] = data["variables"][0]["path"]
@@ -104,11 +125,18 @@ class StoreTests(unittest.TestCase):
                 dtype=var.encoding.dtype,
                 dimension_names=var.dimensions,
             )
-            a.attrs["resampling_method"] = var.resampling_method
+            if var.resampling_method is not None:
+                a.attrs["resampling_method"] = var.resampling_method
 
     def test_real_store(self):
         validate_store(self.path, self.profile)
         validate_subset_bounds(item_data(), self.path, self.profile)
+
+    def test_resampling_method_must_match_profile(self):
+        root = zarr.open_group(str(self.path), mode="a")
+        root[self.profile.variables[0].path].attrs["resampling_method"] = "nearest"
+        with self.assertRaisesRegex(ValueError, "resampling_method"):
+            validate_store(self.path, self.profile)
 
     def test_wrong_dtype(self):
         root = zarr.open_group(str(self.path), mode="a")
