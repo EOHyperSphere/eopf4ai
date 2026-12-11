@@ -1,7 +1,7 @@
 # SEN2L1C UTM cube: working draft
 
 This is an early EOPF4AI proposal for a Sentinel-2 L1C cube, not an agreed standard or
-a CPM product model. It follows the four layers in the [workshop overview](../attic/specification_overview/00-eopf4ai-overview.md).
+a CPM product model. It follows the four layers in the [workshop overview](https://github.com/EOHyperSphere/eopf4ai/blob/main/attic/specification_overview/00-eopf4ai-overview.md).
 The [example profile](../examples/sen2l1c-utm-cube.json) and
 [STAC Item](../examples/sen2l1c-stac-item.json) contain synthetic values.
 
