@@ -1,31 +1,66 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.org/eopf4ai/stac/v0.1.0/schema.json",
-  "title": "EOPF4AI STAC subset extension (draft)",
-  "description": "A STAC Item identifies one rectangular half-open index subset of a Zarr cube.",
-  "type": "object",
-  "required": ["type", "stac_extensions", "properties", "assets"],
-  "properties": {
-    "type": {"const": "Feature"},
-    "stac_extensions": {"type": "array", "contains": {"const": "https://example.org/eopf4ai/stac/v0.1.0/schema.json"}},
-    "properties": {
-      "type": "object",
-      "required": ["eopf4ai:subset"],
-      "properties": {
-        "eopf4ai:subset": {
-          "type": "object", "additionalProperties": false,
-          "required": ["asset", "time", "y", "x"],
-          "properties": {
-            "asset": {"type": "string", "minLength": 1},
-            "time": {"$ref": "#/$defs/indexRange"},
-            "y": {"$ref": "#/$defs/indexRange"},
-            "x": {"$ref": "#/$defs/indexRange"}
+  "$schema" : "https://json-schema.org/draft/2020-12/schema",
+  "$id" : "https://example.org/eopf4ai/stac/v0.1.0/schema.json",
+  "title" : "EOPF4AI STAC subset extension (draft)",
+  "description" : "A STAC Item identifies one rectangular half-open index subset of a Zarr cube.",
+  "type" : "object",
+  "required" : [
+      "type",
+      "stac_extensions",
+      "properties",
+      "assets"
+    ],
+  "properties" : {
+      "type" : { "const" : "Feature" },
+      "stac_extensions" : {
+          "type" : "array",
+          "contains" : { "const" : "https://example.org/eopf4ai/stac/v0.1.0/schema.json" }
+        },
+      "properties" : {
+          "type" : "object",
+          "required" : [ "eopf4ai:subset" ],
+          "properties" : { "eopf4ai:subset" : {
+                  "type" : "object",
+                  "additionalProperties" : false,
+                  "required" : [
+                      "asset",
+                      "time",
+                      "y",
+                      "x"
+                    ],
+                  "properties" : {
+                      "asset" : {
+                          "type" : "string",
+                          "minLength" : 1
+                        },
+                      "time" : { "$ref" : "#/$defs/indexRange" },
+                      "y" : { "$ref" : "#/$defs/indexRange" },
+                      "x" : { "$ref" : "#/$defs/indexRange" }
+                    }
+                }
+          }
+        },
+        "assets" : {
+          "properties" : {
+            "zarr": { "properties": {"type" : {"pattern" : "application/vnd[.+]zarr; version=3"} }},
+            "product": { "properties": {"type" : {"pattern" : "application/vnd[.+]zarr; version=3"} }}
           }
         }
-      }
-    }
-  },
-  "$defs": {
-    "indexRange": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 0}, {"type": "integer", "minimum": 1}], "items": false, "minItems": 2, "maxItems": 2}
-  }
+    },
+  "$defs" : { "indexRange" : {
+          "type" : "array",
+          "prefixItems" : [
+              {
+                "type" : "integer",
+                "minimum" : 0
+              },
+              {
+                "type" : "integer",
+                "minimum" : 1
+              }
+            ],
+          "items" : false,
+          "minItems" : 2,
+          "maxItems" : 2
+        } }
 }

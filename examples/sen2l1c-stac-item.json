@@ -225,7 +225,7 @@
   "assets": {
     "zarr": {
       "href": "https://example.com/illustrative-cube.zarr",
-      "type": "application/vnd+zarr",
+      "type": "application/vnd+zarr; version=3",
       "roles": [
         "data"
       ],
