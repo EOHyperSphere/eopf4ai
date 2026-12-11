@@ -37,7 +37,8 @@
                       "y" : { "$ref" : "#/$defs/indexRange" },
                       "x" : { "$ref" : "#/$defs/indexRange" }
                     }
-                }
+                },
+            "proj:code" : { "pattern" : "EPSG:32[67][0-6][0-9]" }
           }
         },
         "assets" : {
