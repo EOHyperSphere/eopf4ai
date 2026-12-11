@@ -2,10 +2,12 @@ pystac
 pystac_client
 xarray
 xarray_eopf
-zarr
-numcodecs
+zarr>=3.4,<4
+dask[array]
 pandas
 geopandas
-numpy
+numpy>=2.0
 matplotlib
 ipykernel
+numcodecs>=0.14
+imagecodecs
