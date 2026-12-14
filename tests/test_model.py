@@ -86,17 +86,17 @@ class StacTests(unittest.TestCase):
 
     def test_missing_subset(self):
         data = item_data()
-        del data["properties"]["eopf4ai:subset"]
+        del data["properties"]["eopf4ai:utm-subset"]
         with self.assertRaises(SchemaError):
             validate_stac(data)
 
     def test_invalid_bounds_and_asset(self):
         data = item_data()
-        data["properties"]["eopf4ai:subset"]["time"] = [1, 1]
+        data["properties"]["eopf4ai:utm-subset"]["time"] = [1, 1]
         with self.assertRaises(ValueError):
             validate_stac(data)
-        data["properties"]["eopf4ai:subset"]["time"] = [0, 1]
-        data["properties"]["eopf4ai:subset"]["asset"] = "missing"
+        data["properties"]["eopf4ai:utm-subset"]["time"] = [0, 1]
+        data["properties"]["eopf4ai:utm-subset"]["asset"] = "missing"
         with self.assertRaises(ValueError):
             validate_stac(data)
 
@@ -152,7 +152,7 @@ class StoreTests(unittest.TestCase):
 
     def test_subset_out_of_bounds(self):
         item = item_data()
-        item["properties"]["eopf4ai:subset"]["time"] = [0, 3]
+        item["properties"]["eopf4ai:utm-subset"]["time"] = [0, 3]
         with self.assertRaisesRegex(ValueError, "exceeds"):
             validate_subset_bounds(item, self.path, self.profile)
 

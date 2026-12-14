@@ -4,7 +4,7 @@
   "stac_extensions": [
     "https://stac-extensions.github.io/datacube/v2.3.0/schema.json",
     "https://stac-extensions.github.io/projection/v2.1.0/schema.json",
-    "https://example.org/eopf4ai/stac/v0.1.0/schema.json"
+    "https://example.org/eopf4ai/stac/v0.1.0/utm-schema.json"
   ],
   "id": "example-s2-observation-31n",
   "geometry": {
@@ -205,7 +205,7 @@
         "description": "Illustrative classification layer; source and resolution to be confirmed."
       }
     },
-    "eopf4ai:subset": {
+    "eopf4ai:utm-subset": {
       "asset": "zarr",
       "time": [
         0,
