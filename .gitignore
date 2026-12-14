@@ -4,3 +4,4 @@ __pycache__/
 *.egg-info/
 .pixi/
 sen2l1c-example-*/
+.idea/
