@@ -16,7 +16,7 @@ EXTENSION = "https://example.org/eopf4ai/stac/v0.1.0/schema.json"
 def validate_stac(data: dict, extensions: bool = False) -> None:
     """Check STAC core and the local draft schema; optionally check remote extensions."""
     schema = json.loads(
-        files("eopf4ai").joinpath("schemas/eopf4ai-stac-item.schema.json").read_text()
+        files("eopf4ai").joinpath("schemas/eopf4ai-utm-stac-item.json").read_text()
     )
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(data)
     subset = data["properties"]["eopf4ai:subset"]
