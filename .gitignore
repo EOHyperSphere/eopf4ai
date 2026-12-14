@@ -1,6 +1,36 @@
+# Python bytecode and local environments
 __pycache__/
 *.py[cod]
 .venv/
-*.egg-info/
+venv/
 .pixi/
-sen2l1c-example-*/
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+
+# Test, coverage and tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Generated documentation and notebook checkpoints
+/site/
+.ipynb_checkpoints/
+
+# Generated data stores and temporary examples
+*.zarr/
+
+# Local configuration and editor files
+.env
+.env.*
+!.env.example
+!.env.template
+.idea/
+.vscode/
+.DS_Store

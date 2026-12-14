@@ -8,6 +8,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator, FormatChecker
 from pystac import Item
 
+from .conventions.geozarr import geozarr_attributes
 from .model import Cube
 
 EXTENSION = "https://example.org/eopf4ai/stac/v0.1.0/schema.json"
@@ -16,7 +17,9 @@ EXTENSION = "https://example.org/eopf4ai/stac/v0.1.0/schema.json"
 def validate_stac(data: dict, extensions: bool = False) -> None:
     """Check STAC core and the local draft schema; optionally check remote extensions."""
     schema = json.loads(
-        files("eopf4ai").joinpath("schemas/eopf4ai-stac-item.schema.json").read_text()
+        files("eopf4ai")
+        .joinpath("schemas", "stac", "eopf4ai-stac-item.schema.json")
+        .read_text()
     )
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(data)
     subset = data["properties"]["eopf4ai:subset"]
@@ -47,48 +50,73 @@ def validate_store(path: str | Path, profile: Cube) -> None:
         raise ValueError("root eopf4ai:profile does not match profile")
     if root.attrs.get("eopf4ai:grid") != profile.grid.model_dump():
         raise ValueError("root eopf4ai:grid does not match profile")
-    time = root[profile.coordinates.time.path]
-    tile = root[profile.coordinates.tile_id.path]
+    time = root["time"]
+    tile = root["tile_id"]
     if not isinstance(time, zarr.Array) or not isinstance(tile, zarr.Array):
         raise ValueError("time and tile_id must be arrays")
-    for array, coordinate in (
-        (time, profile.coordinates.time),
-        (tile, profile.coordinates.tile_id),
+    for name, array, coordinate in (
+        ("time", time, profile.coordinates.time),
+        ("tile_id", tile, profile.coordinates.tile_id),
     ):
         if (
             tuple(array.metadata.dimension_names or ()) != coordinate.dimensions
             or array.ndim != 1
         ):
-            raise ValueError(
-                f"{coordinate.path}: expected a one-dimensional time coordinate"
-            )
+            raise ValueError(f"{name}: expected a one-dimensional time coordinate")
     if time.shape != tile.shape:
         raise ValueError("time and tile_id coordinate lengths differ")
-    if getattr(time.dtype, "kind", "") not in ("M", "U", "S", "O", "T"):
-        raise ValueError("time coordinate must be datetime or a string encoding")
+    if getattr(time.dtype, "kind", "") != "M":
+        raise ValueError("time coordinate must be datetime")
     if getattr(tile.dtype, "kind", "") not in ("U", "S", "O", "T"):
         raise ValueError("tile_id coordinate must contain strings")
+    for name, length, start, step in (
+        ("x", profile.grid.width, profile.grid.origin_x, profile.grid.resolution_m),
+        ("y", profile.grid.height, profile.grid.origin_y, -profile.grid.resolution_m),
+    ):
+        coordinate = getattr(profile.coordinates, name)
+        array = root[name]
+        if (
+            not isinstance(array, zarr.Array)
+            or array.shape != (length,)
+            or tuple(array.metadata.dimension_names or ()) != coordinate.dimensions
+            or str(array.dtype) != coordinate.dtype
+        ):
+            raise ValueError(f"{name}: incorrect coordinate shape, dimensions or dtype")
+        if array.attrs.get("units") != coordinate.units:
+            raise ValueError(f"{name}: units differ from profile")
+        if array[0] != start + step / 2 or array[-1] != start + (length - 0.5) * step:
+            raise ValueError(f"{name}: coordinate endpoints differ from grid")
     shape = (time.shape[0], profile.grid.height, profile.grid.width)
+    expected_spatial = geozarr_attributes(profile.grid, profile.geozarr)
     for variable in profile.variables:
-        array = root[variable.path]
+        array = root[variable.name]
         if not isinstance(array, zarr.Array):
-            raise ValueError(f"{variable.path}: expected an array")
+            raise ValueError(f"{variable.name}: expected an array")
         if tuple(array.shape) != shape:
             raise ValueError(
-                f"{variable.path}: expected shape {shape}, got {array.shape}"
+                f"{variable.name}: expected shape {shape}, got {array.shape}"
             )
         if tuple(array.metadata.dimension_names or ()) != variable.dimensions:
-            raise ValueError(f"{variable.path}: incorrect dimension names")
+            raise ValueError(f"{variable.name}: incorrect dimension names")
         if str(array.dtype) != variable.encoding.dtype:
             raise ValueError(
-                f"{variable.path}: expected dtype {variable.encoding.dtype}, got {array.dtype}"
+                f"{variable.name}: expected dtype {variable.encoding.dtype}, got {array.dtype}"
             )
+        for key, value in expected_spatial.items():
+            if key == "zarr_conventions":
+                declared = array.attrs.get(key, [])
+                if not all(convention in declared for convention in value):
+                    raise ValueError(
+                        f"{variable.name}: missing Zarr spatial conventions"
+                    )
+            elif array.attrs.get(key) != value:
+                raise ValueError(f"{variable.name}: {key} differs from grid")
         if array.attrs.get("resampling_method") != variable.resampling_method:
-            raise ValueError(f"{variable.path}: resampling_method differs from profile")
+            raise ValueError(f"{variable.name}: resampling_method differs from profile")
         for name in ("scale_factor", "add_offset"):
             value = getattr(variable.encoding, name)
             if value is not None and array.attrs.get(name) != value:
-                raise ValueError(f"{variable.path}: {name} differs from profile")
+                raise ValueError(f"{variable.name}: {name} differs from profile")
 
 
 def validate_subset_bounds(data: dict, path: str | Path, profile: Cube) -> None:
@@ -98,7 +126,7 @@ def validate_subset_bounds(data: dict, path: str | Path, profile: Cube) -> None:
     root = zarr.open_group(str(path), mode="r")
     subset = data["properties"]["eopf4ai:subset"]
     dimensions = {
-        "time": root[profile.coordinates.time.path].shape[0],
+        "time": root["time"].shape[0],
         "y": profile.grid.height,
         "x": profile.grid.width,
     }

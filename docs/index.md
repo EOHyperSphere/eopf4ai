@@ -9,7 +9,7 @@ The first working example is a Sentinel-2 L1C cube on a 10 m UTM grid. It covers
 cube's structure, metadata, storage, and discovery through STAC. The draft includes
 runnable checks and records decisions still needed from the project partners.
 
-- [SEN2L1C UTM cube draft](sen2l1c-utm-draft.md)
+- [SEN2L1C UTM cube draft](sen2l1c-utm.md)
 
 ## Ancillary documentation
 

@@ -6,48 +6,48 @@
     "https://stac-extensions.github.io/projection/v2.1.0/schema.json",
     "https://example.org/eopf4ai/stac/v0.1.0/schema.json"
   ],
-  "id": "example-s2-observation-31n",
+  "id": "example-s2-subset-32n",
   "geometry": {
     "type": "Polygon",
     "coordinates": [
       [
         [
-          3.0,
-          0.0
+          9.0,
+          45.153477183356024
         ],
         [
-          3.009,
-          0.0
+          9.0,
+          45.14447549206627
         ],
         [
-          3.009,
-          0.0091
+          9.012719899359139,
+          45.1444747837408
         ],
         [
-          3.0,
-          0.0091
+          9.012721901637061,
+          45.15347647480945
         ],
         [
-          3.0,
-          0.0
+          9.0,
+          45.153477183356024
         ]
       ]
     ]
   },
   "bbox": [
-    3.0,
-    0.0,
-    3.009,
-    0.0091
+    9.0,
+    45.1444747837408,
+    9.012721901637061,
+    45.153477183356024
   ],
   "properties": {
     "datetime": "2026-01-01T10:00:00Z",
-    "proj:code": "EPSG:32631",
+    "proj:code": "EPSG:32632",
     "proj:bbox": [
       500000,
-      0,
+      4999000,
       501000,
-      1000
+      5000000
     ],
     "proj:shape": [
       100,
@@ -59,7 +59,7 @@
       500000,
       0,
       -10,
-      1000
+      5000000
     ],
     "cube:dimensions": {
       "time": {
@@ -73,11 +73,11 @@
         "type": "spatial",
         "axis": "y",
         "extent": [
-          0,
-          1000
+          4999000,
+          5000000
         ],
         "step": -10,
-        "reference_system": 32631
+        "reference_system": 32632
       },
       "x": {
         "type": "spatial",
@@ -87,7 +87,7 @@
           501000
         ],
         "step": 10,
-        "reference_system": 32631
+        "reference_system": 32632
       }
     },
     "cube:variables": {
@@ -212,24 +212,24 @@
         1
       ],
       "y": [
-        0,
-        100
+        432901,
+        433001
       ],
       "x": [
-        0,
-        100
+        33398,
+        33498
       ]
     }
   },
   "links": [],
   "assets": {
     "zarr": {
-      "href": "https://example.com/illustrative-cube.zarr",
+      "href": "data/sen2l1c_utm32n.zarr",
       "type": "application/vnd+zarr",
       "roles": [
         "data"
       ],
-      "title": "Illustrative Zarr cube"
+      "title": "Sentinel-2 L1C UTM 32N example cube"
     }
   }
 }

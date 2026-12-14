@@ -3,11 +3,12 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "eopf4ai-draft"
+name = "eopf4ai-editable"
 version = "0.1.0"
 description = "Draft Sentinel-2 UTM cube model and validation"
 requires-python = ">=3.13"
 dependencies = [
+    "numpy>=1.26",
     "pydantic>=2.7,<3",
     "pystac>=1.10,<2",
     "jsonschema>=4.18",
@@ -32,6 +33,7 @@ platforms = ["linux-64"]
 
 [tool.pixi.dependencies]
 python = ">=3.13"
+pip = "*"
 pydantic = ">=2.7,<3"
 pystac = ">=1.10,<2"
 jsonschema = ">=4.18"
@@ -41,8 +43,27 @@ pytest = ">=8"
 ruff = ">=0.11,<1"
 black = ">=25,<27"
 isort = ">=6,<8"
+dask = ">=2026.11.0,<2027"
+
+[tool.pixi.pypi-dependencies]
+eopf4ai-editable = { path = ".", editable = true }
+
+[tool.pixi.feature.dev.dependencies]
+# For development
+isort = "*"
+mypy = "*"
+pixi-pycharm = "*"
+pytest = "*"
+pytest-cov = "*"
+ruff = "*"
+# For notebooks/
+ipykernel = "*"
+ipywidgets = "*"
+jupyterlab = "*"
+matplotlib = "*"
 
 [tool.pixi.environments]
+dev = {features = ["dev"], solve-group = "default"}
 test = {features = ["test"], solve-group = "default"}
 doc = {features = ["doc"], solve-group = "default"}
 all = {features = ["test", "doc"], solve-group = "default"}
@@ -50,10 +71,13 @@ all = {features = ["test", "doc"], solve-group = "default"}
 [tool.pixi.tasks]
 test = "python -m unittest discover -s tests"
 validate = "python -m eopf4ai.cli"
-example = "python -m examples.run_sen2l1c_validation"
+example = "python -m examples.validate_sen2l1c_utm32m"
 lint = "ruff check eopf4ai examples tests"
 format = "isort eopf4ai examples tests && black eopf4ai examples tests"
 format-check = "isort --check-only eopf4ai examples tests && black --check eopf4ai examples tests"
+
+[tool.pixi.feature.dev.tasks]
+coverage = "python -m pytest --cov=eopf4ai --cov-report=term-missing tests"
 
 [tool.ruff]
 line-length = 88
@@ -71,4 +95,4 @@ profile = "black"
 line_length = 88
 
 [tool.setuptools.package-data]
-eopf4ai = ["schemas/*.json"]
+eopf4ai = ["profiles/*.json", "grids/*.json", "schemas/stac/*.json"]
