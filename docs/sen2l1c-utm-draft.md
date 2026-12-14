@@ -68,7 +68,7 @@ nodata and quality flags.
 ## 4. Discovery and subset access
 
 A STAC Item represents a **small rectangular subset** of a cube. The proposed local
-[EOPF4AI STAC extension schema](../eopf4ai/schemas/eopf4ai-stac-item.schema.json)
+[EOPF4AI STAC extension schema](../eopf4ai/schemas/eopf4ai-utm-stac-item.json)
 requires `properties.eopf4ai:subset` with:
 
 - `asset`: the Item asset key pointing to the Zarr group;
