@@ -10,7 +10,7 @@ from pystac import Item
 
 from .model import Cube
 
-EXTENSION = "https://example.org/eopf4ai/stac/v0.1.0/schema.json"
+EXTENSION = "https://example.org/eopf4ai/stac/v0.1.0/utm-schema.json"
 
 
 def validate_stac(data: dict, extensions: bool = False) -> None:
@@ -19,7 +19,7 @@ def validate_stac(data: dict, extensions: bool = False) -> None:
         files("eopf4ai").joinpath("schemas/eopf4ai-utm-stac-item.json").read_text()
     )
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(data)
-    subset = data["properties"]["eopf4ai:subset"]
+    subset = data["properties"]["eopf4ai:utm-subset"]
     if subset["asset"] not in data["assets"]:
         raise ValueError("subset asset must reference an Item asset")
     for axis in ("time", "y", "x"):
@@ -96,7 +96,7 @@ def validate_subset_bounds(data: dict, path: str | Path, profile: Cube) -> None:
     import zarr
 
     root = zarr.open_group(str(path), mode="r")
-    subset = data["properties"]["eopf4ai:subset"]
+    subset = data["properties"]["eopf4ai:utm-subset"]
     dimensions = {
         "time": root[profile.coordinates.time.path].shape[0],
         "y": profile.grid.height,
