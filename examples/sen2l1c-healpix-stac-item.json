@@ -1,0 +1,188 @@
+{
+  "type": "Feature",
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/datacube/v2.3.0/schema.json",
+    "https://example.org/eopf4ai/stac/v0.1.0/healpix-schema.json"
+  ],
+  "id": "example-s2-observation-31n",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          3.0,
+          0.0
+        ],
+        [
+          3.009,
+          0.0
+        ],
+        [
+          3.009,
+          0.0091
+        ],
+        [
+          3.0,
+          0.0091
+        ],
+        [
+          3.0,
+          0.0
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    3.0,
+    0.0,
+    3.009,
+    0.0091
+  ],
+  "properties": {
+    "datetime": "2026-01-01T10:00:00Z",
+    "cube:dimensions": {
+      "time": {
+        "type": "temporal",
+        "extent": [
+          "2026-01-01T10:00:00Z",
+          "2026-01-01T10:00:00Z"
+        ]
+      },
+      "x": {
+        "type": "spatial",
+        "axis": "x",
+        "extent": [
+          500000,
+          501000
+        ],
+        "step": 10
+      }
+    },
+    "cube:variables": {
+      "B01": {
+        "dimensions": [
+          "time",
+          "x"
+        ],
+        "variable_type": "data"
+      },
+      "B02": {
+        "dimensions": [
+          "time",
+          "x"
+        ],
+        "variable_type": "data"
+      },
+      "B03": {
+        "dimensions": [
+          "time",
+          "x"
+        ],
+        "variable_type": "data"
+      },
+      "B04": {
+        "dimensions": [
+          "time",
+          "x"
+        ],
+        "variable_type": "data"
+      },
+      "B05": {
+        "dimensions": [
+          "time",
+          "x"
+        ],
+        "variable_type": "data"
+      },
+      "B06": {
+        "dimensions": [
+          "time",
+          "x"
+        ],
+        "variable_type": "data"
+      },
+      "B07": {
+        "dimensions": [
+          "time",
+          "x"
+        ],
+        "variable_type": "data"
+      },
+      "B08": {
+        "dimensions": [
+          "time",
+          "x"
+        ],
+        "variable_type": "data"
+      },
+      "B8A": {
+        "dimensions": [
+          "time",
+          "x"
+        ],
+        "variable_type": "data"
+      },
+      "B09": {
+        "dimensions": [
+          "time",
+          "x"
+        ],
+        "variable_type": "data"
+      },
+      "B11": {
+        "dimensions": [
+          "time",
+          "x"
+        ],
+        "variable_type": "data"
+      },
+      "B12": {
+        "dimensions": [
+          "time",
+          "x"
+        ],
+        "variable_type": "data"
+      },
+      "B10": {
+        "dimensions": [
+          "time",
+          "x"
+        ],
+        "variable_type": "data"
+      },
+      "classification": {
+        "dimensions": [
+          "time",
+          "x"
+        ],
+        "variable_type": "auxiliary",
+        "description": "Illustrative classification layer; source and resolution to be confirmed."
+      }
+    },
+    "eopf4ai:healpix-subset": {
+      "asset": "zarr",
+      "time": [
+        0,
+        1
+      ],
+      "x": [
+        100,
+        200,
+        500,
+        600
+      ]
+    }
+  },
+  "links": [],
+  "assets": {
+    "zarr": {
+      "href": "https://example.com/illustrative-cube.zarr",
+      "type": "application/vnd+zarr; version=3",
+      "roles": [
+        "data"
+      ],
+      "title": "Illustrative Zarr cube"
+    }
+  }
+}
