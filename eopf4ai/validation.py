@@ -16,12 +16,14 @@ EXTENSIONS = {
 }
 
 
-def validate_stac(data: dict, extensions: bool = False, healpix: bool = False) -> None:
-    if healpix:
-        validate_stac_healpix(data, extensions)
-    else:
-        validate_stac_utm(data, extensions)
-
+def validate_stac(data: dict, extensions: bool = False, variant: str = "utm") -> None:
+    match variant:
+        case "utm":
+            validate_stac_utm(data, extensions)
+        case "healpix":
+            validate_stac_healpix(data, extensions)
+        case _:
+            raise ValueError(f"Unknown variant {variant}")
 
 def validate_stac_utm(data: dict, extensions: bool = False) -> None:
     """Check STAC core and the local draft schema; optionally check remote extensions."""
