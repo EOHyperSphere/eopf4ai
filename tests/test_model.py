@@ -18,7 +18,7 @@ def profile_data():
 
 
 def item_data():
-    return json.loads((ROOT / "examples/sen2l1c-stac-item.json").read_text())
+    return json.loads((ROOT / "examples/sen2l1c-utm-stac-item.json").read_text())
 
 
 class ModelTests(unittest.TestCase):

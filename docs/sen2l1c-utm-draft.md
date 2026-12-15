@@ -1,9 +1,9 @@
 # SEN2L1C UTM cube: working draft
 
-This is an early EOPF4AI proposal for a Sentinel-2 L1C cube, not an agreed standard or
+This is an early EOPF4AI proposal for a Sentinel-2 UTM L1C cube, not an agreed standard or
 a CPM product model. It follows the four layers in the [workshop overview](https://github.com/EOHyperSphere/eopf4ai/blob/main/attic/specification_overview/00-eopf4ai-overview.md).
-The [example profile](../examples/sen2l1c-utm-cube.json) and
-[STAC Item](../examples/sen2l1c-stac-item.json) contain synthetic values.
+The UTM [example profile](../examples/sen2l1c-utm-cube.json) and
+[STAC Item](../examples/sen2l1c-utm-stac-item.json) contain synthetic values.
 
 ## 1. Structure
 
@@ -109,7 +109,7 @@ does not specify scale and offset. For your own data, the validator has two main
 
 ```sh
 pixi run validate zarr /path/to/cube.zarr --profile examples/sen2l1c-utm-cube.json
-pixi run validate stac examples/sen2l1c-stac-item.json --store /path/to/cube.zarr --profile examples/sen2l1c-utm-cube.json
+pixi run validate stac examples/sen2l1c-utm-stac-item.json --store /path/to/cube.zarr --profile examples/sen2l1c-utm-cube.json
 ```
 
 1. `stac` checks STAC core plus the local EOPF4AI schema, verifies that the asset key
