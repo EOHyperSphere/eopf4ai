@@ -179,7 +179,7 @@ The Pixi configuration and lock file define the Python environment. From the roo
 
 ```sh
 pixi install
-pixi run test
+pixi run tests
 ```
 
 Run the [example notebook](../examples/example_sen2l1c_utm32n.ipynb) from the

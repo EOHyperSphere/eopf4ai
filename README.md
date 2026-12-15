@@ -27,8 +27,8 @@ Install [Pixi](https://pixi.sh/) and set up the environment:
 
 ```sh
 pixi install
-pixi run test
-pixi run -e dev coverage  # Run pytest with package coverage
+pixi run tests
+pixi run coverage  # Run pytest with package coverage
 ```
 
 Pixi installs the local `eopf4ai` package in editable mode, so source changes are
@@ -66,11 +66,15 @@ is checked locally; it is not yet a published STAC extension.
 
 ## Development
 
+Type checks currently cover the model and convention modules; the Zarr store and
+validation modules need further typing work.
+
 ```sh
+pixi run checks        # Run lint, selected type checks and formatting checks
 pixi run lint          # Check with Ruff
 pixi run format        # Apply isort and Black
 pixi run format-check  # Check formatting without changing files
-pixi run test
+pixi run tests
 ```
 
 To create an initially empty, sparse UTM 32N cube, follow

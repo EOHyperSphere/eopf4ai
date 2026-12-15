@@ -41,6 +41,8 @@ jsonschema = ">=4.18"
 zarr = ">=3,<4"
 xarray = ">=2025.1"
 pytest = ">=8"
+pytest-cov = ">=5"
+mypy = ">=1.15,<2"
 ruff = ">=0.11,<1"
 black = ">=25,<27"
 isort = ">=6,<8"
@@ -70,14 +72,16 @@ doc = {features = ["doc"], solve-group = "default"}
 all = {features = ["test", "doc"], solve-group = "default"}
 
 [tool.pixi.tasks]
-test = "python -m unittest discover -s tests"
+tests = "python -m pytest -q tests"
+test = { depends-on = ["tests"] }
+coverage = "python -m pytest --cov=eopf4ai --cov-report=term-missing tests"
 validate = "python -m eopf4ai.cli"
 lint = "ruff check src examples tests"
+type-check = "mypy --ignore-missing-imports src/eopf4ai/model.py src/eopf4ai/conventions"
+checks = { depends-on = ["lint", "type-check", "format-check"] }
 format = "isort src examples tests && black src examples tests"
 format-check = "isort --check-only src examples tests && black --check src examples tests"
 
-[tool.pixi.feature.dev.tasks]
-coverage = "python -m pytest --cov=eopf4ai --cov-report=term-missing tests"
 
 [tool.ruff]
 line-length = 89
