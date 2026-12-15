@@ -33,7 +33,7 @@ pixi run test
 Validate a STAC Item or a local Zarr store against a cube profile:
 
 ```sh
-pixi run validate stac examples/sen2l1c-stac-item.json
+pixi run validate stac examples/sen2l1c-utm-stac-item.json
 pixi run validate zarr /path/to/cube.zarr --profile examples/sen2l1c-utm-cube.json
 ```
 
