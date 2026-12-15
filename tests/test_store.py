@@ -11,7 +11,7 @@ import xarray as xr
 import zarr
 
 from eopf4ai.model import Cube
-from eopf4ai.resources import load_grid_catalog, load_mission_profile
+from eopf4ai.resources import load_packaged_grid_catalog, load_packaged_profile
 from eopf4ai.store import create_cube_store, create_zarr_store
 from eopf4ai.validation import validate_store
 
@@ -23,7 +23,7 @@ class CreateStoreTests(unittest.TestCase):
         self.directory = Path(self.temp.name)
         self.path = self.directory / "cube.zarr"
         self.time_axis = np.array([], dtype="datetime64[ns]")
-        self.catalog = load_grid_catalog()
+        self.catalog = load_packaged_grid_catalog("utm-10m")
         self.catalog["grids"]["32N"].update(width=3, height=2)
         patcher = patch(
             "eopf4ai.store.load_packaged_grid_catalog", return_value=self.catalog
@@ -83,6 +83,14 @@ class CreateStoreTests(unittest.TestCase):
         self.assertEqual(root["tile_id"][:].tolist(), ["", ""])
         with xr.open_zarr(self.path, consolidated=False, chunks=None) as ds:
             np.testing.assert_array_equal(ds.time.values, timestamps.to_numpy())
+            self.assertIn("tile_id", ds.coords)
+            self.assertEqual(ds.tile_id.dims, ("time",))
+            self.assertEqual(ds.tile_id.values.tolist(), ["", ""])
+        writable = zarr.open_group(self.path, mode="r+")
+        writable["tile_id"][0] = "32TMT"
+        with xr.open_zarr(self.path, consolidated=False, chunks=None) as ds:
+            self.assertEqual(ds.tile_id.values.tolist(), ["32TMT", ""])
+        validate_store(self.path, cube)
         self.assertEqual(root["B02"].shape, (2, 2, 3))
 
     def test_inconsistent_spatial_metadata_is_rejected(self):
@@ -122,7 +130,7 @@ class CreateStoreTests(unittest.TestCase):
         self.assertFalse(self.path.exists())
 
     def test_custom_codecs_are_rejected_before_store_creation(self):
-        profile = load_mission_profile()
+        profile = load_packaged_profile("sen2l1c")
         profile["storage"]["codecs"] = [{"name": "zstd", "configuration": {"level": 3}}]
         cube = Cube.model_validate(
             {**profile, "id": "test", "grid": self.catalog["grids"]["32N"]}

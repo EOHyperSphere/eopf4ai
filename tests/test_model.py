@@ -5,7 +5,7 @@ import unittest
 from pydantic import ValidationError
 
 from eopf4ai.model import Cube
-from eopf4ai.resources import load_grid_catalog, load_mission_profile
+from eopf4ai.resources import load_packaged_grid_catalog, load_packaged_profile
 from tests.support import profile_data
 
 
@@ -28,6 +28,15 @@ class ModelTests(unittest.TestCase):
             (cube.variables[-1].encoding.dtype, cube.variables[-1].resampling_method),
             ("int8", "nearest"),
         )
+
+    def test_unknown_profile_fields_are_rejected(self):
+        for section in (None, "provenance", "storage"):
+            with self.subTest(section=section):
+                data = profile_data()
+                target = data if section is None else data[section]
+                target["unknown_field"] = "unexpected"
+                with self.assertRaises(ValidationError):
+                    Cube.model_validate(data)
 
     def test_invalid_crs(self):
         data = profile_data()
@@ -67,16 +76,8 @@ class ModelTests(unittest.TestCase):
     def test_invalid_encodings_resampling_and_storage_shapes(self):
         cases = (
             (
-                "10 m variables",
-                lambda d: d["variables"][1].update(resampling_method="nearest"),
-            ),
-            (
                 "reflectance must use int16",
                 lambda d: d["variables"][0]["encoding"].update(dtype="int8"),
-            ),
-            (
-                "classification must use int8",
-                lambda d: d["variables"][-1]["encoding"].update(dtype="int16"),
             ),
             (
                 "chunks must contain positive",
@@ -115,6 +116,16 @@ class ModelTests(unittest.TestCase):
                         Cube.model_validate(data).variables[index].resampling_method
                     )
 
+    def test_source_resolution_and_categorical_dtype_are_not_sentinel_specific(self):
+        data = profile_data()
+        data["variables"][1].update(
+            source_resolution_m=300, resampling_method="bilinear"
+        )
+        data["variables"][-1]["encoding"]["dtype"] = "int16"
+        cube = Cube.model_validate(data)
+        self.assertEqual(cube.variables[1].source_resolution_m, 300)
+        self.assertEqual(cube.variables[-1].encoding.dtype, "int16")
+
     def test_invalid_resampling_values(self):
         for method in ("none", "", "lilinear"):
             with self.subTest(method=method):
@@ -132,8 +143,8 @@ class ModelTests(unittest.TestCase):
 
 class GridCatalogTests(unittest.TestCase):
     def test_all_zones_resolve_and_enclose_standard_bounds(self):
-        profile = load_mission_profile()
-        catalog = load_grid_catalog()
+        profile = load_packaged_profile("sen2l1c")
+        catalog = load_packaged_grid_catalog("utm-10m")
         grids = catalog["grids"]
         self.assertEqual(len(grids), 120)
         for hemisphere, suffix in (("north", "N"), ("south", "S")):

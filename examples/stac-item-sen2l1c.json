@@ -3,8 +3,7 @@
   "stac_version": "1.0.0",
   "stac_extensions": [
     "https://stac-extensions.github.io/datacube/v2.3.0/schema.json",
-    "https://stac-extensions.github.io/projection/v2.1.0/schema.json",
-    "https://example.org/eopf4ai/stac/v0.1.0/schema.json"
+    "https://stac-extensions.github.io/projection/v2.1.0/schema.json"
   ],
   "id": "example-s2-subset-32n",
   "geometry": {
@@ -204,21 +203,6 @@
         "variable_type": "auxiliary",
         "description": "Illustrative classification layer; source and resolution to be confirmed."
       }
-    },
-    "eopf4ai:subset": {
-      "asset": "zarr",
-      "time": [
-        0,
-        1
-      ],
-      "y": [
-        432901,
-        433001
-      ],
-      "x": [
-        33398,
-        33498
-      ]
     }
   },
   "links": [],
@@ -229,7 +213,21 @@
       "roles": [
         "data"
       ],
-      "title": "Sentinel-2 L1C UTM 32N example cube"
+      "title": "Sentinel-2 L1C UTM 32N example cube",
+      "eopf4ai:subset": {
+        "time": [
+          0,
+          1
+        ],
+        "y": [
+          432901,
+          433001
+        ],
+        "x": [
+          33398,
+          33498
+        ]
+      }
     }
   }
 }

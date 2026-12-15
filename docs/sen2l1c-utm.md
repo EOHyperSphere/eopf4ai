@@ -2,7 +2,7 @@
 
 This is an early EOPF4AI proposal for a Sentinel-2 L1C cube, not an agreed standard or
 a CPM product model. It follows the four layers in the [workshop overview](https://github.com/EOHyperSphere/eopf4ai/blob/main/attic/specification_overview/00-eopf4ai-overview.md).
-The [shared profile](../eopf4ai/profiles/sen2l1c.json) and
+The [shared profile](../src/eopf4ai/profiles/sen2l1c.json) and
 [STAC Item](../examples/stac-item-sen2l1c.json) contain synthetic values.
 
 ## 1. Structure
@@ -33,26 +33,18 @@ mask handling and cross-zone reprojection may need additional operations.
 
 ### Shared profile and UTM grid catalog
 
-[sen2l1c.json](../eopf4ai/profiles/sen2l1c.json) describes the common
+[sen2l1c.json](../src/eopf4ai/profiles/sen2l1c.json) describes the common
 10 m Sentinel-2 L1C bands, coordinates and storage settings.
 The band descriptions include Sentinel-2A and Sentinel-2B central wavelengths
 from the [Sentinel Hub L1C band reference](https://docs.sentinel-hub.com/api/latest/data/sentinel-2-l1c/#available-bands-and-data).
-[utm-10m.json](../eopf4ai/grids/utm-10m.json) describes rectangular
+[utm-10m.json](../src/eopf4ai/grids/utm-10m.json) describes rectangular
 10 m grids for all 60 WGS 84 UTM zones in both hemispheres. Select an entry
 such as `32N` and combine it with the profile to make a concrete cube:
 
 ```python
-from eopf4ai.model import Cube
-from eopf4ai.resources import load_grid_catalog, load_mission_profile
+from eopf4ai.store import load_cube_profile
 
-profile = load_mission_profile()
-catalog = load_grid_catalog()
-cube = Cube.model_validate({
-    **profile,
-    "id": "s2-l1c-utm32n",
-    "title": "Sentinel-2 L1C UTM zone 32N cube",
-    "grid": catalog["grids"]["32N"],
-})
+cube = load_cube_profile("sen2l1c", "32N")
 ```
 
 Create an empty store directly from the two files and a grid identifier:
@@ -82,8 +74,8 @@ are initially empty strings and must be filled when ingesting the matching tiles
 Data arrays use the profile's chunking, sharding, fill values and encoding
 attributes. Custom codecs are not yet supported. The current model validates
 the Sentinel-2 L1C profile and 10 m UTM grids; support for other missions will
-require extending the model. The CLI validator consumes a complete cube
-description: save `cube.model_dump_json(indent=2)` to use it with the CLI.
+require extending the model. The CLI resolves the same profile from the mission
+name and UTM zone.
 
 Each data variable declares the pilot [proj v0.1](https://github.com/zarr-conventions/proj/blob/v0.1/README.md)
 and [spatial v0.1](https://github.com/zarr-conventions/spatial/blob/v0.1/README.md)
@@ -127,7 +119,7 @@ missing data and licensing require further work.
 
 ## 3. Physical storage
 
-The [Pydantic profile](../eopf4ai/model.py) places per-array packed `dtype`,
+The [Pydantic profile](../src/eopf4ai/model.py) places per-array packed `dtype`,
 `scale_factor`, `add_offset` and `nodata` under `encoding`: spectral bands are `int16`
 on disk; classification is `int8`. This is a profile description, not a literal
 `zarr.json` object. Zarr v3 array metadata contains the actual stored data type;
@@ -139,37 +131,39 @@ account for the source product's actual calibration. Source and output
 calibration may differ; if output slices have differing calibration, per-slice encoding
 or normalization must be designed. Nodata, rounding, saturation and
 overflow policies remain unresolved. Packing bilinearly interpolated values into
-integers entails quantisation. Specifications of chunking, sharding, codecs and fill 
-policy are currently open, and will be determined pragmatically based on tests
- of compression performance and throughput.
+integers entails quantisation. The current profile specifies chunk and shard shapes and nodata fill values.
+Codec selection and performance tuning remain open.
 
-For this prototype, a Zarr group declares root attributes `eopf4ai:profile` and
-`eopf4ai:grid` matching the profile. Arrays have Zarr v3 `dimension_names`, and data
+For this prototype, a Zarr group declares root attributes `eopf4ai:profile`,
+`eopf4ai:source_product_type`, `eopf4ai:processing_software`,
+`eopf4ai:processing_version` and `eopf4ai:license`. Arrays have Zarr v3 `dimension_names`, and data
 arrays declare the profile's `resampling_method` attribute when specified. The
 coordinate keys (`time`, `tile_id`, `x` and `y`) and variable names identify
 arrays at the Zarr root; no separate paths are needed for this layout. A real store also
 needs a way to distinguish unpopulated coverage,
 nodata and quality flags. The cube-level `license` describes reuse rights for the
-output; provenance records its source products and processing history.
+output; the root provenance attributes record the source product type and processing
+software and version.
 
 ## 4. Discovery and subset access
 
 A STAC Item represents a **small rectangular subset** of a cube. The proposed local
-[EOPF4AI STAC extension schema](../eopf4ai/schemas/stac/eopf4ai-stac-item.schema.json)
-requires `properties.eopf4ai:subset` with:
+[EOPF4AI STAC extension schema](../src/eopf4ai/stac_schemas/eopf4ai-stac-item.schema.json)
+requires `eopf4ai:subset` on at least one asset, containing:
 
-- `asset`: the Item asset key pointing to the Zarr group;
 - `time`, `y`, `x`: zero-based `[start, stop]` index pairs, with an inclusive start
   and exclusive stop, applied in the profile's `(time, y, x)` axis order.
 
-A client can select `array[t0:t1, y0:y1, x0:x1]` for each variable. Time indices
+The subset ranges refer to the Zarr group identified by that asset’s `href`. A client
+can select `array[t0:t1, y0:y1, x0:x1]` for each variable. Time indices
 preserve distinct tiles even when timestamps are equal. The Item's STAC geometry,
 bbox and time describe the subset, while Datacube and Projection extension fields
 describe its dimensions and CRS. The synthetic example uses one time slice and a
 100 × 100 spatial window. The item granularity, non-contiguous selections, exact
 geometry/time derivation, store versioning and stable array references need agreement.
-The draft schema URI under `example.org` is a placeholder identifier, **not a
-published endpoint**. The validator uses the local schema and never fetches that URI.
+The draft EOPF4AI schema is checked locally and is not declared as a STAC extension
+until a schema is published at a stable URL. PySTAC alone does not validate the draft
+subset property.
 
 The [EOPF STAC extension](https://github.com/CS-SI/eopf-stac-extension) defines fields
 such as datatake, datastrip, instrument and origin time. They can describe individual
@@ -186,32 +180,29 @@ The Pixi configuration and lock file define the Python environment. From the roo
 ```sh
 pixi install
 pixi run test
-pixi run example
 ```
 
-The example creates a synthetic Zarr store in a temporary directory in the repository,
-validates the store and STAC Item, prints an xarray view, then removes the directory,
-including if validation fails. The view shows stored integer values because the example
-does not specify scale and offset. For your own data, the validator has two main operations:
-
+Run the [example notebook](../examples/example_sen2l1c_utm32n.ipynb) from the
+`examples` directory to create the store and validate it and the STAC Item. Store
+creation does not overwrite an existing path. The validator has two CLI operations:
 ```sh
-pixi run validate zarr /path/to/cube.zarr --profile /path/to/cube-profile.json
-pixi run validate stac examples/stac-item-sen2l1c.json --store /path/to/cube.zarr --profile /path/to/cube-profile.json
+pixi run validate zarr /path/to/cube.zarr --mission-profile sen2l1c --utm-zone 32N
+pixi run validate stac examples/stac-item-sen2l1c.json
 ```
 
-1. `stac` checks STAC core plus the local EOPF4AI schema, verifies that the asset key
-   exists and that every interval has positive length. Add `--extensions` to also
-   validate the other declared STAC extensions; fetching their published schemas and
-   references requires network access. With `--store` and `--profile`, it additionally
-   validates the supplied local store and checks the index bounds. The user must ensure
-   the supplied store is the asset referenced by the Item; the tool does not verify
-   the URL or compare geometry/time with the selected data.
-2. `zarr` opens a local Zarr v3 group and checks the profile/grid attributes, array
-   paths, dimensions, shapes, storage dtypes, resampling methods, coordinate lengths
-   and logical coordinate dtypes. It checks scale and offset when specified in the
-   profile. It does not read all coordinate/pixel values or prove correct coverage,
-   scaling, interpolation, source lineage, encoding, codecs, chunk/shard performance,
-   or scientific validity. It cannot certify unresolved profile fields.
+1. `stac` checks STAC core, declared extensions and the local EOPF4AI schema. It
+   resolves each asset with a subset relative to the Item, then checks the
+   index ranges against its coordinate array lengths. The asset must be accessible;
+   remote assets and published extension schemas may require network access. This
+   does not validate the store against a cube profile or compare its geometry/time
+   with the selected data.
+2. `zarr` checks root attributes, array paths, dimensions, shapes, dtypes,
+   declared chunk and shard shapes, fill values, variable attributes, GeoZarr
+   metadata and every spatial coordinate value against the profile. It also checks
+   the time and tile ID coordinate types and lengths. It does not inspect all pixel
+   values or prove coverage, interpolation, source lineage or scientific validity.
+   Profile fields not represented in the store cannot be verified, and custom profile
+   codecs are not supported. Chunk and shard performance is not assessed.
 
 The Zarr command first validates the **profile description** with the Pydantic model.
 The profile groups structure, metadata and array encoding; the STAC extension has its

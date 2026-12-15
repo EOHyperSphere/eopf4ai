@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from eopf4ai.model import Cube
-from eopf4ai.resources import load_grid_catalog, load_mission_profile
+from eopf4ai.resources import load_packaged_grid_catalog, load_packaged_profile
 from eopf4ai.store import create_cube_store
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,8 +16,8 @@ EXAMPLES = ROOT / "examples"
 
 
 def profile_data():
-    profile = load_mission_profile()
-    catalog = load_grid_catalog()
+    profile = load_packaged_profile("sen2l1c")
+    catalog = load_packaged_grid_catalog("utm-10m")
     grid = catalog["grids"]["31N"]
     grid.update(origin_x=500000, origin_y=1000, width=100, height=100)
     return {**profile, "id": "test-cube", "grid": grid}
@@ -25,7 +25,7 @@ def profile_data():
 
 def item_data():
     item = json.loads((EXAMPLES / "stac-item-sen2l1c.json").read_text())
-    item["properties"]["eopf4ai:subset"].update(x=[0, 100], y=[0, 100])
+    item["assets"]["zarr"]["eopf4ai:subset"].update(x=[0, 100], y=[0, 100])
     return item
 
 

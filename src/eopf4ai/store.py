@@ -23,21 +23,25 @@ def create_zarr_store(
     are allowed. Existing paths are never overwritten. The current Cube model supports
     the Sentinel-2 L1C profile and 10 m UTM grids.
     """
+    cube = load_cube_profile(mission_profile, utm_zone)
+    create_cube_store(path, cube, time_axis=time_axis)
+    return cube
+
+
+def load_cube_profile(mission_profile: str, utm_zone: str) -> Cube:
     profile_data = load_packaged_profile(mission_profile)
     catalog = load_packaged_grid_catalog(profile_data["grid_catalog"])
     try:
         grid = catalog["grids"][utm_zone]
     except (KeyError, TypeError) as exc:
         raise ValueError(f"UTM zone {utm_zone!r} not found in catalog") from exc
-    cube = Cube.model_validate(
+    return Cube.model_validate(
         {
             **profile_data,
             "id": f"{profile_data['profile']}-{utm_zone.lower()}",
             "grid": grid,
         }
     )
-    create_cube_store(path, cube, time_axis=time_axis)
-    return cube
 
 
 def create_cube_store(path: str | Path, cube: Cube, *, time_axis: np.ndarray) -> None:
@@ -69,8 +73,9 @@ def create_cube_store(path: str | Path, cube: Cube, *, time_axis: np.ndarray) ->
     root.attrs.update(
         {
             "eopf4ai:profile": cube.profile,
-            "eopf4ai:grid": cube.grid.model_dump(),
-            "eopf4ai:provenance": cube.provenance.model_dump(),
+            "eopf4ai:source_product_type": cube.provenance.source_product_type,
+            "eopf4ai:processing_software": cube.provenance.processing_software,
+            "eopf4ai:processing_version": cube.provenance.processing_version,
             "eopf4ai:license": cube.license,
         }
     )
@@ -98,9 +103,21 @@ def create_cube_store(path: str | Path, cube: Cube, *, time_axis: np.ndarray) ->
             attributes={"units": getattr(cube.coordinates, name).units},
         )
 
+    spatial_attrs = geozarr_attributes(grid, cube.geozarr)
     for variable in cube.variables:
         encoding = variable.encoding
-        array = root.create_array(
+        attrs = {**spatial_attrs, "coordinates": "tile_id"}
+        if variable.resampling_method is not None:
+            attrs["resampling_method"] = variable.resampling_method
+        for name in ("units", "description"):
+            value = getattr(variable, name)
+            if value:
+                attrs[name] = value
+        for name in ("scale_factor", "add_offset"):
+            value = getattr(encoding, name)
+            if value is not None:
+                attrs[name] = value
+        root.create_array(
             variable.name,
             shape=(time_steps, grid.height, grid.width),
             dtype=encoding.dtype,
@@ -108,15 +125,5 @@ def create_cube_store(path: str | Path, cube: Cube, *, time_axis: np.ndarray) ->
             shards=cube.storage.shards,
             fill_value=encoding.nodata,
             dimension_names=variable.dimensions,
-            attributes=geozarr_attributes(grid, cube.geozarr),
+            attributes=attrs,
         )
-        if variable.resampling_method is not None:
-            array.attrs["resampling_method"] = variable.resampling_method
-        if variable.units:
-            array.attrs["units"] = variable.units
-        if variable.description:
-            array.attrs["description"] = variable.description
-        for name in ("scale_factor", "add_offset"):
-            value = getattr(encoding, name)
-            if value is not None:
-                array.attrs[name] = value

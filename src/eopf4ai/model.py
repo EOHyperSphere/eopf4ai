@@ -1,4 +1,4 @@
-"""First draft of a Sentinel-2 L1C, 10 m UTM cube description."""
+"""First draft of a data model description."""
 
 from typing import Literal
 
@@ -42,15 +42,13 @@ class Variable(StrictModel):
     kind: Literal["reflectance", "categorical", "quality"]
     dimensions: tuple[Literal["time"], Literal["y"], Literal["x"]] = ("time", "y", "x")
     encoding: ArrayEncoding
-    source_resolution_m: Literal[10, 20, 60] | None
+    source_resolution_m: int | None
     resampling_method: Literal["bilinear", "nearest"] | None = None
     units: str = ""
     description: str = ""
 
     @model_validator(mode="after")
     def check_resampling(self):
-        if self.source_resolution_m == 10 and self.resampling_method is not None:
-            raise ValueError("10 m variables must not declare upsampling")
         if (
             self.kind in ("categorical", "quality")
             and self.resampling_method == "bilinear"
@@ -62,13 +60,10 @@ class Variable(StrictModel):
             raise ValueError("reflectance must use int16 storage")
         if (
             self.kind == "reflectance"
-            and self.source_resolution_m in (20, 60)
             and self.resampling_method is not None
             and self.resampling_method != "bilinear"
         ):
             raise ValueError("coarser reflectance must use bilinear interpolation")
-        if self.kind == "categorical" and self.encoding.dtype != "int8":
-            raise ValueError("classification must use int8 storage")
         return self
 
 
@@ -79,7 +74,6 @@ class Storage(StrictModel):
     chunks: tuple[int, int, int] | None = None
     shards: tuple[int, int, int] | None = None
     codecs: list[dict] = Field(default_factory=list)
-    fill_policy: str = ""
 
     @model_validator(mode="after")
     def check_shapes(self):
@@ -98,11 +92,8 @@ class Storage(StrictModel):
 
 class Provenance(StrictModel):
     source_product_type: Literal["S02MSIL1C"] = "S02MSIL1C"
-    source_products: list[str] = Field(default_factory=list)
     processing_software: str = ""
     processing_version: str = ""
-    overlap_policy: str = ""
-    nodata_handling: str = ""
 
 
 class Coordinate(StrictModel):
@@ -157,7 +148,7 @@ class GeoZarr(StrictModel):
     def check_requirements(self):
         names = [entry.name for entry in self.conventions]
         if len(names) != 2 or set(names) != {"proj", "spatial"}:
-            raise ValueError("geozarr requires proj and spatial v0.1 exactly once")
+            raise ValueError("geozarr requires proj and spatial exactly once")
         required = {
             "proj:code",
             "spatial:dimensions",
@@ -182,7 +173,6 @@ class Cube(StrictModel):
     grid_catalog: Literal["utm-10m"]
     grid_resolution_m: Literal[10]
     id: str = Field(min_length=1)
-    title: str = ""
     grid: Grid
     geozarr: GeoZarr
     time_semantics: str = ""

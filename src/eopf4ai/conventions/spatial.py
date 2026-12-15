@@ -1,11 +1,14 @@
-"""Zarr spatial convention v0.1."""
+"""Zarr spatial convention"""
 
 from ..model import Grid
 
 CONVENTION = {
     "uuid": "689b58e2-cf7b-45e0-9fff-9cfc0883d6b4",
     "name": "spatial",
-    "schema_url": "https://raw.githubusercontent.com/zarr-conventions/spatial/refs/tags/v0.1/schema.json",
+    "schema_url": (
+        "https://raw.githubusercontent.com/zarr-conventions/"
+        "spatial/refs/tags/v0.1/schema.json"
+    ),
     "spec_url": "https://github.com/zarr-conventions/spatial/blob/v0.1/README.md",
 }
 
