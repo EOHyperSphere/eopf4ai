@@ -13,12 +13,12 @@ from eopf4ai.validation import validate_stac, validate_store, validate_subset_bo
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def profile_data():
-    return json.loads((ROOT / "examples/sen2l1c-utm-cube.json").read_text())
+def profile_data(variant: str = "utm"):
+    return json.loads((ROOT / f"examples/sen2l1c-{variant}-cube.json").read_text())
 
 
-def item_data():
-    return json.loads((ROOT / "examples/sen2l1c-utm-stac-item.json").read_text())
+def item_data(variant: str = "utm"):
+    return json.loads((ROOT / f"examples/sen2l1c-{variant}-stac-item.json").read_text())
 
 
 class ModelTests(unittest.TestCase):
@@ -82,13 +82,15 @@ class ModelTests(unittest.TestCase):
 
 class StacTests(unittest.TestCase):
     def test_item(self):
-        validate_stac(item_data())
+        for variant in "utm", "healpix":
+            validate_stac(item_data(variant), variant=variant)
 
     def test_missing_subset(self):
-        data = item_data()
-        del data["properties"]["eopf4ai:utm-subset"]
-        with self.assertRaises(SchemaError):
-            validate_stac(data)
+        for variant in "utm", "healpix":
+            data = item_data(variant)
+            del data["properties"][f"eopf4ai:{variant}-subset"]
+            with self.assertRaises(SchemaError):
+                validate_stac(data, variant=variant)
 
     def test_invalid_bounds_and_asset(self):
         data = item_data()
