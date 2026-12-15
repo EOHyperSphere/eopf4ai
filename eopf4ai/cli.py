@@ -21,6 +21,11 @@ def main():
         action="store_true",
         help="also validate other declared extensions (network required)",
     )
+    stac.add_argument(
+        "--healpix",
+        action="store_true",
+        help="validate as a HEALPix item (without this flag, validate as UTM)",
+    )
     stac.add_argument("--store", type=Path, help="local store to check subset bounds")
     stac.add_argument(
         "--profile", type=Path, help="cube profile, required with --store"
@@ -34,7 +39,7 @@ def main():
     try:
         if args.command == "stac":
             data = json.loads(args.file.read_text())
-            validate_stac(data, args.extensions)
+            validate_stac(data, args.extensions, args.healpix)
             if bool(args.store) != bool(args.profile):
                 raise ValueError("--store and --profile must be supplied together")
             if args.store:
