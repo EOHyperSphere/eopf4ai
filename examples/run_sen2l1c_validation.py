@@ -14,7 +14,7 @@ from examples.create_sen2l1c_store import PROFILE_PATH, create_store
 
 root = Path(__file__).resolve().parent.parent
 profile = Cube.model_validate_json(PROFILE_PATH.read_text())
-item = json.loads((root / "examples/sen2l1c-stac-item.json").read_text())
+item = json.loads((root / "examples/sen2l1c-utm-stac-item.json").read_text())
 
 with TemporaryDirectory(prefix="sen2l1c-example-", dir=root) as temporary_dir:
     store = Path(temporary_dir) / "cube.zarr"
