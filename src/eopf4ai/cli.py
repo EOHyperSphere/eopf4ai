@@ -32,7 +32,7 @@ def main():
     try:
         if args.command == "stac":
             item = pystac.read_file(str(args.file.resolve()))
-            validate_stac(item, args.healpix)
+            validate_stac(item, "healpix" if args.healpix else "utm")
         else:
             profile = load_cube_profile(args.mission_profile, args.utm_zone)
             validate_store(args.store, profile)

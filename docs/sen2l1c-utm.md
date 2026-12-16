@@ -2,8 +2,8 @@
 
 This is an early EOPF4AI proposal for a Sentinel-2 L1C UTM cube, not an agreed standard
 or a CPM product model. It follows the four layers in the [workshop overview](https://github.com/EOHyperSphere/eopf4ai/blob/main/attic/specification_overview/00-eopf4ai-overview.md).
-The UTM [shared profile](../src/eopf4ai/profiles/sen2l1c.json) and
-[STAC Item](../examples/stac-item-sen2l1c-utm.json) contain synthetic values.
+The UTM [shared profile](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/profiles/sen2l1c.json) and
+[STAC Item](https://github.com/EOHyperSphere/eopf4ai/blob/main/examples/stac-item-sen2l1c-utm.json) contain synthetic values.
 
 ## 1. Structure
 
@@ -30,11 +30,11 @@ cross-zone reprojection may need additional operations.
 
 ### Shared profile and UTM grid catalog
 
-[sen2l1c.json](../src/eopf4ai/profiles/sen2l1c.json) describes the common
+[sen2l1c.json](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/profiles/sen2l1c.json) describes the common
 10 m Sentinel-2 L1C bands, coordinates and storage settings.
 The band descriptions include Sentinel-2A and Sentinel-2B central wavelengths
 from the [Sentinel Hub L1C band reference](https://docs.sentinel-hub.com/api/latest/data/sentinel-2-l1c/#available-bands-and-data).
-[utm-10m.json](../src/eopf4ai/grids/utm-10m.json) describes rectangular
+[utm-10m.json](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/grids/utm-10m.json) describes rectangular
 10 m grids for all 60 WGS 84 UTM zones in both hemispheres. Select an entry
 such as `32N` and combine it with the profile to make a concrete cube:
 
@@ -116,7 +116,7 @@ missing data and licensing require further work.
 
 ## 3. Physical storage
 
-The [Pydantic profile](../src/eopf4ai/model.py) places per-array packed `dtype`,
+The [Pydantic profile](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/model.py) places per-array packed `dtype`,
 `scale_factor`, `add_offset` and `fill_value` under `encoding`: spectral bands are `int16`
 on disk. This is a profile description, not a literal
 `zarr.json` object. Zarr v3 array metadata contains the actual stored data type;
@@ -146,8 +146,8 @@ software and version.
 ## 4. Discovery and subset access
 
 A STAC Item represents a **small rectangular subset** of a cube. The proposed local
-[EOPF4AI STAC extension schema](../src/eopf4ai/stac_schemas/eopf4ai-utm-stac-item.schema.json)
-requires `eopf4ai:subset` on at least one asset, containing:
+[EOPF4AI STAC extension schema](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/stac_schemas/eopf4ai-utm-stac-item.json)
+requires `eopf4ai:utm-subset` on at least one asset, containing:
 
 - `time`, `y`, `x`: zero-based `[start, stop]` index pairs, with an inclusive start
   and exclusive stop, applied in the profile's `(time, y, x)` axis order.
@@ -162,6 +162,11 @@ geometry/time derivation, store versioning and stable array references need agre
 The draft EOPF4AI schema is checked locally and is not declared as a STAC extension
 until a schema is published at a stable URL. PySTAC alone does not validate the draft
 subset property.
+
+The draft [HEALPix example](https://github.com/EOHyperSphere/eopf4ai/blob/main/examples/stac-item-sen2l1c-healpix.json)
+uses `eopf4ai:healpix-subset` on an asset. Its `time` range and consecutive
+`cell_id` start/stop pairs are half-open. The [HEALPix schema](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/stac_schemas/eopf4ai-healpix-stac-item.json)
+is validated locally; checking the ranges against a HEALPix store is not yet supported.
 
 The [EOPF STAC extension](https://github.com/CS-SI/eopf-stac-extension) defines fields
 such as datatake, datastrip, instrument and origin time. They can describe individual
@@ -180,7 +185,7 @@ pixi install
 pixi run tests
 ```
 
-Run the [example notebook](../examples/example_sen2l1c_utm32n.ipynb) from the
+Run the [example notebook](https://github.com/EOHyperSphere/eopf4ai/blob/main/examples/example_sen2l1c_utm32n.ipynb) from the
 `examples` directory to create the store and validate it and the STAC Item. Store
 creation does not overwrite an existing path. The validator has two CLI operations:
 ```sh

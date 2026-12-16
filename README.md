@@ -16,7 +16,6 @@ standard or a production-ready implementation.
   metadata, storage and discovery model, with open questions and validation details
 - [Workshop minutes](attic/workshop/02-meeting-minutes.md) and
   [four-layer overview](attic/specification_overview/00-eopf4ai-overview.md)
-- [Input documents](attic/inputs/)
 
 The `docs/` directory is the starting point for a future Zensical website; it is
 currently intended to be read in the repository.
@@ -59,9 +58,9 @@ for details and limitations.
 | [src/eopf4ai/](src/eopf4ai/) | Packaged profiles, grids, schemas and cube code |
 | [examples/](examples/) | Synthetic STAC Item and store examples |
 | [tests/](tests/) | Model, STAC and Zarr validation tests |
-| [attic/](attic/) | Workshop material, earlier overview and project inputs |
+| [attic/](attic/) | Workshop material, earlier overview |
 
-The [draft EOPF4AI subset schema](src/eopf4ai/stac_schemas/eopf4ai-utm-stac-item.schema.json)
+The [draft EOPF4AI subset schema](src/eopf4ai/stac_schemas/eopf4ai-utm-stac-item.json)
 is checked locally; it is not yet a published STAC extension.
 
 ## Development

@@ -21,16 +21,32 @@
       "additionalProperties": {
         "type": "object",
         "properties": {
-          "eopf4ai:subset": {
+          "eopf4ai:utm-subset": {
             "$ref": "#/$defs/subset"
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "eopf4ai:utm-subset"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "pattern": "^application/vnd[.+]zarr;\\s*version=3(?:\\s*;|\\s*$)"
+                }
+              }
+            }
+          }
+        ]
       },
       "not": {
         "additionalProperties": {
           "not": {
             "required": [
-              "eopf4ai:subset"
+              "eopf4ai:utm-subset"
             ]
           }
         }

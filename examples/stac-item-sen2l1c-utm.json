@@ -3,12 +3,7 @@
   "stac_version": "1.0.0",
   "stac_extensions": [
     "https://stac-extensions.github.io/datacube/v2.3.0/schema.json",
-<<<<<<<< HEAD:examples/sen2l1c-utm-stac-item.json
-    "https://stac-extensions.github.io/projection/v2.1.0/schema.json",
-    "https://example.org/eopf4ai/stac/v0.1.0/utm-schema.json"
-========
     "https://stac-extensions.github.io/projection/v2.1.0/schema.json"
->>>>>>>> 7104bac (add sen2 example):examples/stac-item-sen2l1c.json
   ],
   "id": "example-s2-subset-32n",
   "geometry": {
@@ -199,41 +194,18 @@
         ],
         "variable_type": "data"
       }
-<<<<<<<< HEAD:examples/sen2l1c-utm-stac-item.json
-    },
-    "eopf4ai:utm-subset": {
-      "asset": "zarr",
-      "time": [
-        0,
-        1
-      ],
-      "y": [
-        0,
-        100
-      ],
-      "x": [
-        0,
-        100
-      ]
-========
->>>>>>>> 7104bac (add sen2 example):examples/stac-item-sen2l1c.json
     }
   },
   "links": [],
   "assets": {
     "zarr": {
-<<<<<<<< HEAD:examples/sen2l1c-utm-stac-item.json
-      "href": "https://example.com/illustrative-cube.zarr",
-      "type": "application/vnd+zarr; version=3",
-========
       "href": "data/sen2l1c_utm32n.zarr",
-      "type": "application/vnd+zarr",
->>>>>>>> 7104bac (add sen2 example):examples/stac-item-sen2l1c.json
+      "type": "application/vnd+zarr; version=3",
       "roles": [
         "data"
       ],
       "title": "Sentinel-2 L1C UTM 32N example cube",
-      "eopf4ai:subset": {
+      "eopf4ai:utm-subset": {
         "time": [
           0,
           1
