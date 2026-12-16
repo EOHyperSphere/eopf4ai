@@ -1,23 +1,27 @@
 {
   "model_version": "0.1.0",
   "profile": "sen2l1c-utm-10m",
-  "id": "example-s2-l1c-utm31n",
-  "title": "Illustrative Sentinel-2 L1C UTM cube",
-  "grid": {
-    "zone": 31,
-    "hemisphere": "north",
-    "epsg": 32631,
-    "resolution_m": 10,
-    "origin_x": 500000,
-    "origin_y": 1000,
-    "width": 100,
-    "height": 100
+  "grid_catalog": "utm-10m",
+  "grid_resolution_m": 10,
+  "geozarr": {
+    "conventions": [
+      {"name": "proj", "version": "0.1"},
+      {"name": "spatial", "version": "0.1"}
+    ],
+    "required_attributes": [
+      "proj:code",
+      "spatial:dimensions",
+      "spatial:transform_type",
+      "spatial:transform",
+      "spatial:shape",
+      "spatial:bbox",
+      "spatial:registration"
+    ]
   },
   "time_semantics": "One time index per source EOPF Zarr tile; duplicate timestamps are allowed.",
   "variables": [
     {
-      "name": "B01",
-      "path": "reflectance/B01",
+      "name": "b01",
       "kind": "reflectance",
       "dimensions": [
         "time",
@@ -26,18 +30,17 @@
       ],
       "source_resolution_m": 60,
       "units": "1",
-      "description": "",
+      "description": "Coastal aerosol; central wavelength: 442.7 nm (Sentinel-2A), 442.3 nm (Sentinel-2B).",
       "encoding": {
         "dtype": "int16",
-        "scale_factor": null,
-        "add_offset": null,
-        "nodata": null
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
       },
       "resampling_method": "bilinear"
     },
     {
-      "name": "B02",
-      "path": "reflectance/B02",
+      "name": "b02",
       "kind": "reflectance",
       "dimensions": [
         "time",
@@ -46,17 +49,16 @@
       ],
       "source_resolution_m": 10,
       "units": "1",
-      "description": "",
+      "description": "Blue; central wavelength: 492.4 nm (Sentinel-2A), 492.1 nm (Sentinel-2B).",
       "encoding": {
         "dtype": "int16",
-        "scale_factor": null,
-        "add_offset": null,
-        "nodata": null
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
       }
     },
     {
-      "name": "B03",
-      "path": "reflectance/B03",
+      "name": "b03",
       "kind": "reflectance",
       "dimensions": [
         "time",
@@ -65,17 +67,16 @@
       ],
       "source_resolution_m": 10,
       "units": "1",
-      "description": "",
+      "description": "Green; central wavelength: 559.8 nm (Sentinel-2A), 559.0 nm (Sentinel-2B).",
       "encoding": {
         "dtype": "int16",
-        "scale_factor": null,
-        "add_offset": null,
-        "nodata": null
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
       }
     },
     {
-      "name": "B04",
-      "path": "reflectance/B04",
+      "name": "b04",
       "kind": "reflectance",
       "dimensions": [
         "time",
@@ -84,17 +85,16 @@
       ],
       "source_resolution_m": 10,
       "units": "1",
-      "description": "",
+      "description": "Red; central wavelength: 664.6 nm (Sentinel-2A), 665.0 nm (Sentinel-2B).",
       "encoding": {
         "dtype": "int16",
-        "scale_factor": null,
-        "add_offset": null,
-        "nodata": null
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
       }
     },
     {
-      "name": "B05",
-      "path": "reflectance/B05",
+      "name": "b05",
       "kind": "reflectance",
       "dimensions": [
         "time",
@@ -103,18 +103,17 @@
       ],
       "source_resolution_m": 20,
       "units": "1",
-      "description": "",
+      "description": "Vegetation red edge; central wavelength: 704.1 nm (Sentinel-2A), 703.8 nm (Sentinel-2B).",
       "encoding": {
         "dtype": "int16",
-        "scale_factor": null,
-        "add_offset": null,
-        "nodata": null
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
       },
       "resampling_method": "bilinear"
     },
     {
-      "name": "B06",
-      "path": "reflectance/B06",
+      "name": "b06",
       "kind": "reflectance",
       "dimensions": [
         "time",
@@ -123,18 +122,17 @@
       ],
       "source_resolution_m": 20,
       "units": "1",
-      "description": "",
+      "description": "Vegetation red edge; central wavelength: 740.5 nm (Sentinel-2A), 739.1 nm (Sentinel-2B).",
       "encoding": {
         "dtype": "int16",
-        "scale_factor": null,
-        "add_offset": null,
-        "nodata": null
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
       },
       "resampling_method": "bilinear"
     },
     {
-      "name": "B07",
-      "path": "reflectance/B07",
+      "name": "b07",
       "kind": "reflectance",
       "dimensions": [
         "time",
@@ -143,18 +141,17 @@
       ],
       "source_resolution_m": 20,
       "units": "1",
-      "description": "",
+      "description": "Vegetation red edge; central wavelength: 782.8 nm (Sentinel-2A), 779.7 nm (Sentinel-2B).",
       "encoding": {
         "dtype": "int16",
-        "scale_factor": null,
-        "add_offset": null,
-        "nodata": null
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
       },
       "resampling_method": "bilinear"
     },
     {
-      "name": "B08",
-      "path": "reflectance/B08",
+      "name": "b08",
       "kind": "reflectance",
       "dimensions": [
         "time",
@@ -163,17 +160,16 @@
       ],
       "source_resolution_m": 10,
       "units": "1",
-      "description": "",
+      "description": "Near infrared; central wavelength: 832.8 nm (Sentinel-2A), 833.0 nm (Sentinel-2B).",
       "encoding": {
         "dtype": "int16",
-        "scale_factor": null,
-        "add_offset": null,
-        "nodata": null
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
       }
     },
     {
-      "name": "B8A",
-      "path": "reflectance/B8A",
+      "name": "b8a",
       "kind": "reflectance",
       "dimensions": [
         "time",
@@ -182,18 +178,17 @@
       ],
       "source_resolution_m": 20,
       "units": "1",
-      "description": "",
+      "description": "Narrow near infrared; central wavelength: 864.7 nm (Sentinel-2A), 864.0 nm (Sentinel-2B).",
       "encoding": {
         "dtype": "int16",
-        "scale_factor": null,
-        "add_offset": null,
-        "nodata": null
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
       },
       "resampling_method": "bilinear"
     },
     {
-      "name": "B09",
-      "path": "reflectance/B09",
+      "name": "b09",
       "kind": "reflectance",
       "dimensions": [
         "time",
@@ -202,18 +197,17 @@
       ],
       "source_resolution_m": 60,
       "units": "1",
-      "description": "",
+      "description": "Water vapour; central wavelength: 945.1 nm (Sentinel-2A), 943.2 nm (Sentinel-2B).",
       "encoding": {
         "dtype": "int16",
-        "scale_factor": null,
-        "add_offset": null,
-        "nodata": null
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
       },
       "resampling_method": "bilinear"
     },
     {
-      "name": "B10",
-      "path": "reflectance/B10",
+      "name": "b10",
       "kind": "reflectance",
       "dimensions": [
         "time",
@@ -222,18 +216,17 @@
       ],
       "source_resolution_m": 60,
       "units": "1",
-      "description": "",
+      "description": "Shortwave infrared, cirrus; central wavelength: 1373.5 nm (Sentinel-2A), 1376.9 nm (Sentinel-2B).",
       "encoding": {
         "dtype": "int16",
-        "scale_factor": null,
-        "add_offset": null,
-        "nodata": null
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
       },
       "resampling_method": "bilinear"
     },
     {
-      "name": "B11",
-      "path": "reflectance/B11",
+      "name": "b11",
       "kind": "reflectance",
       "dimensions": [
         "time",
@@ -242,18 +235,17 @@
       ],
       "source_resolution_m": 20,
       "units": "1",
-      "description": "",
+      "description": "Shortwave infrared; central wavelength: 1613.7 nm (Sentinel-2A), 1610.4 nm (Sentinel-2B).",
       "encoding": {
         "dtype": "int16",
-        "scale_factor": null,
-        "add_offset": null,
-        "nodata": null
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
       },
       "resampling_method": "bilinear"
     },
     {
-      "name": "B12",
-      "path": "reflectance/B12",
+      "name": "b12",
       "kind": "reflectance",
       "dimensions": [
         "time",
@@ -262,67 +254,63 @@
       ],
       "source_resolution_m": 20,
       "units": "1",
-      "description": "",
+      "description": "Shortwave infrared; central wavelength: 2202.4 nm (Sentinel-2A), 2185.7 nm (Sentinel-2B).",
       "encoding": {
         "dtype": "int16",
-        "scale_factor": null,
-        "add_offset": null,
-        "nodata": null
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
       },
       "resampling_method": "bilinear"
-    },
-    {
-      "name": "classification",
-      "path": "quality/classification",
-      "kind": "categorical",
-      "dimensions": [
-        "time",
-        "y",
-        "x"
-      ],
-      "source_resolution_m": null,
-      "units": "",
-      "description": "Illustrative classification layer; source name, availability and resolution to be confirmed.",
-      "encoding": {
-        "dtype": "int8",
-        "scale_factor": null,
-        "add_offset": null,
-        "nodata": null
-      },
-      "resampling_method": "nearest"
     }
   ],
   "provenance": {
     "source_product_type": "S02MSIL1C",
-    "source_products": [],
     "processing_software": "",
-    "processing_version": "",
-    "overlap_policy": "",
-    "nodata_handling": ""
+    "processing_version": ""
   },
   "storage": {
     "format": "zarr",
     "zarr_format": 3,
-    "chunks": null,
-    "shards": null,
-    "codecs": [],
-    "fill_policy": ""
+    "chunks": [
+      4,
+      264,
+      264
+    ],
+    "shards": [
+      4,
+      13200,
+      13200
+    ],
+    "codecs": []
   },
   "license": "",
   "coordinates": {
     "time": {
-      "path": "coordinates/time",
       "dimensions": [
         "time"
       ],
       "dtype": "datetime"
     },
     "tile_id": {
-      "path": "coordinates/tile_id",
       "dimensions": [
         "time"
       ],
       "dtype": "string"
+    },
+    "x": {
+      "dimensions": [
+        "x"
+      ],
+      "dtype": "float32",
+      "units": "m"
+    },
+    "y": {
+      "dimensions": [
+        "y"
+      ],
+      "dtype": "float32",
+      "units": "m"
     }
   }
 }

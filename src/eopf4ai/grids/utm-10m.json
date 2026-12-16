@@ -1,0 +1,1212 @@
+{
+  "catalog_version": "0.1.0",
+  "description": "WGS 84 UTM 10 m rectangular grids enclosing standard six-degree EPSG areas of use.",
+  "grid_convention": {
+    "origin": "upper-left outer pixel corner",
+    "x_direction": "east",
+    "y_direction": "south",
+    "bounds": "Projected standard six-degree zone and hemisphere area of use, rounded outward to 10 m. North: 0 to 84 degrees; south: -80 to 0 degrees. Norway and Svalbard MGRS exceptions are not included yet."
+  },
+  "grids": {
+    "01N": {
+      "zone": 1,
+      "hemisphere": "north",
+      "epsg": 32601,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "02N": {
+      "zone": 2,
+      "hemisphere": "north",
+      "epsg": 32602,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "03N": {
+      "zone": 3,
+      "hemisphere": "north",
+      "epsg": 32603,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "04N": {
+      "zone": 4,
+      "hemisphere": "north",
+      "epsg": 32604,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "05N": {
+      "zone": 5,
+      "hemisphere": "north",
+      "epsg": 32605,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "06N": {
+      "zone": 6,
+      "hemisphere": "north",
+      "epsg": 32606,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "07N": {
+      "zone": 7,
+      "hemisphere": "north",
+      "epsg": 32607,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "08N": {
+      "zone": 8,
+      "hemisphere": "north",
+      "epsg": 32608,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "09N": {
+      "zone": 9,
+      "hemisphere": "north",
+      "epsg": 32609,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "10N": {
+      "zone": 10,
+      "hemisphere": "north",
+      "epsg": 32610,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "11N": {
+      "zone": 11,
+      "hemisphere": "north",
+      "epsg": 32611,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "12N": {
+      "zone": 12,
+      "hemisphere": "north",
+      "epsg": 32612,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "13N": {
+      "zone": 13,
+      "hemisphere": "north",
+      "epsg": 32613,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "14N": {
+      "zone": 14,
+      "hemisphere": "north",
+      "epsg": 32614,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "15N": {
+      "zone": 15,
+      "hemisphere": "north",
+      "epsg": 32615,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "16N": {
+      "zone": 16,
+      "hemisphere": "north",
+      "epsg": 32616,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "17N": {
+      "zone": 17,
+      "hemisphere": "north",
+      "epsg": 32617,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "18N": {
+      "zone": 18,
+      "hemisphere": "north",
+      "epsg": 32618,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "19N": {
+      "zone": 19,
+      "hemisphere": "north",
+      "epsg": 32619,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "20N": {
+      "zone": 20,
+      "hemisphere": "north",
+      "epsg": 32620,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "21N": {
+      "zone": 21,
+      "hemisphere": "north",
+      "epsg": 32621,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "22N": {
+      "zone": 22,
+      "hemisphere": "north",
+      "epsg": 32622,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "23N": {
+      "zone": 23,
+      "hemisphere": "north",
+      "epsg": 32623,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "24N": {
+      "zone": 24,
+      "hemisphere": "north",
+      "epsg": 32624,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "25N": {
+      "zone": 25,
+      "hemisphere": "north",
+      "epsg": 32625,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "26N": {
+      "zone": 26,
+      "hemisphere": "north",
+      "epsg": 32626,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "27N": {
+      "zone": 27,
+      "hemisphere": "north",
+      "epsg": 32627,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "28N": {
+      "zone": 28,
+      "hemisphere": "north",
+      "epsg": 32628,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "29N": {
+      "zone": 29,
+      "hemisphere": "north",
+      "epsg": 32629,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "30N": {
+      "zone": 30,
+      "hemisphere": "north",
+      "epsg": 32630,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "31N": {
+      "zone": 31,
+      "hemisphere": "north",
+      "epsg": 32631,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "32N": {
+      "zone": 32,
+      "hemisphere": "north",
+      "epsg": 32632,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "33N": {
+      "zone": 33,
+      "hemisphere": "north",
+      "epsg": 32633,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "34N": {
+      "zone": 34,
+      "hemisphere": "north",
+      "epsg": 32634,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "35N": {
+      "zone": 35,
+      "hemisphere": "north",
+      "epsg": 32635,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "36N": {
+      "zone": 36,
+      "hemisphere": "north",
+      "epsg": 32636,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "37N": {
+      "zone": 37,
+      "hemisphere": "north",
+      "epsg": 32637,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "38N": {
+      "zone": 38,
+      "hemisphere": "north",
+      "epsg": 32638,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "39N": {
+      "zone": 39,
+      "hemisphere": "north",
+      "epsg": 32639,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "40N": {
+      "zone": 40,
+      "hemisphere": "north",
+      "epsg": 32640,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "41N": {
+      "zone": 41,
+      "hemisphere": "north",
+      "epsg": 32641,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "42N": {
+      "zone": 42,
+      "hemisphere": "north",
+      "epsg": 32642,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "43N": {
+      "zone": 43,
+      "hemisphere": "north",
+      "epsg": 32643,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "44N": {
+      "zone": 44,
+      "hemisphere": "north",
+      "epsg": 32644,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "45N": {
+      "zone": 45,
+      "hemisphere": "north",
+      "epsg": 32645,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "46N": {
+      "zone": 46,
+      "hemisphere": "north",
+      "epsg": 32646,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "47N": {
+      "zone": 47,
+      "hemisphere": "north",
+      "epsg": 32647,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "48N": {
+      "zone": 48,
+      "hemisphere": "north",
+      "epsg": 32648,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "49N": {
+      "zone": 49,
+      "hemisphere": "north",
+      "epsg": 32649,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "50N": {
+      "zone": 50,
+      "hemisphere": "north",
+      "epsg": 32650,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "51N": {
+      "zone": 51,
+      "hemisphere": "north",
+      "epsg": 32651,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "52N": {
+      "zone": 52,
+      "hemisphere": "north",
+      "epsg": 32652,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "53N": {
+      "zone": 53,
+      "hemisphere": "north",
+      "epsg": 32653,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "54N": {
+      "zone": 54,
+      "hemisphere": "north",
+      "epsg": 32654,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "55N": {
+      "zone": 55,
+      "hemisphere": "north",
+      "epsg": 32655,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "56N": {
+      "zone": 56,
+      "hemisphere": "north",
+      "epsg": 32656,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "57N": {
+      "zone": 57,
+      "hemisphere": "north",
+      "epsg": 32657,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "58N": {
+      "zone": 58,
+      "hemisphere": "north",
+      "epsg": 32658,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "59N": {
+      "zone": 59,
+      "hemisphere": "north",
+      "epsg": 32659,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "60N": {
+      "zone": 60,
+      "hemisphere": "north",
+      "epsg": 32660,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 9329010,
+      "width": 66796,
+      "height": 932901
+    },
+    "01S": {
+      "zone": 1,
+      "hemisphere": "south",
+      "epsg": 32701,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "02S": {
+      "zone": 2,
+      "hemisphere": "south",
+      "epsg": 32702,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "03S": {
+      "zone": 3,
+      "hemisphere": "south",
+      "epsg": 32703,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "04S": {
+      "zone": 4,
+      "hemisphere": "south",
+      "epsg": 32704,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "05S": {
+      "zone": 5,
+      "hemisphere": "south",
+      "epsg": 32705,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "06S": {
+      "zone": 6,
+      "hemisphere": "south",
+      "epsg": 32706,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "07S": {
+      "zone": 7,
+      "hemisphere": "south",
+      "epsg": 32707,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "08S": {
+      "zone": 8,
+      "hemisphere": "south",
+      "epsg": 32708,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "09S": {
+      "zone": 9,
+      "hemisphere": "south",
+      "epsg": 32709,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "10S": {
+      "zone": 10,
+      "hemisphere": "south",
+      "epsg": 32710,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "11S": {
+      "zone": 11,
+      "hemisphere": "south",
+      "epsg": 32711,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "12S": {
+      "zone": 12,
+      "hemisphere": "south",
+      "epsg": 32712,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "13S": {
+      "zone": 13,
+      "hemisphere": "south",
+      "epsg": 32713,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "14S": {
+      "zone": 14,
+      "hemisphere": "south",
+      "epsg": 32714,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "15S": {
+      "zone": 15,
+      "hemisphere": "south",
+      "epsg": 32715,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "16S": {
+      "zone": 16,
+      "hemisphere": "south",
+      "epsg": 32716,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "17S": {
+      "zone": 17,
+      "hemisphere": "south",
+      "epsg": 32717,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "18S": {
+      "zone": 18,
+      "hemisphere": "south",
+      "epsg": 32718,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "19S": {
+      "zone": 19,
+      "hemisphere": "south",
+      "epsg": 32719,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "20S": {
+      "zone": 20,
+      "hemisphere": "south",
+      "epsg": 32720,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "21S": {
+      "zone": 21,
+      "hemisphere": "south",
+      "epsg": 32721,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "22S": {
+      "zone": 22,
+      "hemisphere": "south",
+      "epsg": 32722,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "23S": {
+      "zone": 23,
+      "hemisphere": "south",
+      "epsg": 32723,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "24S": {
+      "zone": 24,
+      "hemisphere": "south",
+      "epsg": 32724,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "25S": {
+      "zone": 25,
+      "hemisphere": "south",
+      "epsg": 32725,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "26S": {
+      "zone": 26,
+      "hemisphere": "south",
+      "epsg": 32726,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "27S": {
+      "zone": 27,
+      "hemisphere": "south",
+      "epsg": 32727,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "28S": {
+      "zone": 28,
+      "hemisphere": "south",
+      "epsg": 32728,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "29S": {
+      "zone": 29,
+      "hemisphere": "south",
+      "epsg": 32729,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "30S": {
+      "zone": 30,
+      "hemisphere": "south",
+      "epsg": 32730,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "31S": {
+      "zone": 31,
+      "hemisphere": "south",
+      "epsg": 32731,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "32S": {
+      "zone": 32,
+      "hemisphere": "south",
+      "epsg": 32732,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "33S": {
+      "zone": 33,
+      "hemisphere": "south",
+      "epsg": 32733,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "34S": {
+      "zone": 34,
+      "hemisphere": "south",
+      "epsg": 32734,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "35S": {
+      "zone": 35,
+      "hemisphere": "south",
+      "epsg": 32735,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "36S": {
+      "zone": 36,
+      "hemisphere": "south",
+      "epsg": 32736,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "37S": {
+      "zone": 37,
+      "hemisphere": "south",
+      "epsg": 32737,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "38S": {
+      "zone": 38,
+      "hemisphere": "south",
+      "epsg": 32738,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "39S": {
+      "zone": 39,
+      "hemisphere": "south",
+      "epsg": 32739,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "40S": {
+      "zone": 40,
+      "hemisphere": "south",
+      "epsg": 32740,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "41S": {
+      "zone": 41,
+      "hemisphere": "south",
+      "epsg": 32741,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "42S": {
+      "zone": 42,
+      "hemisphere": "south",
+      "epsg": 32742,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "43S": {
+      "zone": 43,
+      "hemisphere": "south",
+      "epsg": 32743,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "44S": {
+      "zone": 44,
+      "hemisphere": "south",
+      "epsg": 32744,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "45S": {
+      "zone": 45,
+      "hemisphere": "south",
+      "epsg": 32745,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "46S": {
+      "zone": 46,
+      "hemisphere": "south",
+      "epsg": 32746,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "47S": {
+      "zone": 47,
+      "hemisphere": "south",
+      "epsg": 32747,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "48S": {
+      "zone": 48,
+      "hemisphere": "south",
+      "epsg": 32748,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "49S": {
+      "zone": 49,
+      "hemisphere": "south",
+      "epsg": 32749,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "50S": {
+      "zone": 50,
+      "hemisphere": "south",
+      "epsg": 32750,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "51S": {
+      "zone": 51,
+      "hemisphere": "south",
+      "epsg": 32751,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "52S": {
+      "zone": 52,
+      "hemisphere": "south",
+      "epsg": 32752,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "53S": {
+      "zone": 53,
+      "hemisphere": "south",
+      "epsg": 32753,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "54S": {
+      "zone": 54,
+      "hemisphere": "south",
+      "epsg": 32754,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "55S": {
+      "zone": 55,
+      "hemisphere": "south",
+      "epsg": 32755,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "56S": {
+      "zone": 56,
+      "hemisphere": "south",
+      "epsg": 32756,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "57S": {
+      "zone": 57,
+      "hemisphere": "south",
+      "epsg": 32757,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "58S": {
+      "zone": 58,
+      "hemisphere": "south",
+      "epsg": 32758,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "59S": {
+      "zone": 59,
+      "hemisphere": "south",
+      "epsg": 32759,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    },
+    "60S": {
+      "zone": 60,
+      "hemisphere": "south",
+      "epsg": 32760,
+      "resolution_m": 10,
+      "origin_x": 166020,
+      "origin_y": 10000000,
+      "width": 66796,
+      "height": 888309
+    }
+  }
+}

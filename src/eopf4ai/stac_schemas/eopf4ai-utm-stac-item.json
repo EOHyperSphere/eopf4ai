@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EOPF4AI STAC subset extension (draft)",
+  "description": "A STAC asset identifies one rectangular half-open index subset of a Zarr cube.",
+  "type": "object",
+  "required": [
+    "type",
+    "stac_extensions",
+    "properties",
+    "assets"
+  ],
+  "properties": {
+    "type": {
+      "const": "Feature"
+    },
+    "stac_extensions": {
+      "type": "array"
+    },
+    "assets": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "eopf4ai:utm-subset": {
+            "$ref": "#/$defs/subset"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "eopf4ai:utm-subset"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "pattern": "^application/vnd[.+]zarr;\\s*version=3(?:\\s*;|\\s*$)"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "not": {
+        "additionalProperties": {
+          "not": {
+            "required": [
+              "eopf4ai:utm-subset"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "indexRange": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "subset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "time",
+        "y",
+        "x"
+      ],
+      "properties": {
+        "time": {
+          "$ref": "#/$defs/indexRange"
+        },
+        "y": {
+          "$ref": "#/$defs/indexRange"
+        },
+        "x": {
+          "$ref": "#/$defs/indexRange"
+        }
+      }
+    }
+  }
+}
