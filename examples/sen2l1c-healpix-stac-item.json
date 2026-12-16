@@ -49,9 +49,9 @@
           "2026-01-01T10:00:00Z"
         ]
       },
-      "x": {
+      "cell_id": {
         "type": "spatial",
-        "axis": "x",
+        "axis": "cell_id",
         "extent": [
           500000,
           501000
@@ -63,98 +63,98 @@
       "B01": {
         "dimensions": [
           "time",
-          "x"
+          "cell_id"
         ],
         "variable_type": "data"
       },
       "B02": {
         "dimensions": [
           "time",
-          "x"
+          "cell_id"
         ],
         "variable_type": "data"
       },
       "B03": {
         "dimensions": [
           "time",
-          "x"
+          "cell_id"
         ],
         "variable_type": "data"
       },
       "B04": {
         "dimensions": [
           "time",
-          "x"
+          "cell_id"
         ],
         "variable_type": "data"
       },
       "B05": {
         "dimensions": [
           "time",
-          "x"
+          "cell_id"
         ],
         "variable_type": "data"
       },
       "B06": {
         "dimensions": [
           "time",
-          "x"
+          "cell_id"
         ],
         "variable_type": "data"
       },
       "B07": {
         "dimensions": [
           "time",
-          "x"
+          "cell_id"
         ],
         "variable_type": "data"
       },
       "B08": {
         "dimensions": [
           "time",
-          "x"
+          "cell_id"
         ],
         "variable_type": "data"
       },
       "B8A": {
         "dimensions": [
           "time",
-          "x"
+          "cell_id"
         ],
         "variable_type": "data"
       },
       "B09": {
         "dimensions": [
           "time",
-          "x"
+          "cell_id"
         ],
         "variable_type": "data"
       },
       "B11": {
         "dimensions": [
           "time",
-          "x"
+          "cell_id"
         ],
         "variable_type": "data"
       },
       "B12": {
         "dimensions": [
           "time",
-          "x"
+          "cell_id"
         ],
         "variable_type": "data"
       },
       "B10": {
         "dimensions": [
           "time",
-          "x"
+          "cell_id"
         ],
         "variable_type": "data"
       },
       "classification": {
         "dimensions": [
           "time",
-          "x"
+          "cell_id"
         ],
         "variable_type": "auxiliary",
         "description": "Illustrative classification layer; source and resolution to be confirmed."
@@ -166,12 +166,14 @@
         0,
         1
       ],
-      "x": [
+      "cell_id": [
         100,
         200,
         500,
         600
-      ]
+      ],
+      "indexing_scheme": "zuniq",
+      "refinement_level": null
     }
   },
   "links": [],
