@@ -25,7 +25,7 @@
                   "required" : [
                       "asset",
                       "time",
-                      "x"
+                      "cell_id"
                     ],
                   "properties" : {
                       "asset" : {
@@ -33,7 +33,15 @@
                           "minLength" : 1
                         },
                       "time" : { "$ref" : "#/$defs/indexRange" },
-                      "x" : { "$ref" : "#/$defs/indexRanges" }
+                      "cell_id" : { "$ref" : "#/$defs/indexRanges" },
+                      "indexing_scheme": {
+                        "type" : "string",
+                        "enum" : ["nested", "zuniq"]
+                      },
+                      "refinement_level" : {
+                        "type" : ["integer", "null"],
+                        "minimum" : 0
+                      }
                   }
                 }
           }

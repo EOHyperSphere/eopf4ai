@@ -59,7 +59,7 @@ def validate_stac_healpix(data: dict, extensions: bool = False) -> None:
         raise ValueError("subset asset must reference an Item asset")
     if subset["time"][0] >= subset["time"][1]:
         raise ValueError("time stop must be greater than start")
-    ranges = subset["x"]
+    ranges = subset["cell_id"]
     if len(ranges) % 2:
         raise ValueError("pixel ranges array must be of even length")
     for i in range(0, len(ranges), 2):
