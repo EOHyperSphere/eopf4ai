@@ -1,5 +1,6 @@
 """Tests for STAC and Zarr validation."""
 
+import json
 import unittest
 from unittest.mock import MagicMock, patch
 
@@ -10,10 +11,26 @@ from jsonschema.exceptions import ValidationError as SchemaError
 
 from eopf4ai.store import create_cube_store
 from eopf4ai.validation import validate_stac, validate_store, validate_subset_bounds
-from tests.support import StoreFixture, item_data
+from tests.support import EXAMPLES, StoreFixture, item_data
 
 
 class StacTests(unittest.TestCase):
+    def test_healpix_asset_subsets_and_ranges(self):
+        data = json.loads((EXAMPLES / "stac-item-sen2l1c-healpix.json").read_text())
+        subset = data["assets"]["zarr"]["eopf4ai:healpix-subset"]
+        with patch.object(pystac.Item, "validate", return_value=[]):
+            self.assertEqual(validate_stac(data, "healpix"), [])
+            for ranges in ([100, 100], [100, 200, 300], [200, 100]):
+                subset["cell_id"] = ranges
+                with (
+                    self.subTest(ranges=ranges),
+                    self.assertRaisesRegex(ValueError, "cell_id"),
+                ):
+                    validate_stac(data, "healpix")
+            del data["assets"]["zarr"]["eopf4ai:healpix-subset"]
+            with self.assertRaises(SchemaError):
+                validate_stac(data, "healpix")
+
     def test_item(self):
         item = pystac.Item.from_dict(item_data())
         item.set_self_href("/tmp/example/item.json")
@@ -23,7 +40,7 @@ class StacTests(unittest.TestCase):
         ):
             validate_stac(item)
             bounds.assert_called_once_with(
-                item.assets["zarr"].extra_fields["eopf4ai:subset"],
+                item.assets["zarr"].extra_fields["eopf4ai:utm-subset"],
                 "/tmp/example/data/sen2l1c_utm32n.zarr",
             )
 
@@ -74,7 +91,7 @@ class StacTests(unittest.TestCase):
         first["href"] = "/tmp/first.zarr"
         data["assets"]["other"] = {
             "href": "/tmp/other.zarr",
-            "eopf4ai:subset": {"time": [1, 2], "y": [2, 5], "x": [3, 7]},
+            "eopf4ai:utm-subset": {"time": [1, 2], "y": [2, 5], "x": [3, 7]},
         }
         data["assets"]["thumbnail"] = {"href": "/tmp/preview.png"}
         with (
@@ -83,11 +100,11 @@ class StacTests(unittest.TestCase):
         ):
             validate_stac(data)
         self.assertEqual(bounds.call_count, 2)
-        bounds.assert_any_call(first["eopf4ai:subset"], "/tmp/first.zarr")
+        bounds.assert_any_call(first["eopf4ai:utm-subset"], "/tmp/first.zarr")
         bounds.assert_any_call(
-            data["assets"]["other"]["eopf4ai:subset"], "/tmp/other.zarr"
+            data["assets"]["other"]["eopf4ai:utm-subset"], "/tmp/other.zarr"
         )
-        data["assets"]["other"]["eopf4ai:subset"]["x"] = [0, -1]
+        data["assets"]["other"]["eopf4ai:utm-subset"]["x"] = [0, -1]
         with self.assertRaises(SchemaError):
             validate_stac(data)
 
@@ -120,22 +137,22 @@ class StacTests(unittest.TestCase):
             arrays[axis] = array
         with patch("zarr.open_group", return_value=arrays) as open_group:
             validate_subset_bounds(
-                data["assets"]["zarr"]["eopf4ai:subset"], "/tmp/cube.zarr"
+                data["assets"]["zarr"]["eopf4ai:utm-subset"], "/tmp/cube.zarr"
             )
             open_group.assert_called_once_with("/tmp/cube.zarr", mode="r")
             for axis in ("time", "y", "x"):
                 bad = item_data()
-                bad["assets"]["zarr"]["eopf4ai:subset"][axis][1] = (
+                bad["assets"]["zarr"]["eopf4ai:utm-subset"][axis][1] = (
                     arrays[axis].shape[0] + 1
                 )
                 with self.subTest(axis=axis), self.assertRaisesRegex(ValueError, axis):
                     validate_subset_bounds(
-                        bad["assets"]["zarr"]["eopf4ai:subset"], "/tmp/cube.zarr"
+                        bad["assets"]["zarr"]["eopf4ai:utm-subset"], "/tmp/cube.zarr"
                     )
             arrays["x"].metadata.dimension_names = ("y",)
             with self.assertRaisesRegex(ValueError, "one-dimensional coordinate"):
                 validate_subset_bounds(
-                    data["assets"]["zarr"]["eopf4ai:subset"], "/tmp/cube.zarr"
+                    data["assets"]["zarr"]["eopf4ai:utm-subset"], "/tmp/cube.zarr"
                 )
 
     def test_inaccessible_store_is_reported(self):
@@ -150,17 +167,23 @@ class StacTests(unittest.TestCase):
 
     def test_missing_subset(self):
         data = item_data()
-        del data["assets"]["zarr"]["eopf4ai:subset"]
+        del data["assets"]["zarr"]["eopf4ai:utm-subset"]
+        with self.assertRaises(SchemaError):
+            validate_stac(data)
+
+    def test_subset_asset_rejects_non_v3_media_type(self):
+        data = item_data()
+        data["assets"]["zarr"]["type"] = "application/vnd+zarr; version=2"
         with self.assertRaises(SchemaError):
             validate_stac(data)
 
     def test_invalid_ranges(self):
         data = item_data()
-        data["assets"]["zarr"]["eopf4ai:subset"]["time"] = [1, 1]
+        data["assets"]["zarr"]["eopf4ai:utm-subset"]["time"] = [1, 1]
         with self.assertRaises(ValueError):
             validate_stac(data)
-        data["assets"]["zarr"]["eopf4ai:subset"]["time"] = [0, 1]
-        data["assets"]["zarr"]["eopf4ai:subset"]["x"] = [-1, 1]
+        data["assets"]["zarr"]["eopf4ai:utm-subset"]["time"] = [0, 1]
+        data["assets"]["zarr"]["eopf4ai:utm-subset"]["x"] = [-1, 1]
         with self.assertRaises(SchemaError):
             validate_stac(data)
 
@@ -186,7 +209,7 @@ class StoreValidationTests(StoreFixture):
             },
         )
         validate_subset_bounds(
-            item_data()["assets"]["zarr"]["eopf4ai:subset"], self.path
+            item_data()["assets"]["zarr"]["eopf4ai:utm-subset"], self.path
         )
 
     def test_stac_validates_referenced_store(self):
@@ -196,7 +219,7 @@ class StoreValidationTests(StoreFixture):
         item.set_self_href(str(self.path.parent / "item.json"))
         with patch.object(pystac.Item, "validate", return_value=[]):
             validate_stac(item)
-            item.assets["zarr"].extra_fields["eopf4ai:subset"]["x"] = [0, 101]
+            item.assets["zarr"].extra_fields["eopf4ai:utm-subset"]["x"] = [0, 101]
             with self.assertRaisesRegex(ValueError, "x: subset exceeds"):
                 validate_stac(item)
 
@@ -273,9 +296,11 @@ class StoreValidationTests(StoreFixture):
 
     def test_subset_out_of_bounds(self):
         item = item_data()
-        item["assets"]["zarr"]["eopf4ai:subset"]["time"] = [0, 3]
+        item["assets"]["zarr"]["eopf4ai:utm-subset"]["time"] = [0, 3]
         with self.assertRaisesRegex(ValueError, "exceeds"):
-            validate_subset_bounds(item["assets"]["zarr"]["eopf4ai:subset"], self.path)
+            validate_subset_bounds(
+                item["assets"]["zarr"]["eopf4ai:utm-subset"], self.path
+            )
 
     def test_time_cannot_contain_nat(self):
         root = zarr.open_group(str(self.path), mode="a")

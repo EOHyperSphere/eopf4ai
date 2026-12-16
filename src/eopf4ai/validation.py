@@ -19,72 +19,43 @@ def validate_stac(data: dict | Item, variant: str = "utm") -> list[str]:
     Relative asset hrefs require an Item with a self href (for example, one read
     with ``pystac.read_file``). Remote assets and schemas require network access.
     """
-    match variant:
-        case "utm":
-            return validate_stac_utm(data)
-        case "healpix":
-            return validate_stac_healpix(data)
-        case _:
-            raise ValueError(f"Unknown variant {variant}")
-
-
-def validate_stac_utm(data: dict | Item) -> list[str]:
+    if variant not in ("utm", "healpix"):
+        raise ValueError(f"Unknown variant {variant}")
     item = data if isinstance(data, Item) else Item.from_dict(deepcopy(data))
     data = item.to_dict()
     schema = json.loads(
         files("eopf4ai")
-        .joinpath("stac_schemas", "eopf4ai-utm-stac-item.json")
+        .joinpath("stac_schemas", f"eopf4ai-{variant}-stac-item.json")
         .read_text(encoding="utf-8")
     )
     validate(instance=data, schema=schema, format_checker=FormatChecker())
+    subset_key = f"eopf4ai:{variant}-subset"
     subsets = {
-        key: asset["eopf4ai:utm-subset"]
+        key: asset[subset_key]
         for key, asset in data["assets"].items()
-        if "eopf4ai:utm-subset" in asset
+        if subset_key in asset
     }
     for subset in subsets.values():
-        for axis in ("time", "y", "x"):
+        for axis in (("time", "y", "x") if variant == "utm" else ("time",)):
             start, stop = subset[axis]
             if start >= stop:
                 raise ValueError(f"{axis}: subset stop must be greater than start")
+        if variant == "healpix":
+            cells = subset["cell_id"]
+            if len(cells) % 2 or any(
+                start >= stop for start, stop in zip(cells[::2], cells[1::2])
+            ):
+                raise ValueError("cell_id: expected non-empty start/stop pairs")
     result = item.validate()
-    for key, subset in subsets.items():
-        href = item.assets[key].get_absolute_href()
-        if href is None:
-            raise ValueError(
-                "relative subset asset href requires an Item with a self href"
-            )
-        validate_subset_bounds(subset, href)
-    return result
-
-
-def validate_stac_healpix(data: dict | Item) -> list[str]:
-    item = data if isinstance(data, Item) else Item.from_dict(deepcopy(data))
-    data = item.to_dict()
-    schema = json.loads(
-        files("eopf4ai")
-        .joinpath("stac_schemas", "eopf4ai-healpix-stac-item.json")
-        .read_text(encoding="utf-8")
-    )
-    validate(instance=data, schema=schema, format_checker=FormatChecker())
-    subsets = {
-        key: asset["eopf4ai:healpix-subset"]
-        for key, asset in data["assets"].items()
-        if "eopf4ai:healpix-subset" in asset
-    }
-    for subset in subsets.values():
-        for axis in ("time", "cell_id"):
-            start, stop = subset[axis]
-            if start >= stop:
-                raise ValueError(f"{axis}: subset stop must be greater than start")
-    result = item.validate()
-    for key, subset in subsets.items():
-        href = item.assets[key].get_absolute_href()
-        if href is None:
-            raise ValueError(
-                "relative subset asset href requires an Item with a self href"
-            )
-        # ToDo once HealPix cube is build: validate_subset_bounds(subset, href)
+    if variant == "utm":
+        for key, subset in subsets.items():
+            href = item.assets[key].get_absolute_href()
+            if href is None:
+                raise ValueError(
+                    "relative subset asset href requires an Item with a self href"
+                )
+            validate_subset_bounds(subset, href)
+    # TODO: Validate HEALPix subset bounds when HEALPix store creation is supported.
     return result
 
 

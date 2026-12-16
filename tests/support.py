@@ -24,8 +24,8 @@ def profile_data():
 
 
 def item_data():
-    item = json.loads((EXAMPLES / "stac-item-sen2l1c.json").read_text())
-    item["assets"]["zarr"]["eopf4ai:subset"].update(x=[0, 100], y=[0, 100])
+    item = json.loads((EXAMPLES / "stac-item-sen2l1c-utm.json").read_text())
+    item["assets"]["zarr"]["eopf4ai:utm-subset"].update(x=[0, 100], y=[0, 100])
     return item
 
 

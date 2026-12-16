@@ -2,8 +2,7 @@
   "type": "Feature",
   "stac_version": "1.0.0",
   "stac_extensions": [
-    "https://stac-extensions.github.io/datacube/v2.3.0/schema.json",
-    "https://example.org/eopf4ai/stac/v0.1.0/healpix-schema.json"
+    "https://stac-extensions.github.io/datacube/v2.3.0/schema.json"
   ],
   "id": "example-s2-observation-31n",
   "geometry": {
@@ -159,21 +158,6 @@
         "variable_type": "auxiliary",
         "description": "Illustrative classification layer; source and resolution to be confirmed."
       }
-    },
-    "eopf4ai:healpix-subset": {
-      "asset": "zarr",
-      "time": [
-        0,
-        1
-      ],
-      "cell_id": [
-        100,
-        200,
-        500,
-        600
-      ],
-      "indexing_scheme": "zuniq",
-      "refinement_level": null
     }
   },
   "links": [],
@@ -184,7 +168,21 @@
       "roles": [
         "data"
       ],
-      "title": "Illustrative Zarr cube"
+      "title": "Illustrative Zarr cube",
+      "eopf4ai:healpix-subset": {
+        "time": [
+          0,
+          1
+        ],
+        "cell_id": [
+          100,
+          200,
+          500,
+          600
+        ],
+        "indexing_scheme": "zuniq",
+        "refinement_level": null
+      }
     }
   }
 }

@@ -50,10 +50,17 @@ class CliTests(unittest.TestCase):
         self.assertIn("stac: valid", output)
         item = validate.call_args.args[0]
         self.assertEqual(item.get_self_href(), str(self.item.resolve()))
+        self.assertEqual(validate.call_args.args[1], "utm")
         self.assertEqual(
             item.assets["zarr"].get_absolute_href(),
             str(self.directory / "data" / "sen2l1c_utm32n.zarr"),
         )
+
+    def test_healpix_flag_selects_variant(self):
+        with patch("eopf4ai.cli.validate_stac") as validate:
+            status, _ = self.run_cli(["stac", self.item, "--healpix"])
+        self.assertEqual(status, 0)
+        self.assertEqual(validate.call_args.args[1], "healpix")
 
     def test_stac_reports_validation_failure(self):
         with patch(
