@@ -12,7 +12,7 @@ edit_uri = "edit/main/docs/"
 
 nav = [
   { "EOPF4AI overview" = "index.md" },
-  { "SEN2L1C UTM cube draft" = "sen2l1c-utm-draft.md" },
+  { "SEN2L1C UTM cube draft" = "sen2l1c-utm.md" },
 ]
 
 # extra_css = ["stylesheets/extra.css"]
