@@ -1,0 +1,67 @@
+{
+  "$schema" : "https://json-schema.org/draft/2020-12/schema",
+  "$id" : "https://example.org/eopf4ai/stac/v0.1.0/utm-schema.json",
+  "title" : "EOPF4AI UTM STAC subset extension (draft)",
+  "description" : "A STAC Item identifies one rectangular half-open index subset of a UTM Zarr cube.",
+  "type" : "object",
+  "required" : [
+      "type",
+      "stac_extensions",
+      "properties",
+      "assets"
+    ],
+  "properties" : {
+      "type" : { "const" : "Feature" },
+      "stac_extensions" : {
+          "type" : "array",
+          "contains" : { "const" : "https://example.org/eopf4ai/stac/v0.1.0/utm-schema.json" }
+        },
+      "properties" : {
+          "type" : "object",
+          "required" : [ "eopf4ai:utm-subset" ],
+          "properties" : { "eopf4ai:utm-subset" : {
+                  "type" : "object",
+                  "additionalProperties" : false,
+                  "required" : [
+                      "asset",
+                      "time",
+                      "y",
+                      "x"
+                    ],
+                  "properties" : {
+                      "asset" : {
+                          "type" : "string",
+                          "minLength" : 1
+                        },
+                      "time" : { "$ref" : "#/$defs/indexRange" },
+                      "y" : { "$ref" : "#/$defs/indexRange" },
+                      "x" : { "$ref" : "#/$defs/indexRange" }
+                    }
+                },
+            "proj:code" : { "pattern" : "EPSG:32[67][0-6][0-9]" }
+          }
+        },
+        "assets" : {
+          "properties" : {
+            "zarr": { "properties": {"type" : {"pattern" : "application/vnd[.+]zarr; version=3"} }},
+            "product": { "properties": {"type" : {"pattern" : "application/vnd[.+]zarr; version=3"} }}
+          }
+        }
+    },
+  "$defs" : { "indexRange" : {
+          "type" : "array",
+          "prefixItems" : [
+              {
+                "type" : "integer",
+                "minimum" : 0
+              },
+              {
+                "type" : "integer",
+                "minimum" : 1
+              }
+            ],
+          "items" : false,
+          "minItems" : 2,
+          "maxItems" : 2
+        } }
+}

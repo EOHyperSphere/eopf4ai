@@ -10,16 +10,28 @@ from pystac import Item
 
 from .model import Cube
 
-EXTENSION = "https://example.org/eopf4ai/stac/v0.1.0/schema.json"
+EXTENSIONS = {
+    "utm": "https://example.org/eopf4ai/stac/v0.1.0/utm-schema.json",
+    "healpix": "https://example.org/eopf4ai/stac/v0.1.0/healpix-schema.json",
+}
 
 
-def validate_stac(data: dict, extensions: bool = False) -> None:
+def validate_stac(data: dict, extensions: bool = False, variant: str = "utm") -> None:
+    match variant:
+        case "utm":
+            validate_stac_utm(data, extensions)
+        case "healpix":
+            validate_stac_healpix(data, extensions)
+        case _:
+            raise ValueError(f"Unknown variant {variant}")
+
+def validate_stac_utm(data: dict, extensions: bool = False) -> None:
     """Check STAC core and the local draft schema; optionally check remote extensions."""
     schema = json.loads(
-        files("eopf4ai").joinpath("schemas/eopf4ai-stac-item.schema.json").read_text()
+        files("eopf4ai").joinpath("schemas/eopf4ai-utm-stac-item.json").read_text()
     )
     Draft202012Validator(schema, format_checker=FormatChecker()).validate(data)
-    subset = data["properties"]["eopf4ai:subset"]
+    subset = data["properties"]["eopf4ai:utm-subset"]
     if subset["asset"] not in data["assets"]:
         raise ValueError("subset asset must reference an Item asset")
     for axis in ("time", "y", "x"):
@@ -29,7 +41,36 @@ def validate_stac(data: dict, extensions: bool = False) -> None:
     item_data = deepcopy(data)
     # The draft URI is an identifier only; never attempt to fetch it from example.org.
     item_data["stac_extensions"] = (
-        [uri for uri in item_data["stac_extensions"] if uri != EXTENSION]
+        [uri for uri in item_data["stac_extensions"] if uri not in EXTENSIONS.values()]
+        if extensions
+        else []
+    )
+    Item.from_dict(item_data).validate()
+
+
+def validate_stac_healpix(data: dict, extensions: bool = False) -> None:
+    """Check STAC core and the local draft schema; optionally check remote extensions."""
+    schema = json.loads(
+        files("eopf4ai").joinpath("schemas/eopf4ai-healpix-stac-item.json").read_text()
+    )
+    Draft202012Validator(schema, format_checker=FormatChecker()).validate(data)
+    subset = data["properties"]["eopf4ai:healpix-subset"]
+    if subset["asset"] not in data["assets"]:
+        raise ValueError("subset asset must reference an Item asset")
+    if subset["time"][0] >= subset["time"][1]:
+        raise ValueError("time stop must be greater than start")
+    ranges = subset["cell_id"]
+    if len(ranges) % 2:
+        raise ValueError("pixel ranges array must be of even length")
+    for i in range(0, len(ranges), 2):
+        start, stop = ranges[i:i+2]
+        if start >= stop:
+            raise ValueError(f"range pair {start}, {stop}: "
+                             f"range stop must be greater than start")
+    item_data = deepcopy(data)
+    # The draft URI is an identifier only; never attempt to fetch it from example.org.
+    item_data["stac_extensions"] = (
+        [uri for uri in item_data["stac_extensions"] if uri not in EXTENSIONS.values()]
         if extensions
         else []
     )
@@ -96,7 +137,7 @@ def validate_subset_bounds(data: dict, path: str | Path, profile: Cube) -> None:
     import zarr
 
     root = zarr.open_group(str(path), mode="r")
-    subset = data["properties"]["eopf4ai:subset"]
+    subset = data["properties"]["eopf4ai:utm-subset"]
     dimensions = {
         "time": root[profile.coordinates.time.path].shape[0],
         "y": profile.grid.height,

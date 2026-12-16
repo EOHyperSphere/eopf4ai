@@ -33,7 +33,7 @@ pixi run test
 Validate a STAC Item or a local Zarr store against a cube profile:
 
 ```sh
-pixi run validate stac examples/sen2l1c-stac-item.json
+pixi run validate stac examples/sen2l1c-utm-stac-item.json
 pixi run validate zarr /path/to/cube.zarr --profile examples/sen2l1c-utm-cube.json
 ```
 
@@ -52,7 +52,7 @@ extension checks and the current limitations.
 | [tests/](tests/) | Model, STAC and Zarr validation tests |
 | [attic/](attic/) | Workshop material, earlier overview and project inputs |
 
-The [EOPF4AI STAC extension schema](eopf4ai/schemas/eopf4ai-stac-item.schema.json)
+The [EOPF4AI STAC extension schema](eopf4ai/schemas/eopf4ai-utm-stac-item.json)
 is maintained with the validation code. Its identifier is provisional.
 
 ## Development

@@ -13,12 +13,12 @@ from eopf4ai.validation import validate_stac, validate_store, validate_subset_bo
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def profile_data():
-    return json.loads((ROOT / "examples/sen2l1c-utm-cube.json").read_text())
+def profile_data(variant: str = "utm"):
+    return json.loads((ROOT / f"examples/sen2l1c-{variant}-cube.json").read_text())
 
 
-def item_data():
-    return json.loads((ROOT / "examples/sen2l1c-stac-item.json").read_text())
+def item_data(variant: str = "utm"):
+    return json.loads((ROOT / f"examples/sen2l1c-{variant}-stac-item.json").read_text())
 
 
 class ModelTests(unittest.TestCase):
@@ -82,21 +82,23 @@ class ModelTests(unittest.TestCase):
 
 class StacTests(unittest.TestCase):
     def test_item(self):
-        validate_stac(item_data())
+        for variant in "utm", "healpix":
+            validate_stac(item_data(variant), variant=variant)
 
     def test_missing_subset(self):
-        data = item_data()
-        del data["properties"]["eopf4ai:subset"]
-        with self.assertRaises(SchemaError):
-            validate_stac(data)
+        for variant in "utm", "healpix":
+            data = item_data(variant)
+            del data["properties"][f"eopf4ai:{variant}-subset"]
+            with self.assertRaises(SchemaError):
+                validate_stac(data, variant=variant)
 
     def test_invalid_bounds_and_asset(self):
         data = item_data()
-        data["properties"]["eopf4ai:subset"]["time"] = [1, 1]
+        data["properties"]["eopf4ai:utm-subset"]["time"] = [1, 1]
         with self.assertRaises(ValueError):
             validate_stac(data)
-        data["properties"]["eopf4ai:subset"]["time"] = [0, 1]
-        data["properties"]["eopf4ai:subset"]["asset"] = "missing"
+        data["properties"]["eopf4ai:utm-subset"]["time"] = [0, 1]
+        data["properties"]["eopf4ai:utm-subset"]["asset"] = "missing"
         with self.assertRaises(ValueError):
             validate_stac(data)
 
@@ -152,7 +154,7 @@ class StoreTests(unittest.TestCase):
 
     def test_subset_out_of_bounds(self):
         item = item_data()
-        item["properties"]["eopf4ai:subset"]["time"] = [0, 3]
+        item["properties"]["eopf4ai:utm-subset"]["time"] = [0, 3]
         with self.assertRaisesRegex(ValueError, "exceeds"):
             validate_subset_bounds(item, self.path, self.profile)
 
