@@ -3,51 +3,55 @@
   "stac_version": "1.0.0",
   "stac_extensions": [
     "https://stac-extensions.github.io/datacube/v2.3.0/schema.json",
+<<<<<<<< HEAD:examples/sen2l1c-utm-stac-item.json
     "https://stac-extensions.github.io/projection/v2.1.0/schema.json",
     "https://example.org/eopf4ai/stac/v0.1.0/utm-schema.json"
+========
+    "https://stac-extensions.github.io/projection/v2.1.0/schema.json"
+>>>>>>>> 7104bac (add sen2 example):examples/stac-item-sen2l1c.json
   ],
-  "id": "example-s2-observation-31n",
+  "id": "example-s2-subset-32n",
   "geometry": {
     "type": "Polygon",
     "coordinates": [
       [
         [
-          3.0,
-          0.0
+          9.0,
+          45.153477183356024
         ],
         [
-          3.009,
-          0.0
+          9.0,
+          45.14447549206627
         ],
         [
-          3.009,
-          0.0091
+          9.012719899359139,
+          45.1444747837408
         ],
         [
-          3.0,
-          0.0091
+          9.012721901637061,
+          45.15347647480945
         ],
         [
-          3.0,
-          0.0
+          9.0,
+          45.153477183356024
         ]
       ]
     ]
   },
   "bbox": [
-    3.0,
-    0.0,
-    3.009,
-    0.0091
+    9.0,
+    45.1444747837408,
+    9.012721901637061,
+    45.153477183356024
   ],
   "properties": {
     "datetime": "2026-01-01T10:00:00Z",
-    "proj:code": "EPSG:32631",
+    "proj:code": "EPSG:32632",
     "proj:bbox": [
       500000,
-      0,
+      4999000,
       501000,
-      1000
+      5000000
     ],
     "proj:shape": [
       100,
@@ -59,7 +63,7 @@
       500000,
       0,
       -10,
-      1000
+      5000000
     ],
     "cube:dimensions": {
       "time": {
@@ -73,11 +77,11 @@
         "type": "spatial",
         "axis": "y",
         "extent": [
-          0,
-          1000
+          4999000,
+          5000000
         ],
         "step": -10,
-        "reference_system": 32631
+        "reference_system": 32632
       },
       "x": {
         "type": "spatial",
@@ -87,11 +91,11 @@
           501000
         ],
         "step": 10,
-        "reference_system": 32631
+        "reference_system": 32632
       }
     },
     "cube:variables": {
-      "B01": {
+      "b01": {
         "dimensions": [
           "time",
           "y",
@@ -99,7 +103,7 @@
         ],
         "variable_type": "data"
       },
-      "B02": {
+      "b02": {
         "dimensions": [
           "time",
           "y",
@@ -107,7 +111,7 @@
         ],
         "variable_type": "data"
       },
-      "B03": {
+      "b03": {
         "dimensions": [
           "time",
           "y",
@@ -115,7 +119,7 @@
         ],
         "variable_type": "data"
       },
-      "B04": {
+      "b04": {
         "dimensions": [
           "time",
           "y",
@@ -123,7 +127,7 @@
         ],
         "variable_type": "data"
       },
-      "B05": {
+      "b05": {
         "dimensions": [
           "time",
           "y",
@@ -131,7 +135,7 @@
         ],
         "variable_type": "data"
       },
-      "B06": {
+      "b06": {
         "dimensions": [
           "time",
           "y",
@@ -139,7 +143,7 @@
         ],
         "variable_type": "data"
       },
-      "B07": {
+      "b07": {
         "dimensions": [
           "time",
           "y",
@@ -147,7 +151,7 @@
         ],
         "variable_type": "data"
       },
-      "B08": {
+      "b08": {
         "dimensions": [
           "time",
           "y",
@@ -155,7 +159,7 @@
         ],
         "variable_type": "data"
       },
-      "B8A": {
+      "b8a": {
         "dimensions": [
           "time",
           "y",
@@ -163,7 +167,7 @@
         ],
         "variable_type": "data"
       },
-      "B09": {
+      "b09": {
         "dimensions": [
           "time",
           "y",
@@ -171,7 +175,7 @@
         ],
         "variable_type": "data"
       },
-      "B11": {
+      "b11": {
         "dimensions": [
           "time",
           "y",
@@ -179,7 +183,7 @@
         ],
         "variable_type": "data"
       },
-      "B12": {
+      "b12": {
         "dimensions": [
           "time",
           "y",
@@ -187,23 +191,15 @@
         ],
         "variable_type": "data"
       },
-      "B10": {
+      "b10": {
         "dimensions": [
           "time",
           "y",
           "x"
         ],
         "variable_type": "data"
-      },
-      "classification": {
-        "dimensions": [
-          "time",
-          "y",
-          "x"
-        ],
-        "variable_type": "auxiliary",
-        "description": "Illustrative classification layer; source and resolution to be confirmed."
       }
+<<<<<<<< HEAD:examples/sen2l1c-utm-stac-item.json
     },
     "eopf4ai:utm-subset": {
       "asset": "zarr",
@@ -219,17 +215,38 @@
         0,
         100
       ]
+========
+>>>>>>>> 7104bac (add sen2 example):examples/stac-item-sen2l1c.json
     }
   },
   "links": [],
   "assets": {
     "zarr": {
+<<<<<<<< HEAD:examples/sen2l1c-utm-stac-item.json
       "href": "https://example.com/illustrative-cube.zarr",
       "type": "application/vnd+zarr; version=3",
+========
+      "href": "data/sen2l1c_utm32n.zarr",
+      "type": "application/vnd+zarr",
+>>>>>>>> 7104bac (add sen2 example):examples/stac-item-sen2l1c.json
       "roles": [
         "data"
       ],
-      "title": "Illustrative Zarr cube"
+      "title": "Sentinel-2 L1C UTM 32N example cube",
+      "eopf4ai:subset": {
+        "time": [
+          0,
+          1
+        ],
+        "y": [
+          432901,
+          433001
+        ],
+        "x": [
+          33398,
+          33498
+        ]
+      }
     }
   }
 }

@@ -1,4 +1,4 @@
-"""First draft of a Sentinel-2 L1C, 10 m UTM cube description."""
+"""First draft of a data model description."""
 
 from typing import Literal
 
@@ -34,24 +34,21 @@ class ArrayEncoding(StrictModel):
     dtype: Literal["int16", "int8"] = Field(description="Stored Zarr array dtype")
     scale_factor: float | None = None
     add_offset: float | None = None
-    nodata: int | float | None = None
+    fill_value: int | float | None = None
 
 
 class Variable(StrictModel):
     name: str = Field(min_length=1)
-    path: str = Field(min_length=1, description="Relative Zarr array path")
     kind: Literal["reflectance", "categorical", "quality"]
     dimensions: tuple[Literal["time"], Literal["y"], Literal["x"]] = ("time", "y", "x")
     encoding: ArrayEncoding
-    source_resolution_m: Literal[10, 20, 60] | None
+    source_resolution_m: int | None
     resampling_method: Literal["bilinear", "nearest"] | None = None
     units: str = ""
     description: str = ""
 
     @model_validator(mode="after")
     def check_resampling(self):
-        if self.source_resolution_m == 10 and self.resampling_method is not None:
-            raise ValueError("10 m variables must not declare upsampling")
         if (
             self.kind in ("categorical", "quality")
             and self.resampling_method == "bilinear"
@@ -63,20 +60,10 @@ class Variable(StrictModel):
             raise ValueError("reflectance must use int16 storage")
         if (
             self.kind == "reflectance"
-            and self.source_resolution_m in (20, 60)
             and self.resampling_method is not None
             and self.resampling_method != "bilinear"
         ):
             raise ValueError("coarser reflectance must use bilinear interpolation")
-        if self.kind == "categorical" and self.encoding.dtype != "int8":
-            raise ValueError("classification must use int8 storage")
-        if (
-            self.kind == "categorical"
-            and self.source_resolution_m != 10
-            and self.resampling_method is not None
-            and self.resampling_method != "nearest"
-        ):
-            raise ValueError("classification must use nearest-neighbour interpolation")
         return self
 
 
@@ -87,7 +74,6 @@ class Storage(StrictModel):
     chunks: tuple[int, int, int] | None = None
     shards: tuple[int, int, int] | None = None
     codecs: list[dict] = Field(default_factory=list)
-    fill_policy: str = ""
 
     @model_validator(mode="after")
     def check_shapes(self):
@@ -106,36 +92,89 @@ class Storage(StrictModel):
 
 class Provenance(StrictModel):
     source_product_type: Literal["S02MSIL1C"] = "S02MSIL1C"
-    source_products: list[str] = Field(default_factory=list)
     processing_software: str = ""
     processing_version: str = ""
-    overlap_policy: str = ""
-    nodata_handling: str = ""
 
 
 class Coordinate(StrictModel):
-    path: str = Field(min_length=1, description="Relative Zarr array path")
-    dimensions: tuple[Literal["time"]] = ("time",)
-    dtype: Literal["datetime", "string"]
+    dimensions: tuple[Literal["time", "x", "y"]]
+    dtype: Literal["datetime", "string", "float32"]
+    units: str = ""
 
 
 class Coordinates(StrictModel):
     time: Coordinate
     tile_id: Coordinate
+    x: Coordinate
+    y: Coordinate
 
     @model_validator(mode="after")
     def check_types(self):
-        if self.time.dtype != "datetime" or self.tile_id.dtype != "string":
-            raise ValueError("time must be datetime and tile_id must be string")
+        expected = {
+            "time": (("time",), "datetime"),
+            "tile_id": (("time",), "string"),
+            "x": (("x",), "float32"),
+            "y": (("y",), "float32"),
+        }
+        for name, (dimensions, dtype) in expected.items():
+            coordinate = getattr(self, name)
+            if coordinate.dimensions != dimensions or coordinate.dtype != dtype:
+                raise ValueError(
+                    f"{name} must have dimensions {dimensions} and dtype {dtype}"
+                )
+        return self
+
+
+class GeoZarrConvention(StrictModel):
+    name: Literal["proj", "spatial"]
+    version: Literal["0.1"]
+
+
+class GeoZarr(StrictModel):
+    conventions: list[GeoZarrConvention]
+    required_attributes: list[
+        Literal[
+            "proj:code",
+            "spatial:dimensions",
+            "spatial:transform_type",
+            "spatial:transform",
+            "spatial:shape",
+            "spatial:bbox",
+            "spatial:registration",
+        ]
+    ]
+
+    @model_validator(mode="after")
+    def check_requirements(self):
+        names = [entry.name for entry in self.conventions]
+        if len(names) != 2 or set(names) != {"proj", "spatial"}:
+            raise ValueError("geozarr requires proj and spatial exactly once")
+        required = {
+            "proj:code",
+            "spatial:dimensions",
+            "spatial:transform_type",
+            "spatial:transform",
+            "spatial:shape",
+            "spatial:bbox",
+            "spatial:registration",
+        }
+        if set(self.required_attributes) != required or len(
+            self.required_attributes
+        ) != len(required):
+            raise ValueError(
+                "geozarr must declare each supported required attribute exactly once"
+            )
         return self
 
 
 class Cube(StrictModel):
     model_version: Literal["0.1.0"] = "0.1.0"
     profile: Literal["sen2l1c-utm-10m"] = "sen2l1c-utm-10m"
+    grid_catalog: Literal["utm-10m"]
+    grid_resolution_m: Literal[10]
     id: str = Field(min_length=1)
-    title: str = ""
     grid: Grid
+    geozarr: GeoZarr
     time_semantics: str = ""
     coordinates: Coordinates
     variables: list[Variable] = Field(min_length=1)
@@ -146,17 +185,8 @@ class Cube(StrictModel):
     @model_validator(mode="after")
     def unique_variables(self):
         names = [v.name for v in self.variables]
-        paths = [v.path for v in self.variables] + [
-            self.coordinates.time.path,
-            self.coordinates.tile_id.path,
-        ]
-        if len(set(names)) != len(names) or len(set(paths)) != len(paths):
-            raise ValueError("variable names and all array paths must be unique")
-        for path in paths:
-            if path.startswith("/") or any(
-                p in ("", ".", "..") for p in path.split("/")
-            ):
-                raise ValueError(
-                    "array paths must be relative and contain no empty, . or .. segments"
-                )
+        if len(set(names)) != len(names) or set(names) & {"time", "tile_id", "x", "y"}:
+            raise ValueError("variable and coordinate names must be unique")
+        if any("/" in name or name in (".", "..") for name in names):
+            raise ValueError("variable names must be root-level array names")
         return self
