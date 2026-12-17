@@ -174,7 +174,7 @@ until a schema is published at a stable URL. PySTAC alone does not validate the 
 subset property.
 
 The draft [HEALPix example](https://github.com/EOHyperSphere/eopf4ai/blob/main/examples/stac-item-sen2l1c-healpix.json)
-uses `eopf4ai:healpix-subset` on an asset. Its `time` range and consecutive
+uses `eopf4ai:healpix-subset` on an asset. Its `sample_id` range and consecutive
 `cell_id` start/stop pairs are half-open. The [HEALPix schema](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/stac_schemas/eopf4ai-healpix-stac-item.json)
 is validated locally; checking the ranges against a HEALPix store is not yet supported.
 

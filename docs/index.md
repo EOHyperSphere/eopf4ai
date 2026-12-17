@@ -1,5 +1,9 @@
 # EOPF4AI
 
+!!! warning "Work in progress"
+    This repository is under active development. Its profiles, examples and
+    validation checks are drafts and may change; they are not yet an agreed standard.
+
 EOPF4AI is a proposed data and access profile for EO HyperSphere. It describes
 how Earth observation data can be organised, stored and discovered for AI
 training, inference and benchmarking.
@@ -11,28 +15,22 @@ Zarr for multidimensional storage and STAC for discovery and subset access.
 
 Forge uses the profile to organise Earth observation data for AI workflows.
 Bench uses the same data model and adds information such as classification
-labels and dataset splits. The current examples illustrate both uses with a
-Sentinel-2 Level-1C cube on a 10 m UTM grid.
-
-EOPF4AI is under active development. The profiles, examples and validation
-checks are working drafts and may change; they are not yet an agreed standard.
+labels and dataset splits. The current examples illustrate both uses with
+Sentinel-2 Level-1C cubes on a 10 m UTM grid and a level 19 HEALPix grid.
 
 ## Explore the documentation
 
-- [Modular profiles](profiles.md) — how product, grid and label definitions
-  combine into a cube.
-- [Sentinel-2 L1C UTM profile](sen2l1c-profile.md) — the shared cube structure,
-  storage and discovery model.
-- [Forge example: Sentinel-2 L1C UTM cube](sen2l1c-utm.md) — an empty cube and
-  a STAC subset, with a notebook.
-- [Bench example: classification and splits](sen2l1c_utm_classification.md) — the same cube with
-  labels and split membership, with a notebook.
-- [Getting started](getting-started.md) — installation, running the examples
-  and development checks.
-- [Validation](validation.md) — store and STAC checks and their limitations.
+Start with [Getting started](getting-started.md) to install the package and run
+an example. [Modular profiles](profiles.md) explains how product, grid and label
+definitions combine; [Validation](validation.md) describes the checks.
 
-The current profiles cover Sentinel-2 L1C, UTM 10 m grids, classification and
-splits. More product and label profiles are planned.
+- **Product profiles**
+    - [Sentinel-2 L1C UTM](sen2l1c-profile.md)
+    - [Sentinel-2 L1C HEALPix](sen2l1c-healpix.md)
+- **Examples**
+    - [Forge: UTM cube and STAC subset](sen2l1c-utm.md)
+    - [Sentinel-2 L1C HEALPix cube](sen2l1c-healpix-example.md)
+    - [Bench: classification and splits](sen2l1c_utm_classification.md)
 
 ## Background
 

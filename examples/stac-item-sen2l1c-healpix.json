@@ -41,13 +41,6 @@
   "properties": {
     "datetime": "2026-01-01T10:00:00Z",
     "cube:dimensions": {
-      "time": {
-        "type": "temporal",
-        "extent": [
-          "2026-01-01T10:00:00Z",
-          "2026-01-01T10:00:00Z"
-        ]
-      },
       "cell_id": {
         "type": "healpix",
         "extent": [
@@ -55,103 +48,109 @@
           501000
         ],
         "step": 10
+      },
+      "sample_id": {
+        "type": "samples",
+        "values": [
+          "sample-001"
+        ]
       }
     },
     "cube:variables": {
       "B01": {
         "dimensions": [
-          "time",
+          "sample_id",
           "cell_id"
         ],
         "variable_type": "data"
       },
       "B02": {
         "dimensions": [
-          "time",
+          "sample_id",
           "cell_id"
         ],
         "variable_type": "data"
       },
       "B03": {
         "dimensions": [
-          "time",
+          "sample_id",
           "cell_id"
         ],
         "variable_type": "data"
       },
       "B04": {
         "dimensions": [
-          "time",
+          "sample_id",
           "cell_id"
         ],
         "variable_type": "data"
       },
       "B05": {
         "dimensions": [
-          "time",
+          "sample_id",
           "cell_id"
         ],
         "variable_type": "data"
       },
       "B06": {
         "dimensions": [
-          "time",
+          "sample_id",
           "cell_id"
         ],
         "variable_type": "data"
       },
       "B07": {
         "dimensions": [
-          "time",
+          "sample_id",
           "cell_id"
         ],
         "variable_type": "data"
       },
       "B08": {
         "dimensions": [
-          "time",
+          "sample_id",
           "cell_id"
         ],
         "variable_type": "data"
       },
       "B8A": {
         "dimensions": [
-          "time",
+          "sample_id",
           "cell_id"
         ],
         "variable_type": "data"
       },
       "B09": {
         "dimensions": [
-          "time",
+          "sample_id",
           "cell_id"
         ],
         "variable_type": "data"
       },
       "B11": {
         "dimensions": [
-          "time",
+          "sample_id",
           "cell_id"
         ],
         "variable_type": "data"
       },
       "B12": {
         "dimensions": [
-          "time",
+          "sample_id",
           "cell_id"
         ],
         "variable_type": "data"
       },
       "B10": {
         "dimensions": [
-          "time",
+          "sample_id",
           "cell_id"
         ],
         "variable_type": "data"
       },
       "classification": {
         "dimensions": [
-          "time",
+          "sample_id",
           "cell_id"
         ],
         "variable_type": "auxiliary",
@@ -169,10 +168,6 @@
       ],
       "title": "Illustrative Zarr cube",
       "eopf4ai:healpix-subset": {
-        "time": [
-          0,
-          1
-        ],
         "cell_id": [
           100,
           200,
@@ -180,7 +175,11 @@
           600
         ],
         "indexing_scheme": "zuniq",
-        "refinement_level": null
+        "refinement_level": null,
+        "sample_id": [
+          0,
+          1
+        ]
       }
     }
   }

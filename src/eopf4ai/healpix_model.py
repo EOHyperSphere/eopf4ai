@@ -4,6 +4,7 @@ from typing import Literal
 
 from pydantic import Field, model_validator
 
+from .bench import LabelProfile, SplitProfile
 from .model import StrictModel
 
 
@@ -35,7 +36,10 @@ class ArrayEncoding(StrictModel):
 class HealpixVariable(StrictModel):
     name: str = Field(min_length=1)
     kind: Literal["reflectance", "categorical", "quality"]
-    dimensions: tuple[Literal["time"], Literal["cell_id"]] = ("time", "cell_id")
+    dimensions: tuple[Literal["sample_id"], Literal["cell_id"]] = (
+        "sample_id",
+        "cell_id",
+    )
     encoding: ArrayEncoding
     source_resolution_m: int | None
     resampling_method: Literal["bilinear", "nearest"] | None = None
@@ -92,21 +96,26 @@ class Provenance(StrictModel):
 
 
 class HealpixCoordinate(StrictModel):
-    dimensions: tuple[Literal["time", "cell_id"]]
+    dimensions: tuple[Literal["sample_id"]]
     dtype: Literal["datetime", "string", "float32"]
     units: str = ""
 
 
 class Coordinates(StrictModel):
-    time: HealpixCoordinate
-    tile_id: HealpixCoordinate
+    sample_id: HealpixCoordinate
+    time: HealpixCoordinate | None = None
 
     @model_validator(mode="after")
     def check_types(self):
-        expected = {"time": (("time",), "datetime"), "tile_id": (("time",), "string")}
+        expected = {
+            "time": (("sample_id",), "datetime"),
+            "sample_id": (("sample_id",), "string"),
+        }
         for name, (dimensions, dtype) in expected.items():
             coordinate = getattr(self, name)
-            if coordinate.dimensions != dimensions or coordinate.dtype != dtype:
+            if coordinate is not None and (
+                coordinate.dimensions != dimensions or coordinate.dtype != dtype
+            ):
                 raise ValueError(
                     f"{name} must have dimensions {dimensions} and dtype {dtype}"
                 )
@@ -163,14 +172,29 @@ class HealpixCube(StrictModel):
     provenance: Provenance
     storage: Storage
     license: str = ""
+    label_profiles: dict[str, LabelProfile | SplitProfile] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def unique_variables(self):
         if self.grid.level != 19 or self.grid_resolution_m != self.grid.resolution_m:
             raise ValueError("Sentinel-2 L1C requires the level 19 HEALPix grid")
         names = [v.name for v in self.variables]
-        if len(set(names)) != len(names) or set(names) & {"time", "tile_id", "cell_id"}:
+        if len(set(names)) != len(names) or set(names) & {
+            "sample_id",
+            "time",
+            "split",
+            "class",
+            "cell_id",
+        }:
             raise ValueError("variable and coordinate names must be unique")
         if any("/" in name or name in (".", "..") for name in names):
             raise ValueError("variable names must be root-level array names")
+        for key, component in self.label_profiles.items():
+            if key != component.profile:
+                raise ValueError("label profile key must match its profile name")
+            if isinstance(component, LabelProfile) and (
+                "single-label" not in component.layouts
+                or component.layouts["single-label"].dimensions != ("sample_id",)
+            ):
+                raise ValueError("classification profile must align with sample_id")
         return self

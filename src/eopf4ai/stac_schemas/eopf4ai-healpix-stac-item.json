@@ -74,11 +74,11 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "time",
+        "sample_id",
         "cell_id"
       ],
       "properties": {
-        "time": {
+        "sample_id": {
           "$ref": "#/$defs/indexRange"
         },
         "cell_id": {

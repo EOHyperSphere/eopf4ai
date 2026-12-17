@@ -67,7 +67,7 @@ class CliTests(unittest.TestCase):
     def test_healpix_store_uses_level_19(self):
         with patch("eopf4ai.cli.validate_store") as validate:
             status, _ = self.run_cli(
-                ["zarr", self.store, "--mission-profile", "sen2l1c-healpix", "--healpix"]
+                ["zarr", self.store, "--product-profile", "sen2l1c-healpix", "--healpix"]
             )
         self.assertEqual(status, 0)
         self.assertEqual(validate.call_args.args[1].grid.level, 19)

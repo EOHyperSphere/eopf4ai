@@ -12,7 +12,9 @@ supplied when the dataset is created.
 | Component | Available definition | Purpose |
 | --- | --- | --- |
 | Product | [sen2l1c.json](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/profiles/products/sen2l1c.json) | Sentinel-2 L1C bands, dimensions, encoding, coordinates and storage settings |
+| Product | [sen2l1c-healpix.json](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/profiles/products/sen2l1c-healpix.json) | Sentinel-2 L1C bands on the HEALPix grid |
 | Grid | [utm-10m.json](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/profiles/grids/utm-10m.json) | 10 m WGS 84 UTM grids, indexed by zone and hemisphere |
+| Grid | [healpix.json](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/profiles/grids/healpix.json) | Global HEALPix grids; the Sentinel-2 L1C profile uses level 19 |
 | Label | [classification.json](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/profiles/labels/classification.json) | Classification variable `class` and its possible layouts |
 | Split | [split.json](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/profiles/labels/split.json) | Optional split membership associated with `sample_id` |
 
@@ -56,11 +58,12 @@ that identifier. A concrete dataset supplies those values and records its source
 and processing. The profile does not by itself establish equivalence between a
 Bench sample and Forge data or define the spatial window for a labelled patch.
 
-The [Sentinel-2 L1C UTM profile](sen2l1c-profile.md) explains the cube in detail.
+The [Sentinel-2 L1C UTM profile](sen2l1c-profile.md) and
+[HEALPix profile](sen2l1c-healpix.md) explain the cube layouts in detail.
 The [Forge example](sen2l1c-utm.md) and [Bench example](sen2l1c_utm_classification.md)
 illustrate the cube without and with labels and splits. Both
 are prototypes: source ingestion, dataset-specific lineage, further product and
-label types, and HEALPix representations need additional work.
+label types, and conversion between grid representations need additional work.
 
 ## Cube and classification labels
 

@@ -5,7 +5,8 @@ from pathlib import Path
 import numpy as np
 import zarr
 
-from .conventions.geozarr import geozarr_attributes
+from .conventions.geozarr import geozarr_attributes, healpix_geozarr_attributes
+from .healpix_model import HealpixCube
 from .model import Cube
 from .resources import (
     load_packaged_grid_catalog,
@@ -78,7 +79,7 @@ def load_cube_profile(
 
 def create_cube_store(
     path: str | Path,
-    cube: Cube,
+    cube: Cube | HealpixCube,
     *,
     sample_ids: list[str] | np.ndarray,
     time_axis: np.ndarray | None = None,
@@ -191,20 +192,33 @@ def _validate_time_axis(timestamps: np.ndarray, sample_count: int) -> np.ndarray
 
 def _create_spatial_arrays(root, cube, sample_count, has_time, has_split):
     grid = cube.grid
-    for name, length, start, step in (
-        ("x", grid.width, grid.origin_x + grid.resolution_m / 2, grid.resolution_m),
-        ("y", grid.height, grid.origin_y - grid.resolution_m / 2, -grid.resolution_m),
-    ):
-        values = (start + np.arange(length, dtype="float64") * step).astype("float32")
-        root.create_array(
-            name,
-            data=values,
-            chunks=(length,),
-            dimension_names=(name,),
-            attributes={"units": getattr(cube.coordinates, name).units},
-        )
+    if not isinstance(cube, HealpixCube):
+        for name, length, start, step in (
+            ("x", grid.width, grid.origin_x + grid.resolution_m / 2, grid.resolution_m),
+            (
+                "y",
+                grid.height,
+                grid.origin_y - grid.resolution_m / 2,
+                -grid.resolution_m,
+            ),
+        ):
+            values = (start + np.arange(length, dtype="float64") * step).astype(
+                "float32"
+            )
+            root.create_array(
+                name,
+                data=values,
+                chunks=(length,),
+                dimension_names=(name,),
+                attributes={"units": getattr(cube.coordinates, name).units},
+            )
 
-    spatial_attrs = geozarr_attributes(grid, cube.geozarr)
+    if isinstance(cube, HealpixCube):
+        spatial_attrs = healpix_geozarr_attributes(grid, cube.geozarr)
+        shape = (sample_count, grid.n_cells)
+    else:
+        spatial_attrs = geozarr_attributes(grid, cube.geozarr)
+        shape = (sample_count, grid.width, grid.height)
     for variable in cube.variables:
         encoding = variable.encoding
         coords = (
@@ -227,7 +241,7 @@ def _create_spatial_arrays(root, cube, sample_count, has_time, has_split):
                 attrs[name] = value
         root.create_array(
             variable.name,
-            shape=(sample_count, grid.width, grid.height),
+            shape=shape,
             dtype=encoding.dtype,
             chunks=cube.storage.chunks,
             shards=cube.storage.shards,

@@ -12,6 +12,12 @@ Validate a local store against a product profile and UTM grid:
 pixi run validate zarr /path/to/cube.zarr --product-profile sen2l1c --utm-zone 32N
 ```
 
+For the level 19 HEALPix profile, use:
+
+```sh
+pixi run validate zarr /path/to/cube.zarr --product-profile sen2l1c-healpix --healpix
+```
+
 The command resolves and validates the profile description before checking the
 store. It checks root attributes, array paths, dimensions, shapes, data types,
 declared chunk and shard shapes, fill values, variable attributes, GeoZarr
@@ -27,7 +33,8 @@ The check does not inspect all image pixels or prove coverage, interpolation,
 source lineage, label quality or scientific validity. It cannot verify profile
 fields that are not represented in the store, does not support custom profile
 codecs, and does not assess chunk or shard performance. See the
-[Sentinel-2 L1C UTM profile](sen2l1c-profile.md) for the current cube contract.
+[UTM profile](sen2l1c-profile.md) and [HEALPix profile](sen2l1c-healpix.md)
+for the grid-specific contracts.
 
 ## STAC Items
 
@@ -43,9 +50,14 @@ store. The asset must be accessible; remote assets and published extension
 schemas may require network access. This check does not validate the store
 against the cube profile or compare Item geometry and time with the selected data.
 
-The draft EOPF4AI subset schema is checked locally; it is not yet a published
-STAC extension. The HEALPix example has a separate local schema, but bounds
-checking against a HEALPix store is not implemented.
+For the HEALPix Item, select its separate local schema:
+
+```sh
+pixi run validate stac examples/stac-item-sen2l1c-healpix.json --healpix
+```
+
+The draft EOPF4AI subset schemas are checked locally; they are not yet published
+STAC extensions. HEALPix bounds checking against a store is not implemented.
 
 ## Python
 
@@ -56,6 +68,8 @@ from eopf4ai.validation import validate_stac, validate_store
 
 validate_store(path, profile=cube)
 validate_stac(item)
+# For a HEALPix Item:
+validate_stac(healpix_item, variant="healpix")
 ```
 
 The Zarr and STAC checks are separate: validating one does not automatically

@@ -27,6 +27,10 @@ class StacTests(unittest.TestCase):
                     self.assertRaisesRegex(ValueError, "cell_id"),
                 ):
                     validate_stac(data, variant="healpix")
+            subset["cell_id"] = [100, 200]
+            subset["sample_id"] = [1, 1]
+            with self.assertRaisesRegex(ValueError, "sample_id"):
+                validate_stac(data, variant="healpix")
             del data["assets"]["zarr"]["eopf4ai:healpix-subset"]
             with self.assertRaises(SchemaError):
                 validate_stac(data, variant="healpix")

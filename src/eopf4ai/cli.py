@@ -43,9 +43,9 @@ def main():
             validate_stac(item, variant="healpix" if args.healpix else "utm")
         else:
             if args.healpix:
-                profile = load_healpix_cube_profile(args.mission_profile)
+                profile = load_healpix_cube_profile(args.product_profile)
             else:
-                profile = load_cube_profile(args.mission_profile, args.utm_zone)
+                profile = load_cube_profile(args.product_profile, args.utm_zone)
             validate_store(args.store, profile)
         print(f"{args.command}: valid")
     except Exception as exc:
