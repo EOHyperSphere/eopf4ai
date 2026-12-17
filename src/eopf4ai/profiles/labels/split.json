@@ -1,0 +1,10 @@
+{
+  "model_version": "0.1.0",
+  "profile": "split",
+  "name": "split",
+  "dimensions": ["sample_id"],
+  "dtype": "string",
+  "required": false,
+  "description": "Dataset split membership for each sample; values are nonempty strings.",
+  "examples": ["train", "val", "test"]
+}

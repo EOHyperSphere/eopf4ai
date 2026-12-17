@@ -74,18 +74,18 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "time",
+        "sample_id",
         "y",
         "x"
       ],
       "properties": {
-        "time": {
-          "$ref": "#/$defs/indexRange"
-        },
         "y": {
           "$ref": "#/$defs/indexRange"
         },
         "x": {
+          "$ref": "#/$defs/indexRange"
+        },
+        "sample_id": {
           "$ref": "#/$defs/indexRange"
         }
       }

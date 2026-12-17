@@ -87,110 +87,116 @@
         ],
         "step": 10,
         "reference_system": 32632
+      },
+      "sample_id": {
+        "type": "other",
+        "values": [
+          "example-0"
+        ]
       }
     },
     "cube:variables": {
       "b01": {
         "dimensions": [
-          "time",
-          "y",
-          "x"
+          "sample_id",
+          "x",
+          "y"
         ],
         "variable_type": "data"
       },
       "b02": {
         "dimensions": [
-          "time",
-          "y",
-          "x"
+          "sample_id",
+          "x",
+          "y"
         ],
         "variable_type": "data"
       },
       "b03": {
         "dimensions": [
-          "time",
-          "y",
-          "x"
+          "sample_id",
+          "x",
+          "y"
         ],
         "variable_type": "data"
       },
       "b04": {
         "dimensions": [
-          "time",
-          "y",
-          "x"
+          "sample_id",
+          "x",
+          "y"
         ],
         "variable_type": "data"
       },
       "b05": {
         "dimensions": [
-          "time",
-          "y",
-          "x"
+          "sample_id",
+          "x",
+          "y"
         ],
         "variable_type": "data"
       },
       "b06": {
         "dimensions": [
-          "time",
-          "y",
-          "x"
+          "sample_id",
+          "x",
+          "y"
         ],
         "variable_type": "data"
       },
       "b07": {
         "dimensions": [
-          "time",
-          "y",
-          "x"
+          "sample_id",
+          "x",
+          "y"
         ],
         "variable_type": "data"
       },
       "b08": {
         "dimensions": [
-          "time",
-          "y",
-          "x"
+          "sample_id",
+          "x",
+          "y"
         ],
         "variable_type": "data"
       },
       "b8a": {
         "dimensions": [
-          "time",
-          "y",
-          "x"
+          "sample_id",
+          "x",
+          "y"
         ],
         "variable_type": "data"
       },
       "b09": {
         "dimensions": [
-          "time",
-          "y",
-          "x"
+          "sample_id",
+          "x",
+          "y"
         ],
         "variable_type": "data"
       },
       "b11": {
         "dimensions": [
-          "time",
-          "y",
-          "x"
+          "sample_id",
+          "x",
+          "y"
         ],
         "variable_type": "data"
       },
       "b12": {
         "dimensions": [
-          "time",
-          "y",
-          "x"
+          "sample_id",
+          "x",
+          "y"
         ],
         "variable_type": "data"
       },
       "b10": {
         "dimensions": [
-          "time",
-          "y",
-          "x"
+          "sample_id",
+          "x",
+          "y"
         ],
         "variable_type": "data"
       }
@@ -206,10 +212,6 @@
       ],
       "title": "Sentinel-2 L1C UTM 32N example cube",
       "eopf4ai:utm-subset": {
-        "time": [
-          0,
-          1
-        ],
         "y": [
           432901,
           433001
@@ -217,6 +219,10 @@
         "x": [
           33398,
           33498
+        ],
+        "sample_id": [
+          0,
+          1
         ]
       }
     }

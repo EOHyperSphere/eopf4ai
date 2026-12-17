@@ -5,8 +5,14 @@
   "grid_resolution_m": 10,
   "geozarr": {
     "conventions": [
-      {"name": "proj", "version": "0.1"},
-      {"name": "spatial", "version": "0.1"}
+      {
+        "name": "proj",
+        "version": "0.1"
+      },
+      {
+        "name": "spatial",
+        "version": "0.1"
+      }
     ],
     "required_attributes": [
       "proj:code",
@@ -18,15 +24,15 @@
       "spatial:registration"
     ]
   },
-  "time_semantics": "One time index per source EOPF Zarr tile; duplicate timestamps are allowed.",
+  "time_semantics": "Optional acquisition time per sample; duplicate times are allowed.",
   "variables": [
     {
       "name": "b01",
       "kind": "reflectance",
       "dimensions": [
-        "time",
-        "y",
-        "x"
+        "sample_id",
+        "x",
+        "y"
       ],
       "source_resolution_m": 60,
       "units": "1",
@@ -43,9 +49,9 @@
       "name": "b02",
       "kind": "reflectance",
       "dimensions": [
-        "time",
-        "y",
-        "x"
+        "sample_id",
+        "x",
+        "y"
       ],
       "source_resolution_m": 10,
       "units": "1",
@@ -61,9 +67,9 @@
       "name": "b03",
       "kind": "reflectance",
       "dimensions": [
-        "time",
-        "y",
-        "x"
+        "sample_id",
+        "x",
+        "y"
       ],
       "source_resolution_m": 10,
       "units": "1",
@@ -79,9 +85,9 @@
       "name": "b04",
       "kind": "reflectance",
       "dimensions": [
-        "time",
-        "y",
-        "x"
+        "sample_id",
+        "x",
+        "y"
       ],
       "source_resolution_m": 10,
       "units": "1",
@@ -97,9 +103,9 @@
       "name": "b05",
       "kind": "reflectance",
       "dimensions": [
-        "time",
-        "y",
-        "x"
+        "sample_id",
+        "x",
+        "y"
       ],
       "source_resolution_m": 20,
       "units": "1",
@@ -116,9 +122,9 @@
       "name": "b06",
       "kind": "reflectance",
       "dimensions": [
-        "time",
-        "y",
-        "x"
+        "sample_id",
+        "x",
+        "y"
       ],
       "source_resolution_m": 20,
       "units": "1",
@@ -135,9 +141,9 @@
       "name": "b07",
       "kind": "reflectance",
       "dimensions": [
-        "time",
-        "y",
-        "x"
+        "sample_id",
+        "x",
+        "y"
       ],
       "source_resolution_m": 20,
       "units": "1",
@@ -154,9 +160,9 @@
       "name": "b08",
       "kind": "reflectance",
       "dimensions": [
-        "time",
-        "y",
-        "x"
+        "sample_id",
+        "x",
+        "y"
       ],
       "source_resolution_m": 10,
       "units": "1",
@@ -172,9 +178,9 @@
       "name": "b8a",
       "kind": "reflectance",
       "dimensions": [
-        "time",
-        "y",
-        "x"
+        "sample_id",
+        "x",
+        "y"
       ],
       "source_resolution_m": 20,
       "units": "1",
@@ -191,9 +197,9 @@
       "name": "b09",
       "kind": "reflectance",
       "dimensions": [
-        "time",
-        "y",
-        "x"
+        "sample_id",
+        "x",
+        "y"
       ],
       "source_resolution_m": 60,
       "units": "1",
@@ -210,9 +216,9 @@
       "name": "b10",
       "kind": "reflectance",
       "dimensions": [
-        "time",
-        "y",
-        "x"
+        "sample_id",
+        "x",
+        "y"
       ],
       "source_resolution_m": 60,
       "units": "1",
@@ -229,9 +235,9 @@
       "name": "b11",
       "kind": "reflectance",
       "dimensions": [
-        "time",
-        "y",
-        "x"
+        "sample_id",
+        "x",
+        "y"
       ],
       "source_resolution_m": 20,
       "units": "1",
@@ -248,9 +254,9 @@
       "name": "b12",
       "kind": "reflectance",
       "dimensions": [
-        "time",
-        "y",
-        "x"
+        "sample_id",
+        "x",
+        "y"
       ],
       "source_resolution_m": 20,
       "units": "1",
@@ -288,29 +294,40 @@
   "coordinates": {
     "time": {
       "dimensions": [
-        "time"
+        "sample_id"
       ],
-      "dtype": "datetime"
-    },
-    "tile_id": {
-      "dimensions": [
-        "time"
-      ],
-      "dtype": "string"
+      "dtype": "datetime",
+      "required": false
     },
     "x": {
       "dimensions": [
         "x"
       ],
       "dtype": "float32",
-      "units": "m"
+      "units": "m",
+      "required": true
     },
     "y": {
       "dimensions": [
         "y"
       ],
       "dtype": "float32",
-      "units": "m"
+      "units": "m",
+      "required": true
+    },
+    "sample_id": {
+      "dimensions": [
+        "sample_id"
+      ],
+      "dtype": "string",
+      "required": true
+    },
+    "split": {
+      "dimensions": [
+        "sample_id"
+      ],
+      "dtype": "string",
+      "required": false
     }
   }
 }

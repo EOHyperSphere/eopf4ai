@@ -5,7 +5,7 @@ import unittest
 from pydantic import ValidationError
 
 from eopf4ai.model import Cube
-from eopf4ai.resources import load_packaged_grid_catalog, load_packaged_profile
+from eopf4ai.resources import load_packaged_grid_catalog, load_packaged_product_profile
 from tests.support import profile_data
 
 
@@ -92,6 +92,10 @@ class ModelTests(unittest.TestCase):
                 lambda d: d["coordinates"]["x"].update(dimensions=["y"]),
             ),
             (
+                "time has an incorrect required setting",
+                lambda d: d["coordinates"]["time"].update(required=True),
+            ),
+            (
                 "root-level array names",
                 lambda d: d["variables"][0].update(name="reflectance/b01"),
             ),
@@ -137,14 +141,44 @@ class ModelTests(unittest.TestCase):
 
     def test_coordinate_and_variable_paths_cannot_collide(self):
         data = profile_data()
-        data["variables"][0]["name"] = "tile_id"
+        data["variables"][0]["name"] = "sample_id"
         with self.assertRaises(ValidationError):
             Cube.model_validate(data)
+
+    def test_selected_classification_must_match_sample_dimension(self):
+        from eopf4ai.resources import load_packaged_label_profile
+
+        data = profile_data()
+        classification = load_packaged_label_profile("classification")
+        classification["layouts"]["single-label"]["dimensions"] = ["x"]
+        data["label_profiles"] = {"classification": classification}
+        with self.assertRaisesRegex(ValidationError, "must align with sample_id"):
+            Cube.model_validate(data)
+
+    def test_selected_profile_key_must_match_profile_name(self):
+        from eopf4ai.resources import load_packaged_label_profile
+
+        data = profile_data()
+        data["label_profiles"] = {"wrong": load_packaged_label_profile("split")}
+        with self.assertRaisesRegex(ValidationError, "key must match"):
+            Cube.model_validate(data)
+
+    def test_split_profile_rejects_wrong_dimensions_and_dtype(self):
+        from eopf4ai.resources import load_packaged_label_profile
+
+        for field, value in (("dimensions", ["x"]), ("dtype", "int8")):
+            with self.subTest(field=field):
+                data = profile_data()
+                split = load_packaged_label_profile("split")
+                split[field] = value
+                data["label_profiles"] = {"split": split}
+                with self.assertRaises(ValidationError):
+                    Cube.model_validate(data)
 
 
 class GridCatalogTests(unittest.TestCase):
     def test_all_zones_resolve_and_enclose_standard_bounds(self):
-        profile = load_packaged_profile("sen2l1c")
+        profile = load_packaged_product_profile("sen2l1c")
         catalog = load_packaged_grid_catalog("utm-10m")
         grids = catalog["grids"]
         self.assertEqual(len(grids), 120)

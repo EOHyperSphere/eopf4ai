@@ -1,27 +1,41 @@
-# EOPF4AI documentation
+# EOPF4AI
 
-EOPF4AI is a proposed data and access profile for EO HyperSphere, intended to make
-Earth observation data usable for AI training, inference and benchmarking.
+EOPF4AI is a proposed data and access profile for EO HyperSphere. It describes
+how Earth observation data can be organised, stored and discovered for AI
+training, inference and benchmarking.
 
-## Data profiles and supporting materials
+The aim is to give applications a shared way to understand data: its variables,
+coordinates, grid, encoding and provenance. EOPF4AI uses a modular set of
+profiles so that a dataset can combine the definitions it needs. It builds on
+Zarr for multidimensional storage and STAC for discovery and subset access.
 
-The first working example is a Sentinel-2 L1C cube on a 10 m UTM grid. It covers the
-cube's structure, metadata, storage, and discovery through STAC. The draft includes
-runnable checks and records decisions still needed from the project partners.
+Forge uses the profile to organise Earth observation data for AI workflows.
+Bench uses the same data model and adds information such as classification
+labels and dataset splits. The current examples illustrate both uses with a
+Sentinel-2 Level-1C cube on a 10 m UTM grid.
 
-- [SEN2L1C UTM cube draft](sen2l1c-utm.md)
+EOPF4AI is under active development. The profiles, examples and validation
+checks are working drafts and may change; they are not yet an agreed standard.
 
-## Ancillary documentation
+## Explore the documentation
 
-The ancillary documentation contains drafts and discussions, and may not
-reflect the current state of the EOPF4AI profiles. Currently these documents
-are provided as links to Markdown documents in the project GitHub repository.
-Until the repository is made public, they will only be accessible to
-repository members.
+- [Modular profiles](profiles.md) — how product, grid and label definitions
+  combine into a cube.
+- [Sentinel-2 L1C UTM profile](sen2l1c-profile.md) — the shared cube structure,
+  storage and discovery model.
+- [Forge example: Sentinel-2 L1C UTM cube](sen2l1c-utm.md) — an empty cube and
+  a STAC subset, with a notebook.
+- [Bench example: classification and splits](sen2l1c_utm_classification.md) — the same cube with
+  labels and split membership, with a notebook.
+- [Getting started](getting-started.md) — installation, running the examples
+  and development checks.
+- [Validation](validation.md) — store and STAC checks and their limitations.
 
-- [Repository README](https://github.com/EOHyperSphere/eopf4ai/blob/main/README.md): installation, validation and development
-  commands
-- [Minutes of a workshop](https://github.com/EOHyperSphere/eopf4ai/blob/main/attic/workshop/02-meeting-minutes.md)
-  held on 7–8.12.2026 to plan development of the EOPF4AI profile
-- [Overview of the four-layer model](https://github.com/EOHyperSphere/eopf4ai/blob/main/attic/specification_overview/00-eopf4ai-overview.md)
-  underpinning the profile
+The current profiles cover Sentinel-2 L1C, UTM 10 m grids, classification and
+splits. More product and label profiles are planned.
+
+## Background
+
+The [workshop minutes](https://github.com/EOHyperSphere/eopf4ai/blob/main/attic/workshop/02-meeting-minutes.md)
+and [four-layer overview](https://github.com/EOHyperSphere/eopf4ai/blob/main/attic/specification_overview/00-eopf4ai-overview.md)
+record earlier discussions that inform the current work.
