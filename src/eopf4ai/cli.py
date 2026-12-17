@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pystac
 
+from eopf4ai.healpix_store import load_healpix_cube_profile
 from .store import load_cube_profile
 from .validation import validate_stac, validate_store
 
@@ -17,24 +18,32 @@ def main():
         "stac", help="validate a STAC Item and EOPF4AI subset extension"
     )
     stac.add_argument("file", type=Path)
-    store = sub.add_parser(
-        "zarr", help="validate a local Zarr v3 store against a cube profile"
-    )
     stac.add_argument(
         "--healpix",
         action="store_true",
         help="validate as a HEALPix item (without this flag, validate as UTM)",
     )
+    store = sub.add_parser(
+        "zarr", help="validate a local Zarr v3 store against a cube profile"
+    )
+    store.add_argument(
+        "--healpix",
+        action="store_true",
+        help="use a HEALPix store (without this flag, use a UTM store)",
+    )
     store.add_argument("store", type=Path)
     store.add_argument("--mission-profile", required=True, help="mission profile name")
-    store.add_argument("--utm-zone", required=True, help="UTM zone, for example 32N")
+    store.add_argument("--utm-zone", required=False, help="UTM zone, for example 32N")
     args = parser.parse_args()
     try:
         if args.command == "stac":
             item = pystac.read_file(str(args.file.resolve()))
             validate_stac(item, "healpix" if args.healpix else "utm")
         else:
-            profile = load_cube_profile(args.mission_profile, args.utm_zone)
+            if args.healpix:
+                profile = load_healpix_cube_profile(args.mission_profile, 19)
+            else:
+                profile = load_cube_profile(args.mission_profile, args.utm_zone)
             validate_store(args.store, profile)
         print(f"{args.command}: valid")
     except Exception as exc:

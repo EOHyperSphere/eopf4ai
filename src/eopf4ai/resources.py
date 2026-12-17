@@ -3,8 +3,8 @@
 import json
 from importlib.resources import files
 
-MISSION_PROFILES = {"sen2l1c": "sen2l1c.json"}
-GRID_CATALOGS = {"utm-10m": "utm-10m.json"}
+MISSION_PROFILES = {"sen2l1c": "sen2l1c.json", "sen2l1c-healpix": "sen2l1c-healpix.json"}
+GRID_CATALOGS = {"utm-10m": "utm-10m.json", "healpix": "healpix.json"}
 
 
 def load_packaged_profile(name: str) -> dict:

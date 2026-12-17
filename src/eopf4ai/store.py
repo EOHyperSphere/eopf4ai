@@ -43,7 +43,6 @@ def load_cube_profile(mission_profile: str, utm_zone: str) -> Cube:
         }
     )
 
-
 def create_cube_store(path: str | Path, cube: Cube, *, time_axis: np.ndarray) -> None:
     """Create a Zarr v3 store from a validated, fully resolved cube description."""
     if getattr(time_axis, "tz", None) is not None:
