@@ -3,7 +3,7 @@
 import json
 from importlib.resources import files
 
-MISSION_PROFILES = {"sen2l1c": "sen2l1c.json", "sen2l1c-healpix": "sen2l1c-healpix.json"}
+PRODUCT_PROFILES = {"sen2l1c": "sen2l1c.json", "sen2l1c-healpix": "sen2l1c-healpix.json"}
 GRID_CATALOGS = {"utm-10m": "utm-10m.json", "healpix": "healpix.json"}
 LABEL_PROFILES = {"classification": "classification.json", "split": "split.json"}
 

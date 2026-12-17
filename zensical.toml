@@ -13,10 +13,14 @@ edit_uri = "edit/main/docs/"
 nav = [
   { "EOPF4AI overview" = "index.md" },
   { "Modular profiles" = "profiles.md" },
-  { "Sentinel-2 L1C UTM profile" = "sen2l1c-profile.md" },
+  { "Product profiles" = [
+    { "Sentinel-2 L1C UTM" = "sen2l1c-profile.md" },
+    { "Sentinel-2 L1C HEALPix" = "sen2l1c-healpix.md" },
+  ] },
   { "Validation" = "validation.md" },
   { "Examples" = [
     { "Forge: Sentinel-2 L1C UTM cube" = "sen2l1c-utm.md" },
+    { "Forge: Sentinel-2 L1C HEALPix cube" = "sen2l1c-healpix-example.md" },
     { "Bench: classification and splits" = "sen2l1c_utm_classification.md" },
   ] },
   { "Getting started" = "getting-started.md" },
@@ -49,7 +53,6 @@ features = [
   # "navigation.instant.progress",
   "navigation.path",
   # "navigation.prune",
-  "navigation.sections",
   # "navigation.tabs",
   # "navigation.tabs.sticky",
   "navigation.top",

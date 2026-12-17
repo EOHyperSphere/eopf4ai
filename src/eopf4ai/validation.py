@@ -38,7 +38,7 @@ def validate_stac(data: dict | Item, variant: str = "utm") -> list[str]:
         if subset_key in asset
     }
     for subset in subsets.values():
-        for axis in (("sample_id", "y", "x") if variant == "utm" else ("time",)):
+        for axis in (("sample_id", "y", "x") if variant == "utm" else ("sample_id",)):
             start, stop = subset[axis]
             if start >= stop:
                 raise ValueError(f"{axis}: subset stop must be greater than start")
@@ -135,6 +135,8 @@ def validate_store(path: str | Path, profile: Cube | HealpixCube) -> str:
                 raise ValueError("classes must contain unique nonempty names")
             if np.any(values < 0) or np.any(values >= len(classes)):
                 raise ValueError("label class code is outside the classes array")
+    if isinstance(profile, HealpixCube):
+        return validate_healpix_store(root, profile)
     for name, length, start, step in (
         ("x", profile.grid.width, profile.grid.origin_x, profile.grid.resolution_m),
         ("y", profile.grid.height, profile.grid.origin_y, -profile.grid.resolution_m),
@@ -232,7 +234,7 @@ def validate_subset_bounds(subset: dict, path: str | Path) -> None:
 
 
 def validate_healpix_store(root: zarr.Group, profile: HealpixCube) -> str:
-    shape = (root["time"].shape[0], profile.grid.n_cells)
+    shape = (root["sample_id"].shape[0], profile.grid.n_cells)
     expected_spatial = healpix_geozarr_attributes(profile.grid, profile.geozarr)
     for variable in profile.variables:
         array = root[variable.name]
@@ -276,8 +278,8 @@ def validate_healpix_store(root: zarr.Group, profile: HealpixCube) -> str:
                     )
             elif array.attrs.get(key) != value:
                 raise ValueError(f"{variable.name}: {key} differs from grid")
-        if "tile_id" not in array.attrs.get("coordinates", "").split():
-            raise ValueError(f"{variable.name}: tile_id coordinate is not declared")
+        if "sample_id" not in array.attrs.get("coordinates", "").split():
+            raise ValueError(f"{variable.name}: sample_id coordinate is not declared")
         if array.attrs.get("resampling_method") != variable.resampling_method:
             raise ValueError(f"{variable.name}: resampling_method differs from profile")
         for name in ("scale_factor", "add_offset"):

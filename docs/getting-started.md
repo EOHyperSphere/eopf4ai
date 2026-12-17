@@ -27,8 +27,18 @@ For a labeled example, run the [classification notebook](https://github.com/EOHy
 from the `examples` directory. It creates a separate empty cube with example
 classification labels and train/validation/test splits.
 
+For the global grid, run the [HEALPix notebook](https://github.com/EOHyperSphere/eopf4ai/blob/main/examples/example_sen2l1c_healpix.ipynb)
+from the `examples` directory. It creates an empty level 19 cube; the
+[HEALPix profile guide](sen2l1c-healpix.md) explains its cell IDs and validation.
+
 See the [validation guide](validation.md) for commands, supported checks and
 their limitations.
+
+To preview the documentation locally, run:
+
+```sh
+pixi run -e doc docs-serve
+```
 
 ## Development checks
 

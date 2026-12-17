@@ -65,6 +65,9 @@ ipywidgets = "*"
 jupyterlab = "*"
 matplotlib = "*"
 
+[tool.pixi.feature.doc.tasks]
+docs-serve = "zensical serve"
+
 [tool.pixi.environments]
 dev = {features = ["dev"], solve-group = "default"}
 test = {features = ["test"], solve-group = "default"}

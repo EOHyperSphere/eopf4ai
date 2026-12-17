@@ -5,7 +5,10 @@
   "grid_resolution_m": 12,
   "geozarr": {
     "conventions": [
-      {"name": "dggs", "version": "1"}
+      {
+        "name": "dggs",
+        "version": "1"
+      }
     ],
     "required_attributes": [
       "dggs",
@@ -14,13 +17,13 @@
       "eopf4ai:bbox"
     ]
   },
-  "time_semantics": "One time index per source EOPF Zarr tile; duplicate timestamps are allowed.",
+  "time_semantics": "Optional acquisition time per sample; duplicate times are allowed.",
   "variables": [
     {
       "name": "b01",
       "kind": "reflectance",
       "dimensions": [
-        "time",
+        "sample_id",
         "cell_id"
       ],
       "source_resolution_m": 60,
@@ -38,7 +41,7 @@
       "name": "b02",
       "kind": "reflectance",
       "dimensions": [
-        "time",
+        "sample_id",
         "cell_id"
       ],
       "source_resolution_m": 10,
@@ -55,7 +58,7 @@
       "name": "b03",
       "kind": "reflectance",
       "dimensions": [
-        "time",
+        "sample_id",
         "cell_id"
       ],
       "source_resolution_m": 10,
@@ -72,7 +75,7 @@
       "name": "b04",
       "kind": "reflectance",
       "dimensions": [
-        "time",
+        "sample_id",
         "cell_id"
       ],
       "source_resolution_m": 10,
@@ -89,7 +92,7 @@
       "name": "b05",
       "kind": "reflectance",
       "dimensions": [
-        "time",
+        "sample_id",
         "cell_id"
       ],
       "source_resolution_m": 20,
@@ -107,7 +110,7 @@
       "name": "b06",
       "kind": "reflectance",
       "dimensions": [
-        "time",
+        "sample_id",
         "cell_id"
       ],
       "source_resolution_m": 20,
@@ -125,7 +128,7 @@
       "name": "b07",
       "kind": "reflectance",
       "dimensions": [
-        "time",
+        "sample_id",
         "cell_id"
       ],
       "source_resolution_m": 20,
@@ -143,7 +146,7 @@
       "name": "b08",
       "kind": "reflectance",
       "dimensions": [
-        "time",
+        "sample_id",
         "cell_id"
       ],
       "source_resolution_m": 10,
@@ -160,7 +163,7 @@
       "name": "b8a",
       "kind": "reflectance",
       "dimensions": [
-        "time",
+        "sample_id",
         "cell_id"
       ],
       "source_resolution_m": 20,
@@ -178,7 +181,7 @@
       "name": "b09",
       "kind": "reflectance",
       "dimensions": [
-        "time",
+        "sample_id",
         "cell_id"
       ],
       "source_resolution_m": 60,
@@ -196,7 +199,7 @@
       "name": "b10",
       "kind": "reflectance",
       "dimensions": [
-        "time",
+        "sample_id",
         "cell_id"
       ],
       "source_resolution_m": 60,
@@ -214,7 +217,7 @@
       "name": "b11",
       "kind": "reflectance",
       "dimensions": [
-        "time",
+        "sample_id",
         "cell_id"
       ],
       "source_resolution_m": 20,
@@ -232,7 +235,7 @@
       "name": "b12",
       "kind": "reflectance",
       "dimensions": [
-        "time",
+        "sample_id",
         "cell_id"
       ],
       "source_resolution_m": 20,
@@ -267,17 +270,17 @@
   },
   "license": "",
   "coordinates": {
-    "time": {
+    "sample_id": {
       "dimensions": [
-        "time"
-      ],
-      "dtype": "datetime"
-    },
-    "tile_id": {
-      "dimensions": [
-        "time"
+        "sample_id"
       ],
       "dtype": "string"
+    },
+    "time": {
+      "dimensions": [
+        "sample_id"
+      ],
+      "dtype": "datetime"
     }
   }
 }
