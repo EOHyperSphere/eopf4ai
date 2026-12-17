@@ -6,10 +6,12 @@ from importlib.resources import files
 from pathlib import Path
 
 import numpy as np
+import zarr
 from jsonschema import FormatChecker, validate
 from pystac import Item
 
-from .conventions.geozarr import geozarr_attributes
+from .conventions.geozarr import geozarr_attributes, healpix_geozarr_attributes
+from .healpix_model import HealpixCube
 from .model import Cube
 
 
@@ -59,9 +61,8 @@ def validate_stac(data: dict | Item, variant: str = "utm") -> list[str]:
     return result
 
 
-def validate_store(path: str | Path, profile: Cube) -> str:
+def validate_store(path: str | Path, profile: Cube | HealpixCube) -> str:
     """Check a local Zarr v3 group against the profile fields represented in it."""
-    import zarr
 
     if profile.storage.codecs:
         raise ValueError("custom profile codecs are not supported by store validation")
@@ -100,6 +101,18 @@ def validate_store(path: str | Path, profile: Cube) -> str:
     for offset in range(0, time.shape[0], 13200):
         if np.isnat(time[offset : offset + 13200]).any():
             raise ValueError("time coordinate must not contain NaT")
+
+    match profile:
+        case Cube():
+            return validate_utm_store(root, profile)
+        case HealpixCube():
+            return validate_healpix_store(root, profile)
+        case _:
+            raise ValueError(f"Unknown profile type {type(profile)}")
+
+
+def validate_utm_store(root, profile: Cube) -> str:
+
     for name, length, start, step in (
         ("x", profile.grid.width, profile.grid.origin_x, profile.grid.resolution_m),
         ("y", profile.grid.height, profile.grid.origin_y, -profile.grid.resolution_m),
@@ -123,7 +136,7 @@ def validate_store(path: str | Path, profile: Cube) -> str:
             ).astype(coordinate.dtype)
             if not np.array_equal(array[offset:end], expected):
                 raise ValueError(f"{name}: coordinate values differ from grid")
-    shape = (time.shape[0], profile.grid.height, profile.grid.width)
+    shape = (root["time"].shape[0], profile.grid.height, profile.grid.width)
     expected_spatial = geozarr_attributes(profile.grid, profile.geozarr)
     for variable in profile.variables:
         array = root[variable.name]
@@ -180,7 +193,6 @@ def validate_store(path: str | Path, profile: Cube) -> str:
 
 def validate_subset_bounds(subset: dict, path: str | Path) -> None:
     """Check subset ranges against the referenced store's coordinate dimensions."""
-    import zarr
 
     root = zarr.open_group(str(path), mode="r")
     for axis in ("time", "y", "x"):
@@ -194,3 +206,59 @@ def validate_subset_bounds(subset: dict, path: str | Path) -> None:
         length = array.shape[0]
         if subset[axis][1] > length:
             raise ValueError(f"{axis}: subset exceeds store dimension {length}")
+
+
+def validate_healpix_store(root: zarr.Group, profile: HealpixCube) -> str:
+    shape = (root["time"].shape[0], profile.grid.n_cells)
+    expected_spatial = healpix_geozarr_attributes(profile.grid, profile.geozarr)
+    for variable in profile.variables:
+        array = root[variable.name]
+        if not isinstance(array, zarr.Array):
+            raise ValueError(f"{variable.name}: expected an array")
+        if tuple(array.shape) != shape:
+            raise ValueError(
+                f"{variable.name}: expected shape {shape}, got {array.shape}"
+            )
+        if tuple(array.metadata.dimension_names or ()) != variable.dimensions:
+            raise ValueError(f"{variable.name}: incorrect dimension names")
+        if str(array.dtype) != variable.encoding.dtype:
+            raise ValueError(
+                f"{variable.name}: expected dtype {variable.encoding.dtype}, "
+                f"got {array.dtype}"
+            )
+        if profile.storage.chunks is not None and array.chunks != profile.storage.chunks:
+            raise ValueError(f"{variable.name}: chunks differ from profile")
+        if profile.storage.shards is not None and array.shards != profile.storage.shards:
+            raise ValueError(f"{variable.name}: shards differ from profile")
+        if (
+            variable.encoding.fill_value is not None
+            and array.fill_value != variable.encoding.fill_value
+        ):
+            raise ValueError(
+                f"{variable.name}: fill value differs from profile fill_value"
+            )
+        if array.attrs.get("_FillValue") != variable.encoding.fill_value:
+            raise ValueError(
+                f"{variable.name}: _FillValue differs from profile fill_value"
+            )
+        for name in ("units", "description"):
+            if array.attrs.get(name, "") != getattr(variable, name):
+                raise ValueError(f"{variable.name}: {name} differs from profile")
+        for key, value in expected_spatial.items():
+            if key == "zarr_conventions":
+                declared = array.attrs.get(key, [])
+                if not all(convention in declared for convention in value):
+                    raise ValueError(
+                        f"{variable.name}: missing Zarr spatial conventions"
+                    )
+            elif array.attrs.get(key) != value:
+                raise ValueError(f"{variable.name}: {key} differs from grid")
+        if "tile_id" not in array.attrs.get("coordinates", "").split():
+            raise ValueError(f"{variable.name}: tile_id coordinate is not declared")
+        if array.attrs.get("resampling_method") != variable.resampling_method:
+            raise ValueError(f"{variable.name}: resampling_method differs from profile")
+        for name in ("scale_factor", "add_offset"):
+            value = getattr(variable.encoding, name)
+            if array.attrs.get(name) != value:
+                raise ValueError(f"{variable.name}: {name} differs from profile")
+    return "Store validation passed."

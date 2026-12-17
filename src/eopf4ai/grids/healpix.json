@@ -1,0 +1,24 @@
+{
+  "catalog_version": "0.1.0",
+  "description": "HEALPix global equal-area grids at relevant refinement levels",
+  "grid_convention": {
+    "origin": null,
+    "x_direction": null,
+    "y_direction": null,
+    "bounds": "global"
+  },
+  "grids": {
+    "level-19-zuniq": {
+      "level": 19,
+      "indexing": "zuniq",
+      "resolution_m": 12,
+      "n_cells": 3298534883328
+    },
+    "level-20-zuniq": {
+      "level": 20,
+      "indexing": "zuniq",
+      "resolution_m": 6,
+      "n_cells": 13194139533312
+    }
+  }
+}
