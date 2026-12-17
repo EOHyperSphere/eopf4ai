@@ -47,6 +47,7 @@ def main():
             validate_store(args.store, profile)
         print(f"{args.command}: valid")
     except Exception as exc:
+        raise exc
         print(f"{args.command}: validation failed: {exc}", file=sys.stderr)
         return 1
     return 0

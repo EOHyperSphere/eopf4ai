@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import zarr
 
-from .conventions.geozarr import geozarr_attributes
+from .conventions.geozarr import geozarr_attributes, healpix_geozarr_attributes
 from .healpix_model import HealpixCube
 from .resources import load_packaged_grid_catalog, load_packaged_profile
 
@@ -89,8 +89,7 @@ def create_healpix_cube_store(path: str | Path, cube: HealpixCube, *, time_axis:
         dimension_names=("time",),
     )
 
-    # spatial_attrs = geozarr_attributes(grid, cube.geozarr)
-    spatial_attrs = {}  # FIXME
+    spatial_attrs = healpix_geozarr_attributes(cube.grid, cube.geozarr)
     for variable in cube.variables:
         encoding = variable.encoding
         attrs = {**spatial_attrs, "coordinates": "tile_id"}
