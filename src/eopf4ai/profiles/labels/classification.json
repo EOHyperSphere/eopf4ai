@@ -1,0 +1,28 @@
+{
+  "model_version": "0.1.0",
+  "profile": "classification",
+  "name": "class",
+  "task": "classification",
+  "value_kind": "categorical",
+  "layouts": {
+    "single-label": {
+      "dimensions": [
+        "sample_id"
+      ],
+      "meaning": "One class code per sample."
+    },
+    "multi-label": {
+      "dimensions": [
+        "sample_id",
+        "class_id"
+      ],
+      "meaning": "One binary indicator per sample and class."
+    }
+  },
+  "attributes": {
+    "classes": {
+      "required": false,
+      "description": "Class names in code order for single-label or class-axis order for multi-label."
+    }
+  }
+}

@@ -38,7 +38,7 @@ def validate_stac(data: dict | Item, variant: str = "utm") -> list[str]:
         if subset_key in asset
     }
     for subset in subsets.values():
-        for axis in (("time", "y", "x") if variant == "utm" else ("time",)):
+        for axis in (("sample_id", "y", "x") if variant == "utm" else ("time",)):
             start, stop = subset[axis]
             if start >= stop:
                 raise ValueError(f"{axis}: subset stop must be greater than start")
@@ -56,7 +56,7 @@ def validate_stac(data: dict | Item, variant: str = "utm") -> list[str]:
                 raise ValueError(
                     "relative subset asset href requires an Item with a self href"
                 )
-            validate_subset_bounds(subset, href)
+            validate_subset_bounds(subset, path=href)
     # TODO: Validate HEALPix subset bounds when HEALPix store creation is supported.
     return result
 
@@ -72,47 +72,69 @@ def validate_store(path: str | Path, profile: Cube | HealpixCube) -> str:
     expected_attributes = {
         "eopf4ai:profile": profile.profile,
         "eopf4ai:source_product_type": profile.provenance.source_product_type,
-        "eopf4ai:processing_software": profile.provenance.processing_software,
-        "eopf4ai:processing_version": profile.provenance.processing_version,
         "eopf4ai:license": profile.license,
     }
     for key, value in expected_attributes.items():
         if root.attrs.get(key) != value:
             raise ValueError(f"root {key} does not match profile")
-    time = root["time"]
-    tile = root["tile_id"]
-    if not isinstance(time, zarr.Array) or not isinstance(tile, zarr.Array):
-        raise ValueError("time and tile_id must be arrays")
-    for name, array, coordinate in (
-        ("time", time, profile.coordinates.time),
-        ("tile_id", tile, profile.coordinates.tile_id),
-    ):
+    for name in ("processing_software", "processing_version"):
+        key = f"eopf4ai:{name}"
+        actual = root.attrs.get(key)
+        if not isinstance(actual, str):
+            raise ValueError(f"root {key} must be present and contain a string")
+        expected = getattr(profile.provenance, name)
+        if expected and actual != expected:
+            raise ValueError(f"root {key} does not match profile")
+    sample = root["sample_id"]
+    if not isinstance(sample, zarr.Array) or sample.ndim != 1:
+        raise ValueError("sample_id must be a one-dimensional array")
+    if tuple(sample.metadata.dimension_names or ()) != ("sample_id",):
+        raise ValueError("sample_id must have dimension sample_id")
+    if getattr(sample.dtype, "kind", "") not in ("U", "S", "O", "T"):
+        raise ValueError("sample_id coordinate must contain strings")
+    ids = sample[:].tolist()
+    if any(not value for value in ids) or len(set(ids)) != len(ids):
+        raise ValueError("sample_id values must be nonempty and unique")
+    for name in ("time", "split"):
+        if name not in root:
+            continue
+        array = root[name]
         if (
-            tuple(array.metadata.dimension_names or ()) != coordinate.dimensions
+            not isinstance(array, zarr.Array)
             or array.ndim != 1
+            or tuple(array.metadata.dimension_names or ()) != ("sample_id",)
         ):
-            raise ValueError(f"{name}: expected a one-dimensional time coordinate")
-    if time.shape != tile.shape:
-        raise ValueError("time and tile_id coordinate lengths differ")
-    if getattr(time.dtype, "kind", "") != "M":
-        raise ValueError("time coordinate must be datetime")
-    if getattr(tile.dtype, "kind", "") not in ("U", "S", "O", "T"):
-        raise ValueError("tile_id coordinate must contain strings")
-    for offset in range(0, time.shape[0], 13200):
-        if np.isnat(time[offset : offset + 13200]).any():
-            raise ValueError("time coordinate must not contain NaT")
-
-    match profile:
-        case Cube():
-            return validate_utm_store(root, profile)
-        case HealpixCube():
-            return validate_healpix_store(root, profile)
-        case _:
-            raise ValueError(f"Unknown profile type {type(profile)}")
-
-
-def validate_utm_store(root, profile: Cube) -> str:
-
+            raise ValueError(f"{name}: expected a one-dimensional sample coordinate")
+        if array.shape != sample.shape:
+            raise ValueError(f"{name} and sample_id coordinate lengths differ")
+        kind = getattr(array.dtype, "kind", "")
+        if name == "time" and kind != "M":
+            raise ValueError("time coordinate must be datetime")
+        if name == "split" and kind not in ("U", "S", "O", "T"):
+            raise ValueError("split coordinate must contain strings")
+        if name == "split" and any(not value for value in array[:].tolist()):
+            raise ValueError("split coordinate values must be nonempty")
+    if "class" in root:
+        label = root["class"]
+        if (
+            not isinstance(label, zarr.Array)
+            or label.shape != sample.shape
+            or tuple(label.metadata.dimension_names or ()) != ("sample_id",)
+            or str(label.dtype) != "int8"
+        ):
+            raise ValueError("class must be an int8 array aligned with samples")
+        values = label[:]
+        classes = label.attrs.get("classes")
+        if classes is not None:
+            if (
+                not isinstance(classes, list)
+                or not classes
+                or any(not isinstance(v, str) or not v for v in classes)
+                or len(set(classes)) != len(classes)
+            ):
+                raise ValueError("classes must contain unique nonempty names")
+            if np.any(values < 0) or np.any(values >= len(classes)):
+                raise ValueError("label class code is outside the classes array")
     for name, length, start, step in (
         ("x", profile.grid.width, profile.grid.origin_x, profile.grid.resolution_m),
         ("y", profile.grid.height, profile.grid.origin_y, -profile.grid.resolution_m),
@@ -128,15 +150,16 @@ def validate_utm_store(root, profile: Cube) -> str:
             raise ValueError(f"{name}: incorrect coordinate shape, dimensions or dtype")
         if array.attrs.get("units") != coordinate.units:
             raise ValueError(f"{name}: units differ from profile")
-        # Check in bounded blocks, using the same rounding as the store creator.
-        for offset in range(0, length, 13200):
-            end = min(offset + 13200, length)
+        # Read each storage chunk once, using the creator's coordinate rounding.
+        chunk_size = array.chunks[0]
+        for offset in range(0, length, chunk_size):
+            end = min(offset + chunk_size, length)
             expected = (
                 start + step / 2 + np.arange(offset, end, dtype="float64") * step
             ).astype(coordinate.dtype)
             if not np.array_equal(array[offset:end], expected):
                 raise ValueError(f"{name}: coordinate values differ from grid")
-    shape = (root["time"].shape[0], profile.grid.height, profile.grid.width)
+    shape = (sample.shape[0], profile.grid.width, profile.grid.height)
     expected_spatial = geozarr_attributes(profile.grid, profile.geozarr)
     for variable in profile.variables:
         array = root[variable.name]
@@ -180,8 +203,8 @@ def validate_utm_store(root, profile: Cube) -> str:
                     )
             elif array.attrs.get(key) != value:
                 raise ValueError(f"{variable.name}: {key} differs from grid")
-        if "tile_id" not in array.attrs.get("coordinates", "").split():
-            raise ValueError(f"{variable.name}: tile_id coordinate is not declared")
+        if "sample_id" not in array.attrs.get("coordinates", "").split():
+            raise ValueError(f"{variable.name}: sample_id coordinate is not declared")
         if array.attrs.get("resampling_method") != variable.resampling_method:
             raise ValueError(f"{variable.name}: resampling_method differs from profile")
         for name in ("scale_factor", "add_offset"):
@@ -195,7 +218,7 @@ def validate_subset_bounds(subset: dict, path: str | Path) -> None:
     """Check subset ranges against the referenced store's coordinate dimensions."""
 
     root = zarr.open_group(str(path), mode="r")
-    for axis in ("time", "y", "x"):
+    for axis in ("sample_id", "x", "y"):
         array = root[axis]
         if (
             not isinstance(array, zarr.Array)

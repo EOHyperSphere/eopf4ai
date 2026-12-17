@@ -99,4 +99,9 @@ profile = "black"
 line_length = 89
 
 [tool.setuptools.package-data]
-eopf4ai = ["profiles/*.json", "grids/*.json", "stac_schemas/*.json"]
+eopf4ai = [
+    "profiles/products/*.json",
+    "profiles/labels/*.json",
+    "profiles/grids/*.json",
+    "stac_schemas/*.json",
+]

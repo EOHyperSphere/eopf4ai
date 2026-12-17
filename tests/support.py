@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from eopf4ai.model import Cube
-from eopf4ai.resources import load_packaged_grid_catalog, load_packaged_profile
+from eopf4ai.resources import load_packaged_grid_catalog, load_packaged_product_profile
 from eopf4ai.store import create_cube_store
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +16,7 @@ EXAMPLES = ROOT / "examples"
 
 
 def profile_data():
-    profile = load_packaged_profile("sen2l1c")
+    profile = load_packaged_product_profile("sen2l1c")
     catalog = load_packaged_grid_catalog("utm-10m")
     grid = catalog["grids"]["31N"]
     grid.update(origin_x=500000, origin_y=1000, width=100, height=100)
@@ -37,6 +37,7 @@ class StoreFixture(unittest.TestCase):
         self.profile = Cube.model_validate(profile_data())
         create_cube_store(
             self.path,
-            self.profile,
+            cube=self.profile,
+            sample_ids=["sample-1", "sample-2"],
             time_axis=np.array(["2026-01-01", "2026-01-02"], dtype="datetime64[ns]"),
         )

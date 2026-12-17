@@ -2,11 +2,10 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import Field, model_validator
 
-
-class StrictModel(BaseModel):
-    model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
+from .base import StrictModel
+from .bench import LabelProfile, SplitProfile
 
 
 class Grid(StrictModel):
@@ -40,7 +39,11 @@ class ArrayEncoding(StrictModel):
 class Variable(StrictModel):
     name: str = Field(min_length=1)
     kind: Literal["reflectance", "categorical", "quality"]
-    dimensions: tuple[Literal["time"], Literal["y"], Literal["x"]] = ("time", "y", "x")
+    dimensions: tuple[Literal["sample_id"], Literal["x"], Literal["y"]] = (
+        "sample_id",
+        "x",
+        "y",
+    )
     encoding: ArrayEncoding
     source_resolution_m: int | None
     resampling_method: Literal["bilinear", "nearest"] | None = None
@@ -97,22 +100,25 @@ class Provenance(StrictModel):
 
 
 class Coordinate(StrictModel):
-    dimensions: tuple[Literal["time", "x", "y"]]
+    dimensions: tuple[Literal["sample_id", "x", "y"]]
     dtype: Literal["datetime", "string", "float32"]
     units: str = ""
+    required: bool = True
 
 
 class Coordinates(StrictModel):
     time: Coordinate
-    tile_id: Coordinate
+    sample_id: Coordinate
+    split: Coordinate
     x: Coordinate
     y: Coordinate
 
     @model_validator(mode="after")
     def check_types(self):
         expected = {
-            "time": (("time",), "datetime"),
-            "tile_id": (("time",), "string"),
+            "time": (("sample_id",), "datetime"),
+            "sample_id": (("sample_id",), "string"),
+            "split": (("sample_id",), "string"),
             "x": (("x",), "float32"),
             "y": (("y",), "float32"),
         }
@@ -122,6 +128,8 @@ class Coordinates(StrictModel):
                 raise ValueError(
                     f"{name} must have dimensions {dimensions} and dtype {dtype}"
                 )
+            if coordinate.required != (name not in {"time", "split"}):
+                raise ValueError(f"{name} has an incorrect required setting")
         return self
 
 
@@ -181,12 +189,29 @@ class Cube(StrictModel):
     provenance: Provenance
     storage: Storage
     license: str = ""
+    label_profiles: dict[str, LabelProfile | SplitProfile] = Field(default_factory=dict)
 
     @model_validator(mode="after")
     def unique_variables(self):
         names = [v.name for v in self.variables]
-        if len(set(names)) != len(names) or set(names) & {"time", "tile_id", "x", "y"}:
+        if len(set(names)) != len(names) or set(names) & {
+            "sample_id",
+            "time",
+            "split",
+            "class",
+            "x",
+            "y",
+        }:
             raise ValueError("variable and coordinate names must be unique")
         if any("/" in name or name in (".", "..") for name in names):
             raise ValueError("variable names must be root-level array names")
+        for key, component in self.label_profiles.items():
+            if key != component.profile:
+                raise ValueError("label profile key must match its profile name")
+            if isinstance(component, LabelProfile) and (
+                "single-label" not in component.layouts
+                or component.layouts["single-label"].dimensions
+                != self.coordinates.sample_id.dimensions
+            ):
+                raise ValueError("classification profile must align with sample_id")
         return self
