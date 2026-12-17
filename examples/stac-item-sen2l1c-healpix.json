@@ -49,8 +49,7 @@
         ]
       },
       "cell_id": {
-        "type": "spatial",
-        "axis": "cell_id",
+        "type": "healpix",
         "extent": [
           500000,
           501000

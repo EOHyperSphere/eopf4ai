@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import zarr
 
-from .conventions.geozarr import geozarr_attributes, healpix_geozarr_attributes
+from .conventions.geozarr import healpix_geozarr_attributes
 from .healpix_model import HealpixCube
 from .resources import load_packaged_grid_catalog, load_packaged_profile
 
@@ -13,38 +13,38 @@ from .resources import load_packaged_grid_catalog, load_packaged_profile
 def create_healpix_zarr_store(
     path: str | Path,
     mission_profile: str,
-    level: int,
     *,
     time_axis: np.ndarray,
 ) -> HealpixCube:
-    """Create a store for a named mission profile and UTM zone/hemisphere.
+    """Create a store for a named mission profile on the level 19 HEALPix grid.
 
     ``time_axis`` contains one datetime64 timestamp per source tile; duplicates
-    are allowed. Existing paths are never overwritten. The current Cube model supports
-    the Sentinel-2 L1C profile and 10 m UTM grids.
+    are allowed. Existing paths are never overwritten.
     """
-    cube = load_healpix_cube_profile(mission_profile, level)
+    cube = load_healpix_cube_profile(mission_profile)
     create_healpix_cube_store(path, cube, time_axis=time_axis)
     return cube
 
 
-def load_healpix_cube_profile(mission_profile: str, level: int) -> HealpixCube:
+def load_healpix_cube_profile(mission_profile: str) -> HealpixCube:
     profile_data = load_packaged_profile(mission_profile)
     catalog = load_packaged_grid_catalog(profile_data["grid_catalog"])
     try:
-        grid = catalog["grids"][f"level-{level}-zuniq"]
+        grid = catalog["grids"]["level-19-zuniq"]
     except (KeyError, TypeError) as exc:
-        raise ValueError(f"HEALPix level {level!r} not found in catalog") from exc
+        raise ValueError("HEALPix level 19 not found in catalog") from exc
     return HealpixCube.model_validate(
         {
             **profile_data,
-            "id": f"{profile_data['profile']}-{level}",
+            "id": f"{profile_data['profile']}-19",
             "grid": grid,
         }
     )
 
 
-def create_healpix_cube_store(path: str | Path, cube: HealpixCube, *, time_axis: np.ndarray) -> None:
+def create_healpix_cube_store(
+    path: str | Path, cube: HealpixCube, *, time_axis: np.ndarray
+) -> None:
     """Create a Zarr v3 store from a validated, fully resolved cube description."""
     if getattr(time_axis, "tz", None) is not None:
         raise ValueError(

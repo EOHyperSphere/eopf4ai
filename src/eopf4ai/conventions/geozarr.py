@@ -1,7 +1,8 @@
 """Compose the Zarr conventions requested by a cube profile."""
-from ..healpix_model import HealpixGrid, HealpixGeoZarr
+
+from ..healpix_model import HealpixGeoZarr, HealpixGrid
 from ..model import GeoZarr, Grid
-from . import proj, spatial, dggs
+from . import dggs, proj, spatial
 
 
 def geozarr_attributes(grid: Grid, requirements: GeoZarr) -> dict:
@@ -20,7 +21,7 @@ def geozarr_attributes(grid: Grid, requirements: GeoZarr) -> dict:
 
 def healpix_geozarr_attributes(grid: HealpixGrid, requirements: HealpixGeoZarr) -> dict:
     """Build the profile's convention metadata from a grid."""
-    modules = {"dggs": dggs, "spatial": spatial}
+    modules = {"dggs": dggs}
     attributes = {}
     for item in requirements.conventions:
         attributes.update(modules[item.name].attributes(grid))

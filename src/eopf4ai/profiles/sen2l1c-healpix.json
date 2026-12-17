@@ -5,15 +5,13 @@
   "grid_resolution_m": 12,
   "geozarr": {
     "conventions": [
-      {"name": "dggs", "version": "1"},
-      {"name": "spatial", "version": "0.1"}
+      {"name": "dggs", "version": "1"}
     ],
     "required_attributes": [
-      "spatial:bbox",
-      "dggs:name",
-      "dggs:refinement_level",
-      "dggs:ellipsoid",
-      "dggs:spatial_dimension"
+      "dggs",
+      "eopf4ai:cell_id_start",
+      "eopf4ai:cell_id_step",
+      "eopf4ai:bbox"
     ]
   },
   "time_semantics": "One time index per source EOPF Zarr tile; duplicate timestamps are allowed.",

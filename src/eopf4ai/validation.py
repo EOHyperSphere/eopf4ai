@@ -6,9 +6,9 @@ from importlib.resources import files
 from pathlib import Path
 
 import numpy as np
+import zarr
 from jsonschema import FormatChecker, validate
 from pystac import Item
-import zarr
 
 from .conventions.geozarr import geozarr_attributes, healpix_geozarr_attributes
 from .healpix_model import HealpixCube
