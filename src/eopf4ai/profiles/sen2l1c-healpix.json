@@ -1,0 +1,283 @@
+{
+  "model_version": "0.1.0",
+  "profile": "sen2l1c-healpix",
+  "grid_catalog": "healpix",
+  "grid_resolution_m": 12,
+  "geozarr": {
+    "conventions": [
+      {"name": "dggs", "version": "1"}
+    ],
+    "required_attributes": [
+      "dggs",
+      "eopf4ai:cell_id_start",
+      "eopf4ai:cell_id_step",
+      "eopf4ai:bbox"
+    ]
+  },
+  "time_semantics": "One time index per source EOPF Zarr tile; duplicate timestamps are allowed.",
+  "variables": [
+    {
+      "name": "b01",
+      "kind": "reflectance",
+      "dimensions": [
+        "time",
+        "cell_id"
+      ],
+      "source_resolution_m": 60,
+      "units": "1",
+      "description": "Coastal aerosol; central wavelength: 442.7 nm (Sentinel-2A), 442.3 nm (Sentinel-2B).",
+      "encoding": {
+        "dtype": "int16",
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
+      },
+      "resampling_method": "bilinear"
+    },
+    {
+      "name": "b02",
+      "kind": "reflectance",
+      "dimensions": [
+        "time",
+        "cell_id"
+      ],
+      "source_resolution_m": 10,
+      "units": "1",
+      "description": "Blue; central wavelength: 492.4 nm (Sentinel-2A), 492.1 nm (Sentinel-2B).",
+      "encoding": {
+        "dtype": "int16",
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
+      }
+    },
+    {
+      "name": "b03",
+      "kind": "reflectance",
+      "dimensions": [
+        "time",
+        "cell_id"
+      ],
+      "source_resolution_m": 10,
+      "units": "1",
+      "description": "Green; central wavelength: 559.8 nm (Sentinel-2A), 559.0 nm (Sentinel-2B).",
+      "encoding": {
+        "dtype": "int16",
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
+      }
+    },
+    {
+      "name": "b04",
+      "kind": "reflectance",
+      "dimensions": [
+        "time",
+        "cell_id"
+      ],
+      "source_resolution_m": 10,
+      "units": "1",
+      "description": "Red; central wavelength: 664.6 nm (Sentinel-2A), 665.0 nm (Sentinel-2B).",
+      "encoding": {
+        "dtype": "int16",
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
+      }
+    },
+    {
+      "name": "b05",
+      "kind": "reflectance",
+      "dimensions": [
+        "time",
+        "cell_id"
+      ],
+      "source_resolution_m": 20,
+      "units": "1",
+      "description": "Vegetation red edge; central wavelength: 704.1 nm (Sentinel-2A), 703.8 nm (Sentinel-2B).",
+      "encoding": {
+        "dtype": "int16",
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
+      },
+      "resampling_method": "bilinear"
+    },
+    {
+      "name": "b06",
+      "kind": "reflectance",
+      "dimensions": [
+        "time",
+        "cell_id"
+      ],
+      "source_resolution_m": 20,
+      "units": "1",
+      "description": "Vegetation red edge; central wavelength: 740.5 nm (Sentinel-2A), 739.1 nm (Sentinel-2B).",
+      "encoding": {
+        "dtype": "int16",
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
+      },
+      "resampling_method": "bilinear"
+    },
+    {
+      "name": "b07",
+      "kind": "reflectance",
+      "dimensions": [
+        "time",
+        "cell_id"
+      ],
+      "source_resolution_m": 20,
+      "units": "1",
+      "description": "Vegetation red edge; central wavelength: 782.8 nm (Sentinel-2A), 779.7 nm (Sentinel-2B).",
+      "encoding": {
+        "dtype": "int16",
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
+      },
+      "resampling_method": "bilinear"
+    },
+    {
+      "name": "b08",
+      "kind": "reflectance",
+      "dimensions": [
+        "time",
+        "cell_id"
+      ],
+      "source_resolution_m": 10,
+      "units": "1",
+      "description": "Near infrared; central wavelength: 832.8 nm (Sentinel-2A), 833.0 nm (Sentinel-2B).",
+      "encoding": {
+        "dtype": "int16",
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
+      }
+    },
+    {
+      "name": "b8a",
+      "kind": "reflectance",
+      "dimensions": [
+        "time",
+        "cell_id"
+      ],
+      "source_resolution_m": 20,
+      "units": "1",
+      "description": "Narrow near infrared; central wavelength: 864.7 nm (Sentinel-2A), 864.0 nm (Sentinel-2B).",
+      "encoding": {
+        "dtype": "int16",
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
+      },
+      "resampling_method": "bilinear"
+    },
+    {
+      "name": "b09",
+      "kind": "reflectance",
+      "dimensions": [
+        "time",
+        "cell_id"
+      ],
+      "source_resolution_m": 60,
+      "units": "1",
+      "description": "Water vapour; central wavelength: 945.1 nm (Sentinel-2A), 943.2 nm (Sentinel-2B).",
+      "encoding": {
+        "dtype": "int16",
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
+      },
+      "resampling_method": "bilinear"
+    },
+    {
+      "name": "b10",
+      "kind": "reflectance",
+      "dimensions": [
+        "time",
+        "cell_id"
+      ],
+      "source_resolution_m": 60,
+      "units": "1",
+      "description": "Shortwave infrared, cirrus; central wavelength: 1373.5 nm (Sentinel-2A), 1376.9 nm (Sentinel-2B).",
+      "encoding": {
+        "dtype": "int16",
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
+      },
+      "resampling_method": "bilinear"
+    },
+    {
+      "name": "b11",
+      "kind": "reflectance",
+      "dimensions": [
+        "time",
+        "cell_id"
+      ],
+      "source_resolution_m": 20,
+      "units": "1",
+      "description": "Shortwave infrared; central wavelength: 1613.7 nm (Sentinel-2A), 1610.4 nm (Sentinel-2B).",
+      "encoding": {
+        "dtype": "int16",
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
+      },
+      "resampling_method": "bilinear"
+    },
+    {
+      "name": "b12",
+      "kind": "reflectance",
+      "dimensions": [
+        "time",
+        "cell_id"
+      ],
+      "source_resolution_m": 20,
+      "units": "1",
+      "description": "Shortwave infrared; central wavelength: 2202.4 nm (Sentinel-2A), 2185.7 nm (Sentinel-2B).",
+      "encoding": {
+        "dtype": "int16",
+        "scale_factor": 0.0001,
+        "add_offset": -0.1,
+        "fill_value": 0
+      },
+      "resampling_method": "bilinear"
+    }
+  ],
+  "provenance": {
+    "source_product_type": "S02MSIL1C",
+    "processing_software": "",
+    "processing_version": ""
+  },
+  "storage": {
+    "format": "zarr",
+    "zarr_format": 3,
+    "chunks": [
+      4,
+      65536
+    ],
+    "shards": [
+      4,
+      67108864
+    ],
+    "codecs": []
+  },
+  "license": "",
+  "coordinates": {
+    "time": {
+      "dimensions": [
+        "time"
+      ],
+      "dtype": "datetime"
+    },
+    "tile_id": {
+      "dimensions": [
+        "time"
+      ],
+      "dtype": "string"
+    }
+  }
+}
