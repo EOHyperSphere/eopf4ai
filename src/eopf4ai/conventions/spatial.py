@@ -1,4 +1,5 @@
 """Zarr spatial convention"""
+
 from ..healpix_model import HealpixGrid
 from ..model import Grid
 
@@ -50,8 +51,4 @@ def utm_attributes(grid: Grid):
 
 
 def healpix_attributes(grid: HealpixGrid):
-    return {
-        "spatial:bbox": [
-            0, 0, 0, 0
-        ]
-    }
+    return {"spatial:bbox": [-180, -90, 180, 90]}

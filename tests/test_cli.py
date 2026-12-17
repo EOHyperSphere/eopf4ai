@@ -62,6 +62,14 @@ class CliTests(unittest.TestCase):
         self.assertEqual(status, 0)
         self.assertEqual(validate.call_args.args[1], "healpix")
 
+    def test_healpix_store_uses_level_19(self):
+        with patch("eopf4ai.cli.validate_store") as validate:
+            status, _ = self.run_cli(
+                ["zarr", self.store, "--mission-profile", "sen2l1c-healpix", "--healpix"]
+            )
+        self.assertEqual(status, 0)
+        self.assertEqual(validate.call_args.args[1].grid.level, 19)
+
     def test_stac_reports_validation_failure(self):
         with patch(
             "eopf4ai.cli.validate_stac", side_effect=ValueError("subset exceeds")

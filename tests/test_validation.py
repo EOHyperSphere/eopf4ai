@@ -31,6 +31,12 @@ class StacTests(unittest.TestCase):
             with self.assertRaises(SchemaError):
                 validate_stac(data, "healpix")
 
+    def test_healpix_cell_id_is_an_additional_datacube_dimension(self):
+        data = json.loads((EXAMPLES / "stac-item-sen2l1c-healpix.json").read_text())
+        dimension = data["properties"]["cube:dimensions"]["cell_id"]
+        self.assertEqual(dimension["type"], "healpix")
+        self.assertNotIn("axis", dimension)
+
     def test_item(self):
         item = pystac.Item.from_dict(item_data())
         item.set_self_href("/tmp/example/item.json")

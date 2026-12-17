@@ -3,20 +3,20 @@
 from typing import Literal
 
 from pydantic import Field, model_validator
+
 from .model import StrictModel
+
 
 class HealpixGrid(StrictModel):
     level: Literal[19, 20] = Field(description="Refinement level")
     indexing: Literal["zuniq"] = "zuniq"  # level-independent indexing
-    resolution_m: Literal[6, 12] = Field(description="Cell edge length rounded to nearest int")
-    n_cells: Literal[3298534883328, 13194139533312] = Field(description="Number of cells")
+    resolution_m: Literal[6, 12] = Field(description="Approximate cell size in metres")
+    n_cells: Literal[3298534883328, 13194139533312] = Field(description="Cell count")
 
     @model_validator(mode="after")
     def check_resolution(self):
         if self.resolution_m != (expected := {19: 12, 20: 6}[self.level]):
-            raise ValueError(
-                f"expected {expected}m resolution for level {self.level}"
-            )
+            raise ValueError(f"expected {expected}m resolution for level {self.level}")
         if self.n_cells != (expected := 12 * 4**self.level):
             raise ValueError(
                 f"Level {self.level} should have {expected} cells, not {self.n_cells}"
@@ -103,10 +103,7 @@ class Coordinates(StrictModel):
 
     @model_validator(mode="after")
     def check_types(self):
-        expected = {
-            "time": (("time",), "datetime"),
-            "tile_id": (("time",), "string")
-        }
+        expected = {"time": (("time",), "datetime"), "tile_id": (("time",), "string")}
         for name, (dimensions, dtype) in expected.items():
             coordinate = getattr(self, name)
             if coordinate.dimensions != dimensions or coordinate.dtype != dtype:
@@ -117,7 +114,7 @@ class Coordinates(StrictModel):
 
 
 class HealpixGeoZarrConvention(StrictModel):
-    name: Literal["dggs", "spatial"]
+    name: Literal["dggs"]
     version: Literal["0.1", "1"]
 
 
@@ -125,25 +122,23 @@ class HealpixGeoZarr(StrictModel):
     conventions: list[HealpixGeoZarrConvention]
     required_attributes: list[
         Literal[
-            "dggs:name",
-            "dggs:refinement_level",
-            "dggs:ellipsoid",
-            "dggs:spatial_dimension",
-            "spatial:bbox",
+            "dggs",
+            "eopf4ai:cell_id_start",
+            "eopf4ai:cell_id_step",
+            "eopf4ai:bbox",
         ]
     ]
 
     @model_validator(mode="after")
     def check_requirements(self):
         names = [entry.name for entry in self.conventions]
-        if len(names) != 2 or set(names) != {"dggs", "spatial"}:
-            raise ValueError("geozarr requires dggs and spatial exactly once")
+        if names != ["dggs"]:
+            raise ValueError("geozarr requires dggs exactly once")
         required = {
-            "dggs:name",
-            "dggs:refinement_level",
-            "dggs:ellipsoid",
-            "dggs:spatial_dimension",
-            "spatial:bbox",
+            "dggs",
+            "eopf4ai:cell_id_start",
+            "eopf4ai:cell_id_step",
+            "eopf4ai:bbox",
         }
         if set(self.required_attributes) != required or len(
             self.required_attributes
@@ -171,6 +166,8 @@ class HealpixCube(StrictModel):
 
     @model_validator(mode="after")
     def unique_variables(self):
+        if self.grid.level != 19 or self.grid_resolution_m != self.grid.resolution_m:
+            raise ValueError("Sentinel-2 L1C requires the level 19 HEALPix grid")
         names = [v.name for v in self.variables]
         if len(set(names)) != len(names) or set(names) & {"time", "tile_id", "cell_id"}:
             raise ValueError("variable and coordinate names must be unique")

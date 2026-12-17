@@ -16,7 +16,7 @@
     },
     "level-20-zuniq": {
       "level": 20,
-      "hemisphere": "zuniq",
+      "indexing": "zuniq",
       "resolution_m": 6,
       "n_cells": 13194139533312
     }
