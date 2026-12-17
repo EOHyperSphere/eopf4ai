@@ -1,5 +1,5 @@
 """Zarr spatial convention"""
-
+from ..healpix_model import HealpixGrid
 from ..model import Grid
 
 CONVENTION = {
@@ -13,8 +13,19 @@ CONVENTION = {
 }
 
 
-def attributes(grid: Grid) -> dict:
+def attributes(grid: Grid | HealpixGrid) -> dict:
     """Describe a north-up pixel-registered grid using pixel corner bounds."""
+
+    match grid:
+        case Grid():
+            return utm_attributes(grid)
+        case HealpixGrid():
+            return healpix_attributes(grid)
+        case _:
+            raise ValueError(f"Unknown grid type {type(grid)}")
+
+
+def utm_attributes(grid: Grid):
     resolution = grid.resolution_m
     return {
         "spatial:dimensions": ["y", "x"],
@@ -35,4 +46,12 @@ def attributes(grid: Grid) -> dict:
             grid.origin_y,
         ],
         "spatial:registration": "pixel",
+    }
+
+
+def healpix_attributes(grid: HealpixGrid):
+    return {
+        "spatial:bbox": [
+            0, 0, 0, 0
+        ]
     }

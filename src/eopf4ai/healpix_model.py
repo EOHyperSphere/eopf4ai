@@ -116,38 +116,34 @@ class Coordinates(StrictModel):
         return self
 
 
-class GeoZarrConvention(StrictModel):
-    name: Literal["proj", "spatial"]
-    version: Literal["0.1"]
+class HealpixGeoZarrConvention(StrictModel):
+    name: Literal["dggs", "spatial"]
+    version: Literal["0.1", "1"]
 
 
-class GeoZarr(StrictModel):
-    conventions: list[GeoZarrConvention]
+class HealpixGeoZarr(StrictModel):
+    conventions: list[HealpixGeoZarrConvention]
     required_attributes: list[
         Literal[
-            "proj:code",
-            "spatial:dimensions",
-            "spatial:transform_type",
-            "spatial:transform",
-            "spatial:shape",
+            "dggs:name",
+            "dggs:refinement_level",
+            "dggs:ellipsoid",
+            "dggs:spatial_dimension",
             "spatial:bbox",
-            "spatial:registration",
         ]
     ]
 
     @model_validator(mode="after")
     def check_requirements(self):
         names = [entry.name for entry in self.conventions]
-        if len(names) != 2 or set(names) != {"proj", "spatial"}:
-            raise ValueError("geozarr requires proj and spatial exactly once")
+        if len(names) != 2 or set(names) != {"dggs", "spatial"}:
+            raise ValueError("geozarr requires dggs and spatial exactly once")
         required = {
-            "proj:code",
-            "spatial:dimensions",
-            "spatial:transform_type",
-            "spatial:transform",
-            "spatial:shape",
+            "dggs:name",
+            "dggs:refinement_level",
+            "dggs:ellipsoid",
+            "dggs:spatial_dimension",
             "spatial:bbox",
-            "spatial:registration",
         }
         if set(self.required_attributes) != required or len(
             self.required_attributes
@@ -165,7 +161,7 @@ class HealpixCube(StrictModel):
     grid_resolution_m: Literal[12]
     id: str = Field(min_length=1)
     grid: HealpixGrid
-    geozarr: GeoZarr
+    geozarr: HealpixGeoZarr
     time_semantics: str = ""
     coordinates: Coordinates
     variables: list[HealpixVariable] = Field(min_length=1)
