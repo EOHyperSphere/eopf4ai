@@ -11,9 +11,10 @@ A cube covers one WGS 84 UTM zone and hemisphere. Each of the 13 spectral
 bands has dimensions `(sample_id, x, y)`. A single sample can cover just
 part of the grid. Unwritten pixels retain the fill value.
 
-Every sample needs a unique, nonempty ID. Optional acquisition times can
-repeat or be missing. The [Bench example](sen2l1c_utm_classification.md)
-adds a class code and split membership for each sample.
+Every sample needs a unique, nonempty ID. Acquisition times are optional;
+they may be repeated or omitted. The [Bench
+example](sen2l1c_utm_classification.md) adds a class code and split membership
+for each sample.
 
 ### Pixel coordinates
 
@@ -29,13 +30,15 @@ The store uses `float32` for both coordinate arrays.
 
 ### Shared profile and UTM grid catalog
 
+The product profile
 [sen2l1c.json](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/profiles/products/sen2l1c.json) describes the
 Sentinel-2 L1C bands, coordinates and storage settings.
 The band descriptions include Sentinel-2A and Sentinel-2B central wavelengths
 from the [Sentinel Hub L1C band reference](https://docs.sentinel-hub.com/api/latest/data/sentinel-2-l1c/#available-bands-and-data).
+The grid profile
 [utm-10m.json](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/profiles/grids/utm-10m.json) describes rectangular
-10 m grids for all 60 WGS 84 UTM zones in both hemispheres. Select an entry
-such as `32N` to resolve the profile for a specific zone.
+10 m grids for all 60 WGS 84 UTM zones in both hemispheres. Selecting an entry
+such as `32N` resolves the profile for a specific zone.
 
 ```python
 from eopf4ai.store import load_cube_profile
@@ -61,13 +64,15 @@ cube = create_zarr_store(
 )
 ```
 
-Use a new store path and supply unique, nonempty `sample_ids`. An empty
-list creates a cube with no samples. The optional `time_axis` accepts a
-NumPy `datetime64` array or a timezone-naive pandas `DatetimeIndex`. Provide
-one UTC timestamp per sample and use `NaT` for unknown times.
+The example uses a new store path and supplies unique, nonempty `sample_ids`.
+An empty list creates a cube with no samples. The optional `time_axis` accepts
+a NumPy `datetime64` array or a timezone-naive pandas `DatetimeIndex`. The
+example provides one UTC timestamp per sample; `NaT` ("not a time") can be used
+for unknown times.
 
 The writer stores each of `x`, `y` and `sample_id` in a single chunk.
-Select a sample by ID and a small spatial window by position with xarray.
+The next example selects a sample by ID and a small spatial window by position
+using xarray.
 
 ```python
 import xarray as xr
@@ -94,14 +99,14 @@ and bounds describe pixel edges.
 | `spatial:shape` | `[height, width]` |
 
 The spatial convention describes the grid in row and column order.
-Use the band dimensions when indexing the data. The spatial attributes
+Band dimensions are used when indexing the data. The spatial attributes
 belong to each band, not to the one-dimensional coordinate arrays.
 
-The catalog bounds enclose the standard six-degree areas of use from
+The catalog bounds enclose the standard six-degree UTM zones from
 the equator to 84°N or 80°S, rounded outwards to 10 m. These rectangles
 can overlap and extend beyond their zones. They do not mask pixels or
-guarantee coverage of entire Sentinel-2 tiles. The catalog excludes polar
-UPS grids and the special MGRS zones in Norway and Svalbard.
+guarantee coverage of entire Sentinel-2 tiles. The catalog currently excludes
+polar UPS grids and the special MGRS zones in Norway and Svalbard.
 
 ## 2. Metadata and provenance
 
@@ -134,7 +139,7 @@ as band attributes.
 | Chunk shape | `(4, 264, 264)`          |
 | Shard shape | `(4, 13200, 13200)`      |
 
-Mask packed `0` before decoding. For valid pixels, reflectance is
+Packed `0` values are masked before decoding. For valid pixels, reflectance is
 `stored_value * 0.0001 - 0.1`. For example, a packed value of `1000`
 represents zero reflectance. An unwritten pixel and a missing measurement
 both use the packed fill value, so the band alone cannot distinguish them.
@@ -147,8 +152,8 @@ are not supported by the current writer.
 
 A STAC Item represents a **small rectangular subset** of a cube. The proposed local
 [EOPF4AI STAC extension schema](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/stac_schemas/eopf4ai-utm-stac-item.json)
-requires `eopf4ai:utm-subset` on at least one asset. The asset's `href`
-points to the Zarr group. Each of `sample_id`, `x` and `y` contains a
+requires the `eopf4ai:utm-subset` attribute on at least one asset. The asset's
+`href` points to the Zarr group. Each of `sample_id`, `x` and `y` contains a
 zero-based pair of array positions with an inclusive start and exclusive
 stop. The ranges correspond to `array[s0:s1, x0:x1, y0:y1]`.
 
