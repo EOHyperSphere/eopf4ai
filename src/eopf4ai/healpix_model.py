@@ -27,7 +27,9 @@ class HealpixGrid(StrictModel):
 
 
 class ArrayEncoding(StrictModel):
-    dtype: Literal["int16", "int8"] = Field(description="Stored Zarr array dtype")
+    dtype: Literal["uint16", "int16", "int8"] = Field(
+        description="Stored Zarr array dtype"
+    )
     scale_factor: float | None = None
     add_offset: float | None = None
     fill_value: int | float | None = None
@@ -55,8 +57,8 @@ class HealpixVariable(StrictModel):
             raise ValueError(
                 "categorical and quality variables cannot use bilinear interpolation"
             )
-        if self.kind == "reflectance" and self.encoding.dtype != "int16":
-            raise ValueError("reflectance must use int16 storage")
+        if self.kind == "reflectance" and self.encoding.dtype != "uint16":
+            raise ValueError("reflectance must use uint16 storage")
         if (
             self.kind == "reflectance"
             and self.resampling_method is not None

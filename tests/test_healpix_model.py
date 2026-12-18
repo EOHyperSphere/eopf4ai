@@ -17,7 +17,7 @@ from eopf4ai.resources import load_packaged_label_profile
         ("resolution", "expected 12m"),
         ("cell_count", "should have"),
         ("categorical_bilinear", "categorical and quality"),
-        ("reflectance_dtype", "reflectance must use int16"),
+        ("reflectance_dtype", "reflectance must use uint16"),
         ("reflectance_nearest", "coarser reflectance"),
         ("negative_chunks", "positive integers"),
         ("misaligned_shards", "multiples of chunk"),

@@ -30,7 +30,7 @@
       "units": "1",
       "description": "Coastal aerosol; central wavelength: 442.7 nm (Sentinel-2A), 442.3 nm (Sentinel-2B).",
       "encoding": {
-        "dtype": "int16",
+        "dtype": "uint16",
         "scale_factor": 0.0001,
         "add_offset": -0.1,
         "fill_value": 0
@@ -48,7 +48,7 @@
       "units": "1",
       "description": "Blue; central wavelength: 492.4 nm (Sentinel-2A), 492.1 nm (Sentinel-2B).",
       "encoding": {
-        "dtype": "int16",
+        "dtype": "uint16",
         "scale_factor": 0.0001,
         "add_offset": -0.1,
         "fill_value": 0
@@ -65,7 +65,7 @@
       "units": "1",
       "description": "Green; central wavelength: 559.8 nm (Sentinel-2A), 559.0 nm (Sentinel-2B).",
       "encoding": {
-        "dtype": "int16",
+        "dtype": "uint16",
         "scale_factor": 0.0001,
         "add_offset": -0.1,
         "fill_value": 0
@@ -82,7 +82,7 @@
       "units": "1",
       "description": "Red; central wavelength: 664.6 nm (Sentinel-2A), 665.0 nm (Sentinel-2B).",
       "encoding": {
-        "dtype": "int16",
+        "dtype": "uint16",
         "scale_factor": 0.0001,
         "add_offset": -0.1,
         "fill_value": 0
@@ -99,7 +99,7 @@
       "units": "1",
       "description": "Vegetation red edge; central wavelength: 704.1 nm (Sentinel-2A), 703.8 nm (Sentinel-2B).",
       "encoding": {
-        "dtype": "int16",
+        "dtype": "uint16",
         "scale_factor": 0.0001,
         "add_offset": -0.1,
         "fill_value": 0
@@ -117,7 +117,7 @@
       "units": "1",
       "description": "Vegetation red edge; central wavelength: 740.5 nm (Sentinel-2A), 739.1 nm (Sentinel-2B).",
       "encoding": {
-        "dtype": "int16",
+        "dtype": "uint16",
         "scale_factor": 0.0001,
         "add_offset": -0.1,
         "fill_value": 0
@@ -135,7 +135,7 @@
       "units": "1",
       "description": "Vegetation red edge; central wavelength: 782.8 nm (Sentinel-2A), 779.7 nm (Sentinel-2B).",
       "encoding": {
-        "dtype": "int16",
+        "dtype": "uint16",
         "scale_factor": 0.0001,
         "add_offset": -0.1,
         "fill_value": 0
@@ -153,7 +153,7 @@
       "units": "1",
       "description": "Near infrared; central wavelength: 832.8 nm (Sentinel-2A), 833.0 nm (Sentinel-2B).",
       "encoding": {
-        "dtype": "int16",
+        "dtype": "uint16",
         "scale_factor": 0.0001,
         "add_offset": -0.1,
         "fill_value": 0
@@ -170,7 +170,7 @@
       "units": "1",
       "description": "Narrow near infrared; central wavelength: 864.7 nm (Sentinel-2A), 864.0 nm (Sentinel-2B).",
       "encoding": {
-        "dtype": "int16",
+        "dtype": "uint16",
         "scale_factor": 0.0001,
         "add_offset": -0.1,
         "fill_value": 0
@@ -188,7 +188,7 @@
       "units": "1",
       "description": "Water vapour; central wavelength: 945.1 nm (Sentinel-2A), 943.2 nm (Sentinel-2B).",
       "encoding": {
-        "dtype": "int16",
+        "dtype": "uint16",
         "scale_factor": 0.0001,
         "add_offset": -0.1,
         "fill_value": 0
@@ -206,7 +206,7 @@
       "units": "1",
       "description": "Shortwave infrared, cirrus; central wavelength: 1373.5 nm (Sentinel-2A), 1376.9 nm (Sentinel-2B).",
       "encoding": {
-        "dtype": "int16",
+        "dtype": "uint16",
         "scale_factor": 0.0001,
         "add_offset": -0.1,
         "fill_value": 0
@@ -224,7 +224,7 @@
       "units": "1",
       "description": "Shortwave infrared; central wavelength: 1613.7 nm (Sentinel-2A), 1610.4 nm (Sentinel-2B).",
       "encoding": {
-        "dtype": "int16",
+        "dtype": "uint16",
         "scale_factor": 0.0001,
         "add_offset": -0.1,
         "fill_value": 0
@@ -242,7 +242,7 @@
       "units": "1",
       "description": "Shortwave infrared; central wavelength: 2202.4 nm (Sentinel-2A), 2185.7 nm (Sentinel-2B).",
       "encoding": {
-        "dtype": "int16",
+        "dtype": "uint16",
         "scale_factor": 0.0001,
         "add_offset": -0.1,
         "fill_value": 0
