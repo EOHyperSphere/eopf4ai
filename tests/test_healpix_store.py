@@ -23,6 +23,8 @@ def test_store_has_validated_implicit_zuniq_coordinates(tmp_path):
     assert cube.grid_resolution_m == cube.grid.resolution_m
     assert validate_store(path, cube) == "Store validation passed."
     array = zarr.open_group(str(path), mode="r+")["b02"]
+    assert array.dtype == np.dtype("uint16")
+    assert all(variable.encoding.dtype == "uint16" for variable in cube.variables)
     attrs = array.attrs
     assert attrs["dggs"]["indexing_scheme"] == "zuniq"
     assert attrs["eopf4ai:cell_id_start"] == 4 ** (29 - level)

@@ -22,11 +22,11 @@ class ModelTests(unittest.TestCase):
                 self.assertIsNone(variable.encoding.add_offset)
         self.assertEqual(
             (cube.variables[0].encoding.dtype, cube.variables[0].resampling_method),
-            ("int16", "bilinear"),
+            ("uint16", "bilinear"),
         )
         self.assertEqual(
             (cube.variables[-1].encoding.dtype, cube.variables[-1].resampling_method),
-            ("int16", "bilinear"),
+            ("uint16", "bilinear"),
         )
 
     def test_unknown_profile_fields_are_rejected(self):
@@ -76,7 +76,7 @@ class ModelTests(unittest.TestCase):
     def test_invalid_encodings_resampling_and_storage_shapes(self):
         cases = (
             (
-                "reflectance must use int16",
+                "reflectance must use uint16",
                 lambda d: d["variables"][0]["encoding"].update(dtype="int8"),
             ),
             (

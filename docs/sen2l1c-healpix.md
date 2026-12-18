@@ -73,7 +73,7 @@ are very large: open them lazily and select a small region before reading data.
 
 ## Storage and validation
 
-The store uses Zarr v3, with separate `int16` arrays for the 13 bands. For valid
+The store uses Zarr v3, with separate `uint16` arrays for the 13 bands. For valid
 reflectance values, the profile specifies `stored_value * 0.0001 - 0.1`; the
 packed fill value is `0`. The profile declares chunks of `(4, 65536)` and shards
 of `(4, 67108864)`. This is a draft layout; custom codecs, source conversion and

@@ -17,6 +17,7 @@ from tests.support import profile_data
 def test_resolves_product_and_grid():
     cube = load_cube_profile("sen2l1c", utm_zone="32N")
     assert cube.grid.epsg == 32632
+    assert all(variable.encoding.dtype == "uint16" for variable in cube.variables)
     assert cube.variables[0].dimensions == ("sample_id", "x", "y")
     assert cube.label_profiles == {}
 

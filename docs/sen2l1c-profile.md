@@ -126,7 +126,7 @@ data and licensing require further work.
 ## 3. Physical storage
 
 The [Pydantic profile](https://github.com/EOHyperSphere/eopf4ai/blob/main/src/eopf4ai/model.py) places per-array packed `dtype`,
-`scale_factor`, `add_offset` and `fill_value` under `encoding`: spectral bands are `int16`
+`scale_factor`, `add_offset` and `fill_value` under `encoding`: spectral bands are `uint16`
 on disk. This is a profile description, not a literal
 `zarr.json` object. Zarr v3 array metadata contains the actual stored data type;
 scale and offset are array attributes. Decoded reflectance is
