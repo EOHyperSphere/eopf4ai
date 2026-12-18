@@ -127,12 +127,12 @@ The store records the data type in Zarr metadata and the scale and offset
 as band attributes.
 
 | Property | Sentinel-2 L1C UTM value |
-| --- | --- |
-| Stored band type | `int16` |
-| Packed fill value and `_FillValue` | `0` |
-| `scale_factor` and `add_offset` | `0.0001` and `-0.1` |
-| Chunk shape | `(4, 264, 264)` |
-| Shard shape | `(4, 13200, 13200)` |
+| --- |--------------------------|
+| Stored band type | `uint16`                 |
+| Packed fill value and `_FillValue` | `0`                      |
+| `scale_factor` and `add_offset` | `0.0001` and `-0.1`      |
+| Chunk shape | `(4, 264, 264)`          |
+| Shard shape | `(4, 13200, 13200)`      |
 
 Mask packed `0` before decoding. For valid pixels, reflectance is
 `stored_value * 0.0001 - 0.1`. For example, a packed value of `1000`
