@@ -1,28 +1,40 @@
 # Bench example: classification and splits
 
-This example extends the Sentinel-2 L1C UTM cube with classification labels and
-split membership. It combines the product and grid with the classification and
-split definitions described in [Modular profiles](profiles.md). The same approach
-is intended to help describe benchmark datasets such as EuroSAT-S2 after they
-have been transformed into the EOPF4AI data model.
+The [classification notebook](https://github.com/EOHyperSphere/eopf4ai/blob/main/examples/example_sen2l1c_utm32n_classification.ipynb)
+adds two arrays to a [UTM cube](sen2l1c-profile.md). `class` records what
+each sample represents. `split` records which samples belong to the
+training, validation and test sets.
 
-Run the [classification notebook](https://github.com/EOHyperSphere/eopf4ai/blob/main/examples/example_sen2l1c_utm32n_classification.ipynb)
-from the `examples` directory. It creates a separate store with example sample
-IDs, classes and splits. Its imagery arrays are empty; it does not ingest or
-convert EuroSAT data. See [Getting started](getting-started.md) for setup.
+Follow [Getting started](getting-started.md) and run the notebook from
+`examples/`. It creates `data/sen2l1c_utm32n_classification.zarr` at a new
+path. The labels are illustrative and the imagery arrays are empty.
 
-## Dataset motivation
+## Read the labels
 
-For the initial design, assume source patches already fit the UTM grid. Actual
-EuroSAT TIFFs must be checked before ingestion; conversion, grid alignment,
-resampling, overlapping patches and preservation of labelled footprints remain
-future work. Copernicus-Bench EuroSAT-S2 contains 64 × 64 images with 13 bands
-and 10 classes, and its paper says acquisition times are unavailable. See the
-[paper and Table 3](https://openaccess.thecvf.com/content/ICCV2025/papers/Wang_Towards_a_Unified_Copernicus_Foundation_Model_for_Earth_Vision_ICCV_2025_paper.pdf),
-[benchmark supplement](https://openaccess.thecvf.com/content/ICCV2025/supplemental/Wang_Towards_a_Unified_ICCV_2025_supplemental.pdf),
-and [EuroSAT](https://github.com/phelber/EuroSAT).
+The notebook supplies the class names `["Forest", "Water"]`. The codes
+index this list from zero. The sample order links each code to its split.
 
-## Validation
+| Sample ID | Class code | Class name | Split |
+| --- | --- | --- | --- |
+| `sample-001` | 0 | Forest | `train` |
+| `sample-002` | 1 | Water | `val` |
+| `sample-003` | 0 | Forest | `test` |
 
-The notebook validates the created cube with `validate_store`. See the
-[validation guide](validation.md) for the checks and their limits.
+After the notebook opens the dataset as `ds`, select one sample by ID.
+
+```python
+sample = ds.sel(sample_id="sample-002")
+code = sample["class"].compute().item()
+print(ds["class"].attrs["classes"][code])  # Water
+print(sample["split"].compute().item())    # val
+```
+
+The [classification profile](profiles.md#classification-label-profile)
+describes the supported layout. [Store validation](validation.md#zarr-stores)
+checks that the arrays align with the sample IDs and that the codes
+index the supplied names. It cannot verify that a label describes the
+actual image or that a split matches the original benchmark.
+
+For a benchmark such as [EuroSAT](https://github.com/phelber/EuroSAT),
+the labelled patch also needs a location within the grid. The notebook
+does not convert EuroSAT imagery or establish that spatial alignment.

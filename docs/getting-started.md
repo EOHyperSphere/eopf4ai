@@ -1,54 +1,80 @@
 # Getting started
 
-Install [Pixi](https://pixi.sh/) and set up the environment from the repository root:
+The following example creates a local Sentinel-2 Level-1C cube with two
+samples in UTM zone 32N. It requires no satellite imagery or catalogue access.
+
+## Set up the environment
+
+Install [Pixi](https://pixi.sh/) and run the following commands from the
+repository root. The current Pixi configuration targets `linux-64`.
 
 ```sh
 pixi install
-pixi run tests
-pixi run coverage  # Run pytest with package coverage
+pixi run python
 ```
-
-Pixi installs the local `eopf4ai` package in editable mode, so source changes are
-available without reinstalling. In Python, use `import eopf4ai`; for notebooks,
-select a kernel using the Pixi environment. The optional `dev` environment adds
-`pixi-pycharm` and notebook and development tools; install it with
-`pixi install -e dev` and select `.pixi/envs/dev/bin/python` in PyCharm.
 
 ## Create and validate an example cube
 
-Run the [example notebook](https://github.com/EOHyperSphere/eopf4ai/blob/main/examples/example_sen2l1c_utm32n.ipynb)
-from the `examples` directory to create an initially empty, sparse UTM 32N cube.
-The store path must not already exist. The store contains no source imagery;
-ingestion and source calibration remain to be implemented. The
-[cube documentation](sen2l1c-profile.md#shared-profile-and-utm-grid-catalog) also
-shows how to create a store directly and explains the grid and shared profile.
+Run this code in the Python session. Choose a new output path for each run.
+The creator refuses to overwrite an existing store.
 
-For a labeled example, run the [classification notebook](https://github.com/EOHyperSphere/eopf4ai/blob/main/examples/example_sen2l1c_utm32n_classification.ipynb)
-from the `examples` directory. It creates a separate empty cube with example
-classification labels and train/validation/test splits.
+```python
+from eopf4ai.store import create_zarr_store
+from eopf4ai.validation import validate_store
 
-For the global grid, run the [HEALPix notebook](https://github.com/EOHyperSphere/eopf4ai/blob/main/examples/example_sen2l1c_healpix.ipynb)
-from the `examples` directory. It creates an empty level 19 cube; the
-[HEALPix profile guide](sen2l1c-healpix.md) explains its cell IDs and validation.
+path = "example-32n.zarr"
+cube = create_zarr_store(
+    path,
+    product_profile="sen2l1c",
+    utm_zone="32N",
+    sample_ids=["sample-001", "sample-002"],
+)
+print(validate_store(path, profile=cube))
+```
 
-See the [validation guide](validation.md) for commands, supported checks and
-their limitations.
+A successful run prints `Store validation passed.` The store contains the
+sample IDs, grid coordinates and 13 band arrays. The bands contain only
+fill values. The store is sparse, so its full grid does not have to fit in
+memory for this example.
 
-To preview the documentation locally, run:
+Run the following command in a terminal to validate the same store.
 
 ```sh
-pixi run -e doc docs-serve
+pixi run validate zarr example-32n.zarr --product-profile sen2l1c --utm-zone 32N
 ```
+
+The expected output is `zarr: valid`. See [Validation](validation.md) for
+the checks and their limits.
+
+## Run the notebooks
+
+The optional development environment includes JupyterLab.
+
+```sh
+pixi install -e dev
+pixi run -e dev jupyter lab
+```
+
+Open a notebook in `examples/` and use the development environment's kernel.
+The notebooks use paths relative to `examples/` and write separate stores in
+`examples/data/`. STAC validation may need network access for published schemas.
+
+- [UTM cube and STAC subset](sen2l1c-utm.md)
+- [HEALPix cube and cell IDs](sen2l1c-healpix-example.md)
+- [Classification labels and dataset splits](sen2l1c_utm_classification.md)
 
 ## Development checks
 
+Pixi installs the local package in editable mode. Run these tasks from the
+repository root.
+
 ```sh
-pixi run checks        # Run lint, selected type checks and formatting checks
-pixi run lint          # Check with Ruff
-pixi run format        # Apply isort and Black
-pixi run format-check  # Check formatting without changing files
 pixi run tests
+pixi run coverage
+pixi run checks
+pixi run -e doc docs-serve
 ```
 
-Type checks currently cover the model and convention modules; the Zarr store and
-validation modules need further typing work.
+`checks` combines linting, selected type checks and formatting checks.
+Use `pixi run lint` or `pixi run format-check` for individual checks.
+`pixi run format` applies isort and Black.

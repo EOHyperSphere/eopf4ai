@@ -1,39 +1,37 @@
 # EOPF4AI
 
+EOPF4AI is a draft data and access profile for EO HyperSphere. It describes
+how to organise Earth observation data for AI training, inference and
+benchmarking, and how to find a subset of a larger dataset.
+
 !!! warning "Work in progress"
-    This repository is under active development. Its profiles, examples and
-    validation checks are drafts and may change; they are not yet an agreed standard.
+    The profiles, examples and validation checks are drafts and may change.
 
-EOPF4AI is a proposed data and access profile for EO HyperSphere. It describes
-how Earth observation data can be organised, stored and discovered for AI
-training, inference and benchmarking.
+## From a profile to a data cube
 
-The aim is to give applications a shared way to understand data: its variables,
-coordinates, grid, encoding and provenance. EOPF4AI uses a modular set of
-profiles so that a dataset can combine the definitions it needs. It builds on
-Zarr for multidimensional storage and STAC for discovery and subset access.
+![The EOPF4AI profile defines the layout of a Zarr cube. A STAC Item points to a subset of that cube.](images/profile-and-cube.svg)
 
-Forge uses the profile to organise Earth observation data for AI workflows.
-Bench uses the same data model and adds information such as classification
-labels and dataset splits. The current examples illustrate both uses with
-Sentinel-2 Level-1C cubes on a 10 m UTM grid and a level 19 HEALPix grid.
+- A **profile** defines the variables, grid and storage rules for a product.
+- A **Zarr store** holds the data cube. Each spectral band has its own array.
+  A sample ID identifies the same observation across all bands.
+- A **STAC Item** describes a selection of samples and locations. Its asset
+  points to the store and specifies which part of the arrays to read.
 
-## Explore the documentation
+The examples create the cube structure and sample coordinates. The band
+arrays contain fill values until an application writes observations.
 
-Start with [Getting started](getting-started.md) to install the package and run
-an example. [Modular profiles](profiles.md) explains how product, grid and label
-definitions combine; [Validation](validation.md) describes the checks.
+## Explore the examples
 
-- **Product profiles**
-    - [Sentinel-2 L1C UTM](sen2l1c-profile.md)
-    - [Sentinel-2 L1C HEALPix](sen2l1c-healpix.md)
-- **Examples**
-    - [Forge: UTM cube and STAC subset](sen2l1c-utm.md)
-    - [Sentinel-2 L1C HEALPix cube](sen2l1c-healpix-example.md)
-    - [Bench: classification and splits](sen2l1c_utm_classification.md)
+[Getting started](getting-started.md) shows how to create and validate a
+first cube. The Forge examples focus on the structure of Sentinel-2
+Level-1C observations. The Bench example adds labels and dataset splits
+for model evaluation.
 
-## Background
+| Example | What it shows |
+| --- | --- |
+| [Forge · UTM](sen2l1c-utm.md) | Select a 100 × 100 pixel window from one sample on a regional grid. |
+| [Forge · HEALPix](sen2l1c-healpix-example.md) | Find the global cell ID for an array position. |
+| [Bench · Classification](sen2l1c_utm_classification.md) | Match each sample to a class and a training, validation or test split. |
 
-The [workshop minutes](https://github.com/EOHyperSphere/eopf4ai/blob/main/attic/workshop/02-meeting-minutes.md)
-and [four-layer overview](https://github.com/EOHyperSphere/eopf4ai/blob/main/attic/specification_overview/00-eopf4ai-overview.md)
-record earlier discussions that inform the current work.
+[Modular profiles](profiles.md) explains how the definitions fit together.
+[Validation](validation.md) lists the checks for stores and STAC Items.

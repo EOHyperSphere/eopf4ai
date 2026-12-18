@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 184" role="img" aria-labelledby="title desc">
+  <title id="title">How a profile and a STAC Item relate to a Zarr cube</title>
+  <desc id="desc">The profile defines the layout of the cube. The STAC Item identifies a subset in the same store.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 7 4 0 8Z" fill="#597787"/>
+    </marker>
+  </defs>
+  <rect width="640" height="184" rx="14" fill="#f3f7fa"/>
+  <g stroke="#597787" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M150 66H260"/>
+    <path d="M490 66H380"/>
+  </g>
+  <g stroke="#285879" stroke-width="2" stroke-linejoin="round">
+    <rect x="64" y="26" width="54" height="66" rx="5" fill="#c6dfef"/>
+    <rect x="73" y="34" width="54" height="66" rx="5" fill="white"/>
+    <path d="M84 50H116M84 62H116M84 74H108M84 86H102" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(320 65)" stroke="#106d62" stroke-width="2" stroke-linejoin="round">
+    <path d="M0-42 42-21V21L0 42-42 21V-21Z" fill="#daeee9"/>
+    <path d="M0 0 42-21V21L0 42Z" fill="#92d3c7"/>
+    <path d="M0-42 42-21 0 0-42-21Z" fill="#fff"/>
+    <path d="M-42 0 0 21 42 0M-21 31.5V-10.5L21-31.5M21 31.5V-10.5L-21-31.5" fill="none" stroke-width="1.25"/>
+  </g>
+  <g transform="translate(504 33)">
+    <rect width="88" height="66" rx="3" fill="white" stroke="#285879" stroke-width="2"/>
+    <path d="M22 0V66M44 0V66M66 0V66M0 22H88M0 44H88" stroke="#87a9bf" fill="none"/>
+    <rect x="22" y="22" width="44" height="22" fill="#92d3c7" stroke="#106d62" stroke-width="2" stroke-dasharray="4 2"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#18384d" font-size="19" font-weight="bold">
+    <text x="96" y="135">Profile</text>
+    <text x="320" y="135">Zarr cube</text>
+    <text x="548" y="135">STAC Item</text>
+    <g font-size="17" font-weight="normal" fill="#385469">
+      <text x="96" y="158">Defines the layout</text>
+      <text x="320" y="158">Stores the arrays</text>
+      <text x="548" y="158">Selects a subset</text>
+    </g>
+  </g>
+</svg>

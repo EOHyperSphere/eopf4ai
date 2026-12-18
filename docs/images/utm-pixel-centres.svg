@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 224" role="img" aria-labelledby="title desc">
+  <title id="title">Pixel corners and centres on the 10 m UTM grid</title>
+  <desc id="desc">The first pixel centre is 5 metres east and 5 metres south of the upper-left grid corner. Moving one column right adds 10 metres to x. Moving one row down subtracts 10 metres from y.</desc>
+  <rect width="640" height="224" rx="14" fill="#f3f7fa"/>
+  <g transform="translate(17 0)">
+    <g transform="translate(52 48)">
+      <rect width="210" height="140" fill="white"/>
+      <rect width="70" height="70" fill="#daeee9"/>
+      <path d="M70 0V140M140 0V140M0 70H210" fill="none" stroke="#87a9bf" stroke-width="1.5"/>
+      <rect width="210" height="140" fill="none" stroke="#285879" stroke-width="2"/>
+      <path d="M0 0H35V35H0" fill="none" stroke="#106d62" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <g fill="#187e71">
+        <g id="row">
+          <circle cx="35" cy="35" r="5"/>
+          <circle cx="105" cy="35" r="4"/>
+          <circle cx="175" cy="35" r="4"/>
+        </g>
+        <use href="#row" y="70"/>
+      </g>
+      <circle r="6" fill="#285879"/>
+    </g>
+    <g stroke="#597787" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M52 27H120M113 21 120 27 113 33M30 48V116M24 109 30 116 36 109"/>
+    </g>
+  </g>
+  <circle cx="311" cy="57" r="6" fill="#285879"/>
+  <circle cx="311" cy="132" r="6" fill="#187e71"/>
+  <g font-family="Arial, sans-serif" fill="#18384d" font-size="19" font-weight="bold">
+    <text x="329" y="63">Grid origin</text>
+    <text x="329" y="138" fill="#086758">First pixel centre</text>
+    <g font-size="17" font-weight="normal" fill="#385469">
+      <text x="151" y="33">x + 10 m</text>
+      <text x="31" y="116" transform="rotate(-90 31 116)">y − 10 m</text>
+      <text x="329" y="87">Upper-left corner</text>
+      <text x="329" y="162">5 m east and 5 m south</text>
+      <text x="329" y="183">of the grid origin</text>
+    </g>
+  </g>
+</svg>
