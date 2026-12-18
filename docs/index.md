@@ -18,7 +18,8 @@ benchmarking, and how to find a subset of a larger dataset.
   points to the store and specifies which part of the arrays to read.
 
 The examples create the cube structure and sample coordinates. The band
-arrays contain fill values until an application writes observations.
+arrays contain fill values indicating "no data" until an application writes
+observations.
 
 ## Explore the examples
 

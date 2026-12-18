@@ -1,10 +1,10 @@
 # Modular profiles
 
-A profile defines the layout of a data cube. A dataset supplies the values.
+A profile defines the layout of a data cube; a dataset supplies the values.
 For example, the Sentinel-2 L1C profile defines the bands and how to store
-them. The selected grid determines how to locate each pixel or cell.
-The dataset supplies the sample IDs and, where available, acquisition times,
-labels and split membership.
+them. The selected grid determines which geographic co-ordinate system is used
+to locate each pixel or cell. The dataset supplies the sample IDs and, where
+available, acquisition times, labels and split membership.
 
 ## Current profiles
 
