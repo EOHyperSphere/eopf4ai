@@ -1,20 +1,41 @@
 # Forge example: Sentinel-2 L1C UTM cube
 
-The [Forge notebook](https://github.com/EOHyperSphere/eopf4ai/blob/main/examples/example_sen2l1c_utm32n.ipynb)
-creates and inspects a Sentinel-2 L1C cube on the UTM 32N grid. It uses the
-shared product and grid definitions; see the [Sentinel-2 L1C UTM profile](sen2l1c-profile.md)
-for the cube structure, metadata, encoding and discovery model.
+The [UTM notebook](https://github.com/EOHyperSphere/eopf4ai/blob/main/examples/example_sen2l1c_utm32n.ipynb)
+creates a cube with eight samples on the 10 m grid of UTM zone 32N.
+It demonstrates how a STAC Item can point to a small window in that cube.
 
 ## Run the notebook
 
-Follow [Getting started](getting-started.md), then run the notebook from the
-`examples` directory. It creates `data/sen2l1c_utm32n.zarr` and refuses to
-overwrite an existing path. The imagery arrays are empty: no Sentinel-2 data
-is ingested.
+Follow [Getting started](getting-started.md) and run the notebook from
+`examples/`. It creates `data/sen2l1c_utm32n.zarr` at a new path, opens it
+with xarray and checks the [UTM profile](sen2l1c-profile.md).
+The sample IDs and timestamps are examples. No imagery is written.
 
-The notebook opens the store with xarray, inspects the resolved cube and
-validates the store. It also opens and validates the synthetic
-[STAC Item](https://github.com/EOHyperSphere/eopf4ai/blob/main/examples/stac-item-sen2l1c-utm.json),
-whose asset selects a small subset of the cube. Fetching the Item's declared
-extension schemas may require network access. The [validation guide](validation.md)
-explains the checks and their limits.
+## Select the window
+
+The [example STAC Item](https://github.com/EOHyperSphere/eopf4ai/blob/main/examples/stac-item-sen2l1c-utm.json)
+refers to this store. The asset's `eopf4ai:utm-subset` specifies the first
+sample and a 100 × 100 pixel window. Each range includes its start and
+excludes its stop.
+
+| Axis | Range | Selection |
+| --- | --- | --- |
+| `sample_id` | `[0, 1]` | Sample `example-0` |
+| `x` | `[33398, 33498]` | 100 columns |
+| `y` | `[432901, 433001]` | 100 rows |
+
+Run this after the notebook opens the dataset as `ds`. The selection uses
+array positions, independent of the coordinates in metres.
+
+```python
+window = ds["b02"].isel(
+    sample_id=slice(0, 1),
+    x=slice(33398, 33498),
+    y=slice(432901, 433001),
+)
+print(window.shape)  # (1, 100, 100)
+```
+
+The notebook also [validates the STAC Item](validation.md#stac-items).
+This requires the referenced store and may require network access for
+published schemas.
