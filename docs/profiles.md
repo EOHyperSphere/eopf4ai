@@ -4,7 +4,8 @@ A profile defines the layout of a data cube; a dataset supplies the values.
 For example, the Sentinel-2 L1C profile defines the bands and how to store
 them. The selected grid determines which geographic co-ordinate system is used
 to locate each pixel or cell. The dataset supplies the sample IDs and, where
-available, acquisition times, labels and split membership.
+available, acquisition times, labels and split membership (training /
+validation / testing).
 
 ## Current profiles
 
@@ -20,8 +21,10 @@ available, acquisition times, labels and split membership.
 ## Combine profiles
 
 Loading a profile resolves the grid and checks the definitions without
-creating a store. For UTM, the product selects the grid catalog and the
-zone identifier selects one entry.
+creating a store. For UTM, the product selects the grid catalog containing
+all the UTM projections, and the zone identifier selects one particular
+UTM projection from the catalog, corresponding to a particular geographic
+area.
 
 ```python
 from eopf4ai.store import load_cube_profile
@@ -58,8 +61,9 @@ sample ID.
 | `split` | No | A nonempty string such as `train`, `val` or `test` |
 
 A sample ID alone does not establish that observations in two datasets
-are identical. To reproduce a labelled patch, record the cube and its
-version, the sample ID, the spatial window and the label association.
+are identical. To reproduce a labelled patch, it is necessary to record the
+cube and its version, the sample ID, the spatial window and the label
+association.
 
 ## Classification label profile
 
