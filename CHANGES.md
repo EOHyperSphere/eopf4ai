@@ -1,4 +1,4 @@
-## Changes in 0.1.0.dev0 (in progress)
+## Changes in 0.1.0
 
 * Store Sentinel-2 L1C reflectance as `uint16` in UTM and HEALPix profiles,
   aligning with EOPF Sentinel-2 source products.

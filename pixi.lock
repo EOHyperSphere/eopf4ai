@@ -7339,7 +7339,7 @@ packages:
   - zarr>=3,<4
   - pytest>=8 ; extra == 'test'
   - zensical>=0.1.6 ; extra == 'doc'
-  requires_python: '>=3.13'
+  requires_python: '>=3.13,<3.14'
 - pypi: https://files.pythonhosted.org/packages/32/cb/33f5d9b2a173ac66f1d788be22748df2ebc0aa499c75d6c33c7e04170439/zensical-0.1.6-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
   name: zensical
   version: 0.1.6
